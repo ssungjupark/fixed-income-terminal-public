@@ -1,0 +1,34 @@
+# Fixed Income Terminal · Public Edition
+
+금융권 취업 포트폴리오용 한·미 국채 분석 터미널. 방문자는 로그인 없이 금리와 과거 변동을 비교하고 가격, YTM, 듀레이션, DV01, 금리 충격, 캐리·롤다운 및 세 가지 가상채권 전략을 계산할 수 있습니다.
+
+## 배포와 실행
+
+Vercel Hobby 정적 사이트로 실행합니다. 프로덕션 빌드 명령은 `npm run build`, 결과 폴더는 `dist`입니다. API 키나 데이터베이스 설정은 필요하지 않습니다. Python 계산은 같은 사이트에서 제공하는 Pyodide와 웹 워커에서 실행됩니다. 첫 계산에는 런타임 다운로드 시간이 필요합니다.
+
+```powershell
+npm ci
+npm test
+npm run build
+python -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+## 공개 데이터
+
+- 한국은 공공데이터포털의 **재정경제부 국채수익률 추이 정보**를 사용합니다. 포털에 명시된 이용허락범위는 제한 없음입니다. 연결된 국채전문유통시장 표에서 명목 지표채 3·5·10·20·30년만 수집합니다. [데이터와 이용 조건](https://www.data.go.kr/data/15068004/fileData.do)
+- 미국은 미국 재무부 작성 명목 일별 파금리 연간 CSV와 당월 CSV를 사용합니다. 연방정부 작성 공개 통계이며 로고나 제3자 콘텐츠는 포함하지 않습니다. [공식 통계](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics)
+- 기준일과 UTC 수집 시각은 스냅숏에 포함합니다. 거래소 원문과 ECOS는 서로 다른 시장 자료입니다. 개인 ECOS 원문, 종목 장부, 업로드 기능은 공개 배포 구성에 포함되지 않습니다.
+- 가격 계산기의 기본 채권과 T06은 합성 예제입니다. 백테스트는 미국 공식 관측 금리 위에 가상 무이표채와 거래비용을 적용한 모형으로, 실제 매매 성과나 당시 공표 빈티지를 재현하지 않습니다.
+
+## 갱신
+
+1. Python 환경에 `httpx beautifulsoup4 holidays python-dateutil`을 설치합니다. Windows에서 한국 원표는 기본 PowerShell의 공식 HTTPS 요청을 사용합니다.
+2. `python scripts/refresh.py --end 2026-12-04`의 종료일을 교체해 해당 연도 공식 스냅숏을 갱신합니다. 수집 실패 시 기존 파일을 보존합니다. 연도가 바뀌면 연간 원표 제공 여부와 헤더, 기간, 통계 권리를 확인합니다.
+3. `npm test`와 `npm run build`를 실행합니다. `site/data/markets.json`의 양국 마지막 관측일, 금리, 출처 및 SHA-256을 원문과 대사합니다.
+4. 별도 공개 저장소의 main에 확인된 변경만 푸시합니다. Vercel Git 연동 상태는 프로젝트 설정에서 확인할 수 있습니다. 수동 재배포는 이 공개 프로젝트 폴더에서 `npx vercel deploy --prod --scope ssungjupark`로 실행합니다.
+
+## 금융 검산
+
+가격은 30E/360 정규 고정금리채, 세전, 액면 100 기준입니다. 미국 할인계수는 반기 가상 파채의 재가격 오차가 1e-8 이내일 때 저장합니다. 연속제로 노드 충격과 YTM 충격에는 각각 별도의 재가격을 사용합니다. Bullet, Barbell, Ladder는 같은 초기 NAV 100에서 시작하며, 월말 신호 다음 영업일에 거래합니다. 실제 Python 엔진에서 실행한 테스트는 가상채 clean 가격 96.2829015972, YTM 역산 6%, T06 보유수익과 손익분기, 실측 곡선의 충격 재가격과 백테스트를 검증합니다.
+
+런타임 출처와 라이선스는 [THIRD_PARTY.md](THIRD_PARTY.md)에 정리했습니다.

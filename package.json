@@ -1,0 +1,1 @@
+{"name":"fixed-income-terminal-public","private":true,"version":"1.0.0","scripts":{"build":"node build.mjs","test":"node tests/runtime.mjs"},"dependencies":{"pyodide":"314.0.8"}}
