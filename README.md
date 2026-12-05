@@ -1,5 +1,7 @@
 # Fixed Income Terminal · Public Edition
 
+[공개 터미널 바로 열기](https://fixed-income-terminal-public.vercel.app) · [가격 계산기](https://fixed-income-terminal-public.vercel.app/#price) · [전략 비교](https://fixed-income-terminal-public.vercel.app/#backtest)
+
 금융권 취업 포트폴리오용 한·미 국채 분석 터미널. 방문자는 로그인 없이 금리와 과거 변동을 비교하고 가격, YTM, 듀레이션, DV01, 금리 충격, 캐리·롤다운 및 세 가지 가상채권 전략을 계산할 수 있습니다.
 
 ## 배포와 실행
@@ -25,10 +27,12 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist
 1. Python 환경에 `httpx beautifulsoup4 holidays python-dateutil`을 설치합니다. Windows에서 한국 원표는 기본 PowerShell의 공식 HTTPS 요청을 사용합니다.
 2. `python scripts/refresh.py --end 2026-12-04`의 종료일을 교체해 해당 연도 공식 스냅숏을 갱신합니다. 수집 실패 시 기존 파일을 보존합니다. 연도가 바뀌면 연간 원표 제공 여부와 헤더, 기간, 통계 권리를 확인합니다.
 3. `npm test`와 `npm run build`를 실행합니다. `site/data/markets.json`의 양국 마지막 관측일, 금리, 출처 및 SHA-256을 원문과 대사합니다.
-4. 별도 공개 저장소의 main에 확인된 변경만 푸시합니다. Vercel Git 연동 상태는 프로젝트 설정에서 확인할 수 있습니다. 수동 재배포는 이 공개 프로젝트 폴더에서 `npx vercel deploy --prod --scope ssungjupark`로 실행합니다.
+4. 별도 공개 저장소의 main에 확인된 변경만 푸시합니다. 현재 운영 릴리스는 Vercel CLI로 배포합니다. 푸시 후 이 공개 프로젝트 폴더에서 `npx vercel deploy --prod --yes --project fixed-income-terminal-public --scope ssungjupark`를 실행합니다. 계정은 Hobby 플랜이며 운영 별칭은 새 배포를 따릅니다.
 
 ## 금융 검산
 
 가격은 30E/360 정규 고정금리채, 세전, 액면 100 기준입니다. 미국 할인계수는 반기 가상 파채의 재가격 오차가 1e-8 이내일 때 저장합니다. 연속제로 노드 충격과 YTM 충격에는 각각 별도의 재가격을 사용합니다. Bullet, Barbell, Ladder는 같은 초기 NAV 100에서 시작하며, 월말 신호 다음 영업일에 거래합니다. 실제 Python 엔진에서 실행한 테스트는 가상채 clean 가격 96.2829015972, YTM 역산 6%, T06 보유수익과 손익분기, 실측 곡선의 충격 재가격과 백테스트를 검증합니다.
+
+공개 사이트 인수 시험은 데스크톱 1440×900과 모바일 390×844 뷰포트에서 수행했습니다. 2026-12-04 미국 곡선의 2년 가상 무이표채 +25bp 재가격은 90.960358 → 90.506691, 기본 세 전략의 232거래일 비용 후 수익률은 −1.42360%, −0.47750%, −0.40282%입니다. 별도 로컬 원본 엔진이 있는 환경에서는 `node tests/runtime.mjs | python tests/reference.py 경로/로컬엔진루트`로 양쪽 수치를 대사합니다.
 
 런타임 출처와 라이선스는 [THIRD_PARTY.md](THIRD_PARTY.md)에 정리했습니다.
