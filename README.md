@@ -24,10 +24,11 @@ python -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 ## 갱신
 
-1. Python 환경에 `httpx beautifulsoup4 holidays python-dateutil`을 설치합니다. Windows에서 한국 원표는 기본 PowerShell의 공식 HTTPS 요청을 사용합니다.
-2. `python scripts/refresh.py --end 2026-12-04`의 종료일을 교체해 해당 연도 공식 스냅숏을 갱신합니다. 수집 실패 시 기존 파일을 보존합니다. 연도가 바뀌면 연간 원표 제공 여부와 헤더, 기간, 통계 권리를 확인합니다.
-3. `npm test`와 `npm run build`를 실행합니다. `site/data/markets.json`의 양국 마지막 관측일, 금리, 출처 및 SHA-256을 원문과 대사합니다.
-4. 별도 공개 저장소의 main에 확인된 변경만 푸시합니다. 현재 운영 릴리스는 Vercel CLI로 배포합니다. 푸시 후 이 공개 프로젝트 폴더에서 `npx vercel deploy --prod --yes --project fixed-income-terminal-public --scope ssungjupark`를 실행합니다. 계정은 Hobby 플랜이며 운영 별칭은 새 배포를 따릅니다.
+GitHub Actions의 **Refresh public rates**가 한국시간 화~토 09:23, 월~금 18:23에 수집을 요청합니다. 예약 실행은 지연될 수 있습니다. 관리자는 Actions에서 **Run workflow**로 즉시 실행할 수 있습니다. 원표 구조·기존 관측일 누락 검사, Python 계산 시험과 웹 빌드를 통과한 변경분만 `main`에 게시합니다. 공개 홈은 접속할 때 배포본과 GitHub 공개 데이터의 생성 시각을 비교해 최신 유효 스냅숏을 사용합니다. 수집 또는 공개 저장소 연결 실패 시 기존 배포 데이터와 그 기준일을 표시할 수 있습니다. 가격 및 전략 계산은 화면이 선택한 동일한 스냅숏을 사용합니다.
+
+시장 홈은 만기별 실제 관측일을 기준으로 전일과 전주 변동을 bp로 표시합니다. 전일은 직전 시장 영업일, 전주는 7달력일 전이 기준이며 결측 시 최대 5영업일까지 소급합니다. 비교일을 직접 고르는 기간 비교와는 별도로 표시합니다. 국내 당일 국채전문유통시장 원표는 장중 수정될 수 있습니다.
+
+Windows에서 수동으로 갱신하려면 `python -m pip install httpx beautifulsoup4 holidays python-dateutil` 후 `python scripts/refresh.py`, `npm ci`, `npm test`, `npm run build`를 순서대로 실행합니다. 검증한 공개 데이터 파일을 이 저장소의 main에 푸시합니다. 사이트 코드 변경 시에는 이 공개 프로젝트 폴더에서 `npx vercel deploy --prod --yes --project fixed-income-terminal-public --scope ssungjupark`를 실행합니다. 금리 데이터만 변경된 경우 별도 Vercel 재배포는 필요하지 않습니다.
 
 ## 금융 검산
 

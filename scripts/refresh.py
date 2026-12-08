@@ -3,6 +3,8 @@ from datetime import datetime,date,timezone,timedelta
 import csv,json,re,sys,hashlib,argparse
 from pathlib import Path
 from io import StringIO
+from bisect import bisect_right
+from decimal import Decimal
 import httpx
 from bs4 import BeautifulSoup
 import holidays
@@ -13,8 +15,44 @@ from engine.curves import bootstrap
 KR='https://kasp.krx.co.kr/ktbasp/ktb/ktb40203'
 US='https://home.treasury.gov/resource-center/data-chart-center/interest-rates/'
 TENORS={'1 Mo':1,'1.5 Month':1.5,'2 Mo':2,'3 Mo':3,'4 Mo':4,'6 Mo':6,'1 Yr':12,'2 Yr':24,'3 Yr':36,'5 Yr':60,'7 Yr':84,'10 Yr':120,'20 Yr':240,'30 Yr':360}
+def comparisons(rows,closed):
+    history={}
+    result={}
+    def business(d):
+        return d.weekday()<5 and d not in closed
+    for stamp,row in sorted(rows.items()):
+        day=date.fromisoformat(stamp)
+        result[stamp]={}
+        for tenor,value in row.items():
+            dates=history.setdefault(tenor,[])
+            changes=[]
+            for offset in (1,7):
+                target=day-timedelta(days=offset)
+                if offset==1:
+                    while not business(target):
+                        target-=timedelta(days=1)
+                index=bisect_right(dates,target)-1
+                base=dates[index] if index>=0 else None
+                oldest=target
+                for _ in range(5):
+                    oldest-=timedelta(days=1)
+                    while not business(oldest):
+                        oldest-=timedelta(days=1)
+                if base is None or base<oldest:
+                    changes.append(None)
+                else:
+                    old=rows[base.isoformat()][tenor]
+                    bp=(Decimal(str(value))-Decimal(str(old)))*100
+                    changes.append([base.isoformat(),float(bp)])
+            result[stamp][tenor]=changes
+            if business(day):
+                dates.append(day)
+    return result
+
 def main(end):
     start=end.replace(month=1,day=1)
+    dest=ROOT/'site/data/markets.json'
+    saved=json.loads(dest.read_text(encoding='utf-8')) if dest.exists() else {}
     evidence=[]
     def get(url,**kwargs):
         if url.startswith(KR) and sys.platform=='win32':
@@ -33,7 +71,12 @@ def main(end):
         return body
     us={}
     for path in [f'daily-treasury-rate-archives/par-yield-curve-rates-{end.year}.csv','current-month/par-yield-curve/csv/current-month.csv']:
-        rows=csv.DictReader(StringIO(get(US+path).decode('utf-8-sig')))
+        try:
+            rows=csv.DictReader(StringIO(get(US+path).decode('utf-8-sig')))
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code==404 and 'archives/' in path and end.month==1:
+                continue
+            raise
         if not {'Date','10 Yr','6 Mo'}.issubset(rows.fieldnames):raise ValueError('Treasury schema changed')
         for row in rows:
             stamp=row['Date']
@@ -59,20 +102,31 @@ def main(end):
             if not cursor<=d<=stop or len(cells)!=13:raise ValueError('KR source date/column mismatch')
             q={str(m):float(cells[1+2*i]) for i,m in enumerate([36,60,120,240,360]) if cells[1+2*i] not in ('','-')}
             if q:kr[str(d)]=q;found+=1
-        if not found:raise ValueError('No verified KR data for requested range')
+        if not found and (stop-cursor).days>=7:raise ValueError('No verified KR data for requested range')
         cursor=stop+timedelta(days=1)
+    for name,rows in [('KR',kr),('US',us)]:
+        previous=saved.get(name,{})
+        if any(stamp not in rows for stamp in previous if str(start)<=stamp<=str(end)):
+            raise ValueError('Incomplete source history: '+name)
+        rows.update({k:v for k,v in previous.items() if k<str(start)})
     if not kr or not us:raise ValueError('Empty market snapshot')
     zeros={}
     for d,row in us.items():
         c=bootstrap([(float(t)/12,r/100) for t,r in row.items()])
         zeros[d]=[c.times,c.logs]
-    closed=set(holidays.country_holidays('US',years=[end.year-1,end.year,end.year+1]))
-    closed.add(easter(end.year)-timedelta(days=2))
+    first_year=int(min(min(us),min(kr))[:4])
+    years=range(first_year-1,end.year+2)
+    closed=set(holidays.country_holidays('US',years=years))
+    closed.update(easter(year)-timedelta(days=2) for year in years)
+    kr_closed=set(holidays.country_holidays('KR',years=years))
     result=dict(updated=datetime.now(timezone.utc).isoformat(),KR=dict(sorted(kr.items())),US=dict(sorted(us.items())),
-                zeros=zeros,closed=sorted(str(d) for d in closed if d.year==end.year),sources=evidence)
-    dest=ROOT/'site/data/markets.json';dest.parent.mkdir(parents=True,exist_ok=True)
+                zeros=zeros,closed=sorted(str(d) for d in closed if first_year<=d.year<=end.year),sources=evidence,
+                comparisons={'KR':comparisons(kr,kr_closed),'US':comparisons(us,closed)})
+    if all(result[k]==saved.get(k) for k in ('KR','US','zeros','closed','comparisons')):
+        print('No market changes');return
+    dest.parent.mkdir(parents=True,exist_ok=True)
     tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8');tmp.replace(dest)
     print('KR',len(kr),max(kr),'US',len(us),max(us))
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--end',required=True,type=date.fromisoformat)
+    parser=argparse.ArgumentParser();parser.add_argument('--end',type=date.fromisoformat,default=datetime.now(timezone(timedelta(hours=9))).date())
     main(parser.parse_args().end)

@@ -22,8 +22,9 @@ function plot(canvas,lines,xlabel,ylabel){
 }
 let feed,worker,counter=0,view=0;const pending=new Map();
 function calculate(action,inputs){
+ const firstRequest=!worker;
  if(!worker){worker=new Worker('./worker.js',{type:'module'});worker.onmessage=e=>{const slot=pending.get(e.data.id);if(!slot)return;pending.delete(e.data.id);if(e.data.error)slot.reject(Error(e.data.error));else slot.resolve(e.data.result)};worker.onerror=()=>{for(const s of pending.values())s.reject(Error('Python 엔진 로딩 실패'));pending.clear();worker.terminate();worker=null}}
- const id=++counter;return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});worker.postMessage({id,action,inputs})})
+ const id=++counter;return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});worker.postMessage({id,action,inputs,snapshot:firstRequest?feed:undefined})})
 }
 const sections={market:['시장·수익률 곡선','한국과 미국의 공식 국채 금리를 비교하고, 금리 변화가 가격과 운용 손익에 미치는 영향을 직접 계산합니다.'],price:['채권 계산기','정규 고정금리채의 현금흐름을 할인해 가격과 YTM을 역산하고 듀레이션과 DV01을 확인합니다.'],scenario:['금리 시나리오','미국 파금리에서 검증한 할인곡선으로 가상 무이표채의 금리 충격과 보유기간 손익을 계산합니다.'],backtest:['전략 백테스트','같은 초기 자금과 시장 관측으로 Bullet, Barbell, Ladder의 거래비용 후 성과를 비교합니다.'],sources:['데이터 및 방법론','공개 스냅숏의 관측 시점, 재배포 근거와 금융 계산의 가정을 확인할 수 있습니다.']};
 let market='KR',obsDay='',past='';
@@ -32,11 +33,15 @@ function marketView(){
  const prev=days.filter(d=>d<obsDay);if(!prev.includes(past))past=prev[0]||'';
  const row=db[obsDay],old=db[past]||{},tenors=Object.keys(row).sort((a,b)=>a-b),rate=(m)=>m<12?m+'개월':(m/12)+'년';
  const common=market==='KR'?[36,60,120,360]:[6,24,120,360];
+ const changes=feed.comparisons[market][obsDay];
+ const movement=point=>point?[(point[1]>0?'+':'')+fmt(point[1],1),point[0]]:['—','—'];
+ const updated=new Date(feed.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
  root.innerHTML='<div class="tools">'+select('market','시장',[['KR','한국 국고지표채'],['US','미국 Treasury 파금리']],market)+select('day','관측일',days.map(d=>[d,d]),obsDay)+select('past','비교 관측일',prev.length?prev.map(d=>[d,d]):[['','과거 관측 없음']],past)+'</div>'+metrics(common.map(m=>[(market==='KR'?'국고채 ':'미 국채 ')+rate(m),row[m]==null?'—':fmt(row[m])+'%']))+
+ panel('전일·전주 금리 변화',info('관측일 '+obsDay+' · '+(market==='KR'?'국채전문유통시장 국고지표물 · 당일 수치는 장중 변경 가능':'미국 재무부 일별 파금리')+' · 스냅숏 갱신 '+updated+' KST')+table(['만기','금리 %','전일 bp','전일 비교일','전주 bp','전주 비교일'],tenors.map(t=>[rate(Number(t)),fmt(row[t]),...movement(changes[t][0]),...movement(changes[t][1])]))+info('전일은 직전 영업일, 전주는 관측일의 7일 전을 기준으로 합니다. 결측 시 최대 5영업일 이내의 이전 관측을 사용합니다.'))+
  '<div class="grid">'+panel('만기별 수익률',('<p class="legend"><b style="color:'+colors[0]+'">'+obsDay+'</b><b style="color:'+colors[1]+'">'+past+'</b> · 연 %</p><canvas aria-label="두 관측일의 만기별 금리. 옆의 표에서 정확한 값 조회."></canvas>')+info(market==='KR'?'국채전문유통시장 명목 국고지표물 · 만기별 수익률':'미 재무부 공표 파금리 · 만기별 수익률'))+
  panel('기간별 금리 변화',table(['만기','관측일 %','비교일 %','변동 bp'],tenors.map(t=>[rate(Number(t)),fmt(row[t]),fmt(old[t]),old[t]==null?'—':fmt((row[t]-old[t])*100,1)])))+'</div>'+info('자료 기준 '+obsDay+' · '+(market==='KR'?'재정경제부 국고국 국채과':'U.S. Department of the Treasury')+' · 저장 스냅숏');
  root.querySelector('[name=market]').onchange=e=>{market=e.target.value;obsDay='';past='';marketView()};
- root.querySelector('[name=day]').onchange=e=>{obsDay=e.target.value;marketView()};root.querySelector('[name=past]').onchange=e=>{past=e.target.value;marketView()};
+ root.querySelector('[name=day]').onchange=e=>{obsDay=e.target.value;past='';marketView()};root.querySelector('[name=past]').onchange=e=>{past=e.target.value;marketView()};
  plot(root.querySelector('canvas'),[row,old].map(r=>({points:Object.entries(r).sort((a,b)=>a[0]-b[0]).map(([x,y])=>[x/12,y])})),'년','연 %');
 }
 function formPage(action,fields,button,render,explanation){
@@ -62,4 +67,16 @@ function backtest(){
 }
 function sources(){root.innerHTML=panel('공개 데이터',table(['시장','자료','관측 기간','거래일'],['KR','US'].map(k=>{const days=Object.keys(feed[k]).sort();return [k,k==='KR'?'국고지표 3·5·10·20·30년':'미 재무부 명목 파금리',days[0]+' ~ '+days.at(-1),days.length]}))+info('스냅숏 생성 '+new Date(feed.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST. 각 시장의 거래일을 별도로 유지합니다.')+'<p><a href="https://www.data.go.kr/data/15068004/fileData.do">재정경제부 국채수익률 추이 · 이용허락범위 제한 없음</a></p><p><a href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics">U.S. Treasury · Interest Rate Statistics</a></p>')+panel('계산과 검산',info('브라우저가 독립 Python 엔진을 실행합니다. 미국 커브는 반기 가상 파채를 액면 100에 재가격한 뒤 사용합니다. 국내 국고지표물은 관측 금리 비교에 사용합니다.')+info('가격 계산기의 기본 채권과 T06은 합성 검산 사례입니다. 전략의 원천 금리는 실제 관측이며 체결과 보유종목은 모형입니다.')+'<p><a href="https://github.com/ssungjupark/fixed-income-terminal-public">공개 소스 · 검산 및 업데이트 절차 ↗</a></p>')}
 function route(){if(!feed)return;view++;chartObserver?.disconnect();status.textContent='';const key=Object.hasOwn(sections,location.hash.slice(1))?location.hash.slice(1):'market';const [title,lead]=sections[key];document.querySelector('#title').textContent=title;document.querySelector('#lead').textContent=lead;document.title=title+' | Fixed Income Terminal';document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+key?'page':'false'));({market:marketView,price,scenario,backtest,sources})[key]()}
-window.addEventListener('hashchange',route);try{const r=await fetch('./data/markets.json');if(!r.ok)throw Error();feed=await r.json();route()}catch{status.textContent='공개 스냅숏을 읽을 수 없습니다. 페이지를 다시 열어주세요.'}
+async function loadSnapshot(url){
+ const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(8000)});
+ if(!response.ok)throw Error('스냅숏 조회 실패');
+ const data=await response.json();
+ if(!data.KR||!data.US||!data.zeros||!data.comparisons?.KR||!data.comparisons?.US||!Number.isFinite(Date.parse(data.updated)))throw Error('스냅숏 형식 오류');
+ return data;
+}
+window.addEventListener('hashchange',route);
+const urls=['./data/markets.json'];
+if(location.hostname.endsWith('.vercel.app'))urls.push('https://raw.githubusercontent.com/ssungjupark/fixed-income-terminal-public/main/site/data/markets.json');
+const snapshots=await Promise.allSettled(urls.map(loadSnapshot));
+feed=snapshots.filter(r=>r.status==='fulfilled').map(r=>r.value).sort((a,b)=>Date.parse(b.updated)-Date.parse(a.updated))[0];
+if(feed)route();else status.textContent='공개 스냅숏을 읽을 수 없습니다. 페이지를 다시 열어주세요.';
