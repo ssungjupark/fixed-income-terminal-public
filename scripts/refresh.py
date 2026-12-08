@@ -49,7 +49,7 @@ def comparisons(rows,closed):
                 dates.append(day)
     return result
 
-def main(end):
+def main(end, market):
     start=end.replace(month=1,day=1)
     dest=ROOT/'site/data/markets.json'
     saved=json.loads(dest.read_text(encoding='utf-8')) if dest.exists() else {}
@@ -85,25 +85,31 @@ def main(end):
                 q={str(m):float(row[k]) for k,m in TENORS.items() if row.get(k,'').strip() not in ('','N/A')}
                 us[str(d)]=q
     kr={}
-    headers=BeautifulSoup(get(KR+'.jsp'),'html.parser')
-    labels=[x.get_text(strip=True) for x in headers.select('th[colspan="2"]')]
-    expected=['국고지표3년','국고지표5년','국고지표10년','국고지표20년','국고지표30년','지표물가(10년)']
-    if labels[-6:]!=expected:raise ValueError('KR nominal/inflation headers changed: '+str(labels))
-    cursor=start
-    while cursor<=end:
-        stop=min(end,cursor+timedelta(days=89))
-        body=get(KR+'_table.jsp',params={'fr_work_dt':cursor.strftime('%Y%m%d'),'to_work_dt':stop.strftime('%Y%m%d'),'date_sch_type':'dd'})
-        table=BeautifulSoup(body,'html.parser')
-        found=0
-        for tr in table.select('tr'):
-            cells=[td.get_text(strip=True) for td in tr.select('td')]
-            if not cells or not re.fullmatch(r'\d{4}/\d{2}/\d{2}',cells[0]):continue
-            d=date.fromisoformat(cells[0].replace('/','-'))
-            if not cursor<=d<=stop or len(cells)!=13:raise ValueError('KR source date/column mismatch')
-            q={str(m):float(cells[1+2*i]) for i,m in enumerate([36,60,120,240,360]) if cells[1+2*i] not in ('','-')}
-            if q:kr[str(d)]=q;found+=1
-        if not found and (stop-cursor).days>=7:raise ValueError('No verified KR data for requested range')
-        cursor=stop+timedelta(days=1)
+    if market=='US':
+        if not saved.get('KR'):
+            raise ValueError('A verified KR snapshot is required')
+        kr=saved['KR'].copy()
+        evidence.extend(entry for entry in saved['sources'] if entry['url'].startswith(KR))
+    else:
+        headers=BeautifulSoup(get(KR+'.jsp'),'html.parser')
+        labels=[x.get_text(strip=True) for x in headers.select('th[colspan="2"]')]
+        expected=['국고지표3년','국고지표5년','국고지표10년','국고지표20년','국고지표30년','지표물가(10년)']
+        if labels[-6:]!=expected:raise ValueError('KR nominal/inflation headers changed: '+str(labels))
+        cursor=start
+        while cursor<=end:
+            stop=min(end,cursor+timedelta(days=89))
+            body=get(KR+'_table.jsp',params={'fr_work_dt':cursor.strftime('%Y%m%d'),'to_work_dt':stop.strftime('%Y%m%d'),'date_sch_type':'dd'})
+            table=BeautifulSoup(body,'html.parser')
+            found=0
+            for tr in table.select('tr'):
+                cells=[td.get_text(strip=True) for td in tr.select('td')]
+                if not cells or not re.fullmatch(r'\d{4}/\d{2}/\d{2}',cells[0]):continue
+                d=date.fromisoformat(cells[0].replace('/','-'))
+                if not cursor<=d<=stop or len(cells)!=13:raise ValueError('KR source date/column mismatch')
+                q={str(m):float(cells[1+2*i]) for i,m in enumerate([36,60,120,240,360]) if cells[1+2*i] not in ('','-')}
+                if q:kr[str(d)]=q;found+=1
+            if not found and (stop-cursor).days>=7:raise ValueError('No verified KR data for requested range')
+            cursor=stop+timedelta(days=1)
     for name,rows in [('KR',kr),('US',us)]:
         previous=saved.get(name,{})
         if any(stamp not in rows for stamp in previous if str(start)<=stamp<=str(end)):
@@ -122,11 +128,18 @@ def main(end):
     result=dict(updated=datetime.now(timezone.utc).isoformat(),KR=dict(sorted(kr.items())),US=dict(sorted(us.items())),
                 zeros=zeros,closed=sorted(str(d) for d in closed if first_year<=d.year<=end.year),sources=evidence,
                 comparisons={'KR':comparisons(kr,kr_closed),'US':comparisons(us,closed)})
-    if all(result[k]==saved.get(k) for k in ('KR','US','zeros','closed','comparisons')):
+    previous_updates=saved.get('market_updated',{})
+    result['market_updated']={
+        name:(previous_updates.get(name,saved.get('updated')) if saved.get(name)==result[name] else result['updated'])
+        for name in ('KR','US')
+    }
+    if all(result[k]==saved.get(k) for k in ('KR','US','zeros','closed','comparisons','market_updated')):
         print('No market changes');return
     dest.parent.mkdir(parents=True,exist_ok=True)
     tmp=dest.with_suffix('.tmp');tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8');tmp.replace(dest)
     print('KR',len(kr),max(kr),'US',len(us),max(us))
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--end',type=date.fromisoformat,default=datetime.now(timezone(timedelta(hours=9))).date())
-    main(parser.parse_args().end)
+    parser.add_argument('--market',choices=['ALL','US'],default='ALL')
+    args=parser.parse_args()
+    main(args.end,args.market)

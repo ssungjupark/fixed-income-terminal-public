@@ -35,9 +35,9 @@ function marketView(){
  const common=market==='KR'?[36,60,120,360]:[6,24,120,360];
  const changes=feed.comparisons[market][obsDay];
  const movement=point=>point?[(point[1]>0?'+':'')+fmt(point[1],1),point[0]]:['—','—'];
- const updated=new Date(feed.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+ const updated=new Date(feed.market_updated?.[market]||feed.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
  root.innerHTML='<div class="tools">'+select('market','시장',[['KR','한국 국고지표채'],['US','미국 Treasury 파금리']],market)+select('day','관측일',days.map(d=>[d,d]),obsDay)+select('past','비교 관측일',prev.length?prev.map(d=>[d,d]):[['','과거 관측 없음']],past)+'</div>'+metrics(common.map(m=>[(market==='KR'?'국고채 ':'미 국채 ')+rate(m),row[m]==null?'—':fmt(row[m])+'%']))+
- panel('전일·전주 금리 변화',info('관측일 '+obsDay+' · '+(market==='KR'?'국채전문유통시장 국고지표물 · 당일 수치는 장중 변경 가능':'미국 재무부 일별 파금리')+' · 스냅숏 갱신 '+updated+' KST')+table(['만기','금리 %','전일 bp','전일 비교일','전주 bp','전주 비교일'],tenors.map(t=>[rate(Number(t)),fmt(row[t]),...movement(changes[t][0]),...movement(changes[t][1])]))+info('전일은 직전 영업일, 전주는 관측일의 7일 전을 기준으로 합니다. 결측 시 최대 5영업일 이내의 이전 관측을 사용합니다.'))+
+ panel('전일·전주 금리 변화',info('관측일 '+obsDay+' · '+(market==='KR'?'국채전문유통시장 국고지표물 · 당일 수치는 장중 변경 가능':'미국 재무부 일별 파금리')+' · 해당 시장 자료 갱신 '+updated+' KST')+table(['만기','금리 %','전일 bp','전일 비교일','전주 bp','전주 비교일'],tenors.map(t=>[rate(Number(t)),fmt(row[t]),...movement(changes[t][0]),...movement(changes[t][1])]))+info('전일은 직전 영업일, 전주는 관측일의 7일 전을 기준으로 합니다. 결측 시 최대 5영업일 이내의 이전 관측을 사용합니다.'))+
  '<div class="grid">'+panel('만기별 수익률',('<p class="legend"><b style="color:'+colors[0]+'">'+obsDay+'</b><b style="color:'+colors[1]+'">'+past+'</b> · 연 %</p><canvas aria-label="두 관측일의 만기별 금리. 옆의 표에서 정확한 값 조회."></canvas>')+info(market==='KR'?'국채전문유통시장 명목 국고지표물 · 만기별 수익률':'미 재무부 공표 파금리 · 만기별 수익률'))+
  panel('기간별 금리 변화',table(['만기','관측일 %','비교일 %','변동 bp'],tenors.map(t=>[rate(Number(t)),fmt(row[t]),fmt(old[t]),old[t]==null?'—':fmt((row[t]-old[t])*100,1)])))+'</div>'+info('자료 기준 '+obsDay+' · '+(market==='KR'?'재정경제부 국고국 국채과':'U.S. Department of the Treasury')+' · 저장 스냅숏');
  root.querySelector('[name=market]').onchange=e=>{market=e.target.value;obsDay='';past='';marketView()};
