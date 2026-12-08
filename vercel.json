@@ -27,5 +27,6 @@
       "source": "/market",
       "destination": "/index.html"
     }
-  ]
+  ],
+  "trailingSlash": false
 }
