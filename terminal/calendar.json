@@ -1,0 +1,58 @@
+[
+  {
+    "market": "KR",
+    "name": "국제수지 (2026 10)",
+    "status": "2026-12-08 08:00 KST · 예정",
+    "scheduled_date": "2026-12-08",
+    "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listKnd.do?menuNo=200776"
+  },
+  {
+    "market": "US",
+    "name": "FOMC 회의 종료일",
+    "status": "2026-12-09 ET · 시간 미공표",
+    "scheduled_date": "2026-12-09",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  {
+    "market": "KR",
+    "name": "국민계정 (2026 3/4)",
+    "status": "2026-12-09 08:00 KST · 예정",
+    "scheduled_date": "2026-12-09",
+    "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listKnd.do?menuNo=200776"
+  },
+  {
+    "market": "KR",
+    "name": "금통위 정기회의",
+    "status": "2026-12-10 KST · 시간 미공표",
+    "scheduled_date": "2026-12-10",
+    "url": "https://www.bok.or.kr/fileSrc/portal/341ad634fb77493e9f692e7a3bd248ea/2/6323077228dc465089b72cf2ff343bf7.pdf"
+  },
+  {
+    "market": "KR",
+    "name": "수출입물가지수 및 무역지수 (2026 11)",
+    "status": "2026-12-15 06:00 KST · 예정",
+    "scheduled_date": "2026-12-15",
+    "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listKnd.do?menuNo=200776"
+  },
+  {
+    "market": "KR",
+    "name": "통화 및 유동성 (2026 10)",
+    "status": "2026-12-15 12:00 KST · 예정",
+    "scheduled_date": "2026-12-15",
+    "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listKnd.do?menuNo=200776"
+  },
+  {
+    "market": "KR",
+    "name": "기업경영분석 (2026 3/4)",
+    "status": "2026-12-16 12:00 KST · 예정",
+    "scheduled_date": "2026-12-16",
+    "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listKnd.do?menuNo=200776"
+  },
+  {
+    "market": "KR",
+    "name": "생산자물가지수 (2026 11)",
+    "status": "2026-12-22 06:00 KST · 예정",
+    "scheduled_date": "2026-12-22",
+    "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listKnd.do?menuNo=200776"
+  }
+]

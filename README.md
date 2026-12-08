@@ -1,8 +1,14 @@
 # Fixed Income Terminal · Public Edition
 
-[공개 터미널 바로 열기](https://fixed-income-terminal-public.vercel.app) · [가격 계산기](https://fixed-income-terminal-public.vercel.app/#price) · [전략 비교](https://fixed-income-terminal-public.vercel.app/#backtest)
+[공개 터미널 바로 열기](https://fixed-income-terminal-public.vercel.app) · [가격 계산기](https://fixed-income-terminal-public.vercel.app/analysis.html#price) · [전략 비교](https://fixed-income-terminal-public.vercel.app/analysis.html#backtest)
 
 금융권 취업 포트폴리오용 한·미 국채 분석 터미널. 방문자는 로그인 없이 금리와 과거 변동을 비교하고 가격, YTM, 듀레이션, DV01, 금리 충격, 캐리·롤다운 및 세 가지 가상채권 전략을 계산할 수 있습니다.
+
+## 시장 홈
+
+기본 주소와 `/market`은 로컬 Fixed Income Terminal의 React 시장 화면과 동일한 글로벌 CSS를 사용합니다. 시장·원천 필터, 지표 검색과 선택, 정보가용시각, 기준일, 고정 링크, 월간·분기 시계열, CSV와 테마 전환을 지원합니다. 채권 계산과 전략 분석은 사이드바에서 연결됩니다. 개인 장부와 업로드는 비활성입니다.
+
+한국 국채는 국채전문유통시장 5개 만기, 한국 정책금리는 한국은행 금리 결정의 효력 기준입니다. 미국은 Treasury 일별 파금리와 뉴욕 연은 SOFR·EFFR·목표 범위입니다. 국내 ECOS 신용·단기금리는 원문 링크를 제공합니다. `scripts/terminal_data.py`가 일별 자료를 원본 시장 엔진의 비교식으로 계산해 `site/data/terminal.json`을 생성합니다. 2024 검산용 미 국채는 재무부 원본에서 받은 별도 참조 구간을 사용합니다. 화면은 선택한 스냅숏의 생성 시각을 표시하고 과거 공표 빈티지(PIT) 요청을 제한합니다. 캘린더의 날짜 지정 항목은 `terminal/calendar.json`에 보존한 공식 일정 스냅숏입니다.
 
 ## 배포와 실행
 

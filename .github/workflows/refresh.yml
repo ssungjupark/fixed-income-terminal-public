@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/refresh.yml'
       - 'scripts/refresh.py'
+      - 'scripts/terminal_data.py'
   schedule:
     - cron: '23 0 * * 2-6'
 permissions:
@@ -29,6 +30,7 @@ jobs:
           node-version: '22'
       - run: python -m pip install httpx beautifulsoup4 holidays python-dateutil
       - run: python scripts/refresh.py --market US
+      - run: python scripts/terminal_data.py
       - run: npm ci
       - run: npm test
       - run: npm run build
@@ -36,7 +38,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- site/data/markets.json
+          git add -- site/data/markets.json site/data/terminal.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh official public rate snapshot'
             git push origin HEAD:main

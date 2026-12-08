@@ -1,1 +1,1 @@
-{"name":"fixed-income-terminal-public","private":true,"version":"1.0.0","scripts":{"build":"node build.mjs","test":"node tests/runtime.mjs"},"dependencies":{"pyodide":"314.0.8"}}
+{"name":"fixed-income-terminal-public","private":true,"version":"1.0.0","scripts":{"build":"node build.mjs","test":"node tests/terminal.mjs && node tests/runtime.mjs"},"dependencies":{"echarts":"6.1.0","pyodide":"314.0.8","react":"19.3.1","react-dom":"19.3.1"},"devDependencies":{"esbuild":"0.28.2"}}
