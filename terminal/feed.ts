@@ -1,11 +1,11 @@
 type Delta = [string,string,string] | null;
-type Point = [string,string,string,string,Delta[],string];
+type Point = [string,string,string,string,Delta[],string,string?];
 type Series = {name:string,source:string,market:string,kind:string,months:number,url:string,points:Point[]};
 type Bundle = {version:string,updated:string,series:Record<string,Series>,spreads:Record<string,Series & {legs:string[]}>,events:string[][],notice:string,closures:Record<string,string[]>};
 import type {MarketRow,Overview,Spread,Event} from './contracts';
 import schedule from './calendar.json';
 
-export const names:Record<string,string>={bok:'한국은행',nyfed:'NY Fed',krx_public:'국채전문유통시장',treasury:'US Treasury'};
+export const names:Record<string,string>={ecos:'한국은행 ECOS',bok:'한국은행',nyfed:'NY Fed',krx_public:'국채전문유통시장',treasury:'US Treasury'};
 const repository='ssungjupark/fixed-income-terminal-public';
 const validCommit=(s:string)=>/^[a-f0-9]{40}$/.test(s);
 export async function readFeed(revision:string|null) {
@@ -55,15 +55,15 @@ export function overview(feed:Bundle,asof:string,market:string):Overview {
  const spreads:Spread[]=Object.entries(feed.spreads).flatMap(([id,s])=>{
   const p=last(s,asof);if(!show(s)||!p)return [];
   const r=row(feed,id,s,p,asof);
-  return [{series_id:id,market:s.market,name:s.name,obs_date:p[0],spread_bp:String(Number(p[1])*100),
+  return [{series_id:id,market:s.market,name:s.name,obs_date:p[0],spread_bp:p[6]??String(Number(p[1])*100),
    reason:'동일 관측일의 두 금리를 비교합니다.',changes:r.changes,legs:s.legs.map(key=>{
     const leg=feed.series[key];return row(feed,key,leg,last(leg,p[0])!,asof);
    })}];
  });
- const missing=market==='US'?[]:['국고채 1·2·50년','회사채 AA−·BBB− 3년','콜·CD·CP·KOFR'].map(name=>({name,series_id:name,market:'KR',source_id:'ecos',reason:'공개 제공 범위 미확인 · ECOS 원문 참조'}));
+ const missing=Object.entries(feed.series).filter(([,s])=>show(s)&&!last(s,asof)).map(([series_id,s])=>({series_id,name:s.name,market:s.market,source_id:s.source,reason:'해당 기준일에 관측이 없습니다.'}));
  return {observations,spreads,missing,coverage:{available_series:observations.length,requested_series:observations.length+missing.length},
  history_warning:'최초 공표 빈티지가 입증되지 않은 자료입니다. 실제 과거 전략 신호로 사용할 수 없습니다.',
- notices:market==='KR'?[]:[feed.notice,'금리 변화와 스프레드는 Fixed Income Terminal의 계산값입니다.']};
+ notices:[...(market==='KR'?[]:[feed.notice]),...(market==='US'||!feed.series.KR_AA3?[]:['자료: 한국은행 ECOS, 한국은행 기준금리(722Y001)·시장금리(일별, 817Y002). 출처표시 · 비상업 연구용.']), '금리 변화와 스프레드는 Fixed Income Terminal의 계산값입니다.']};
 }
 export function history(feed:Bundle,id:string,asof:string,range:string){
  const s=feed.series[id];if(!s)return [];

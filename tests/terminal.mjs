@@ -13,6 +13,20 @@ assert.equal(us.changes.w1.baseline_date,'2026-11-30');
 assert.equal(us.changes.d1.baseline_date,'2026-12-04');
 assert.equal(Number(us.changes.w1.bp),8);
 assert.ok(at('2026-12-07','KR').every(r=>r.market==='KR'));
+const korean=at('2026-12-07','KR');
+assert.equal(korean.length,16);
+assert.ok(korean.every(r=>r.source_id==='ecos'));
+const gov3=korean.find(r=>r.series_id==='KR_GOV3');
+assert.equal(Number(gov3.rate_pct),3.704);
+assert.equal(Number(gov3.changes.d1.bp),-3.7);
+assert.equal(Number(gov3.changes.w1.bp),3);
+const krSpreads=overview(feed,'2026-12-07','KR').spreads;
+assert.equal(krSpreads.length,3);
+for(const spread of krSpreads){
+ const [left,right]=spread.legs;
+ assert.equal(left.obs_date,right.obs_date);
+ assert.ok(Math.abs(Number(spread.spread_bp)-(Number(left.rate_pct)-Number(right.rate_pct))*100)<1e-8);
+}
 const window=history(feed,'US_T120','2026-12-07','1M');
 assert.ok(window.length>15&&window.every(p=>p.obs_date<='2026-12-07'&&p.obs_date>='2026-11-07'));
 assert.ok(events(feed,'2026-12-08').some(e=>e.scheduled_date==='2026-12-09'));
