@@ -22,5 +22,5 @@ export function nextSofrPublication(now:number, closures:string[]):number|null {
 }
 
 export function formatSofrPublication(stamp:number){
- return seoulTime.format(stamp)+' KST';
+ return seoulTime.format(stamp)+'경 (한국시간)';
 }

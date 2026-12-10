@@ -5,7 +5,7 @@ import type {ECharts} from 'echarts';
 import type {MarketRow as Row,Overview,MarketMeta as Meta,Event} from './contracts';
 import {readFeed, checkSources, overview, history as seriesHistory, events as calendar, names as sourceName} from './feed';
 import type {Decisions} from './feed';
-import {SofrSchedule,TreasuryIntraday} from './MarketIndicators';
+import {SofrSchedule} from './MarketIndicators';
 const number=(v:string|number|null|undefined,digits=2)=>v==null?'—':Number(v).toFixed(digits);
 const signed=(v:string|null|undefined)=>v==null?'—':`${Number(v)>0?'+':''}${number(v,1)}`;
 const seoulToday=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
@@ -147,14 +147,15 @@ export default function Terminal(){
       const rate=headline?(decision?number(decision.low)+(decision.high?'–'+number(decision.high):''):'—'):
        (r?number(r.rate_pct,r.market==='KR'?3:2)+(upper?'–'+number(upper.rate_pct):''):'—');
       const delta=headline?decision?.bp:r?.changes.d1.bp;
-      const intraday=rolling&&id==='US_T120'&&r&&source==='all';
+      const treasury=id==='US_T120';
       return <article className="metric" key={id}><div>{title}<span>{region}</span></div>
-       {intraday?<TreasuryIntraday dark={dark}/>:<strong>{rate}<small>%</small></strong>}
+       <strong>{rate}<small>%</small></strong>
        <footer>{decision?<><a href={decision.url} target="_blank" rel="noreferrer">{region==='US'?'FOMC 결정문':'한국은행 변경 이력'} ↗</a>
         {decision.announced&&<span>발표 {time(decision.announced)} KST</span>}
         <span>{region==='US'?'미국 효력일':'최근 변경일'} {decision.effective||'미확인'}</span></>:
-        <span>{headline?'정책 결정 원문 조회 실패':r?(intraday?'미 재무부 일별 '+rate+'% · ':id==='US_TARGET_LOW'?'EFFR 관측일 ':'일별 관측일 ')+r.obs_date:'해당 시점 미확보'}</span>}
+        <span>{headline?'정책 결정 원문 조회 실패':r?(treasury?'미 재무부 일별 관측일 ':id==='US_TARGET_LOW'?'EFFR 관측일 ':'일별 관측일 ')+r.obs_date:'해당 시점 미확보'}</span>}
         {delta!=null&&<span className={Number(delta)<0?'negative':Number(delta)>0?'positive':''}>{headline?(region==='KR'?'직전 금리 대비':'이번 결정'):'직전 영업일 대비'} {signed(delta)} bp {!headline&&r?.changes.d1.baseline_date?'('+r.changes.d1.baseline_date+')':''}</span>}
+        {rolling&&treasury&&r&&<a className="quote-link" href="https://www.tradingview.com/symbols/TVC-US10Y/" target="_blank" rel="noopener noreferrer">10년물 장중 수익률 보기 ↗</a>}
         {rolling&&id==='US_SOFR'&&r&&bundle&&<SofrSchedule closures={bundle.feed.closures.US}/>}
        </footer></article>;
      })}
