@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT/'site'))
 from engine.curves import bootstrap
 KR='https://kasp.krx.co.kr/ktbasp/ktb/ktb40203'
 US='https://home.treasury.gov/resource-center/data-chart-center/interest-rates/'
-TENORS={'1 Mo':1,'1.5 Month':1.5,'2 Mo':2,'3 Mo':3,'4 Mo':4,'6 Mo':6,'1 Yr':12,'2 Yr':24,'3 Yr':36,'5 Yr':60,'7 Yr':84,'10 Yr':120,'20 Yr':240,'30 Yr':360}
+from source_contracts import TENORS
 def comparisons(rows,closed):
     history={}
     result={}

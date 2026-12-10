@@ -1,0 +1,2 @@
+holidays==0.110
+python-dateutil==4.0.0

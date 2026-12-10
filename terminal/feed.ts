@@ -25,6 +25,27 @@ export async function readFeed(revision:string|null) {
  if(!values.length)throw Error('요청한 공개 스냅숏을 불러올 수 없습니다.');
  return values.sort((a,b)=>b.feed.updated.localeCompare(a.feed.updated))[0];
 }
+type LivePatch = {
+ base:string,version:string,checked:string,sources:Record<string,string|null>,
+ series:Record<string,Point[]>,spreads:Record<string,Point[]>
+};
+export async function checkSources(base:Bundle) {
+ const response=await fetch('/api/latest?base='+base.version,{cache:'no-store',signal:AbortSignal.timeout(42000)});
+ if(!response.ok)throw Error('원천 조회 서비스 연결 실패');
+ const patch:LivePatch=await response.json();
+ if(patch.base!==base.version||!Number.isFinite(Date.parse(patch.checked)))throw Error('원천 응답 기준 불일치');
+ const feed={...base,series:{...base.series},spreads:{...base.spreads},version:patch.version,
+  updated:patch.version===base.version?base.updated:patch.checked};
+ for(const group of ['series','spreads'] as const){
+  for(const [key,tail] of Object.entries(patch[group])){
+   const series=feed[group][key];
+   if(!series||!tail.length)throw Error('원천 계열 불일치');
+   const points=[...series.points.filter(p=>p[0]<tail[0][0]),...tail];
+   feed[group][key]={...series,points};
+  }
+ }
+ return {feed,checked:patch.checked,sources:patch.sources};
+}
 function elapsed(start:string,end:string,holidays:Set<string>){
  const d=new Date(start+'T12:00:00Z');let count=0;
  for(d.setUTCDate(d.getUTCDate()+1);d.toISOString().slice(0,10)<=end;d.setUTCDate(d.getUTCDate()+1)){

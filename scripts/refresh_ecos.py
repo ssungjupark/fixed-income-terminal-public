@@ -11,19 +11,7 @@ import httpx
 DEST = Path(__file__).with_name('ecos_rates.json')
 START = date(2023, 12, 1)
 SEOUL = timezone(timedelta(hours=9))
-ITEMS = [
-    ('KR_POLICY','722Y001','0101000','한국은행 기준금리','policy_rate',0),
-    *[(f'KR_GOV{y}','817Y002',code,f'국고채({y}년)','benchmark_ytm',12*y)
-      for y,code in [(1,'010190000'),(2,'010195000'),(3,'010200000'),(5,'010200001'),
-                     (10,'010210000'),(20,'010220000'),(30,'010230000'),(50,'010240000')]],
-    ('KR_AA3','817Y002','010300000','회사채(3년, AA-)','benchmark_ytm',36),
-    ('KR_BBB3','817Y002','010320000','회사채(3년, BBB-)','benchmark_ytm',36),
-    ('KR_AA3_EVAL','817Y002','010310000','회사채(3년, AA-, 민평)','evaluated_ytm',36),
-    ('KR_CALL','817Y002','010101000','콜금리(1일, 전체거래)','overnight_unsecured',0),
-    ('KR_CD','817Y002','010502000','CD(91일)','money_market',3),
-    ('KR_CP','817Y002','010503000','CP(91일)','money_market',3),
-    ('KR_KOFR','817Y002','010901000','KOFR(공시RFR)','overnight_secured',0),
-]
+from source_contracts import ITEMS
 
 def collect():
     key=os.environ.get('ECOS_API_KEY')
