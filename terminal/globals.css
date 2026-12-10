@@ -5,3 +5,6 @@
 
 .light button.primary{color:#fff}
 .compact-nav{display:none}@media(max-width:760px){.compact-nav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.compact-nav .button{display:inline-flex;align-items:center}}
+
+.intraday{margin:9px 0 8px;min-width:0}.intraday>span,.intraday>a{font-size:10px;color:var(--muted)}.intraday>div{min-height:72px;margin:4px 0}.intraday iframe{display:block;max-width:100%}.intraday>a{color:var(--accent)}.metrics,.metric{min-width:0}
+@media(max-width:540px){.metric:has(.intraday){grid-column:1/-1}}

@@ -4,6 +4,19 @@ import {build} from 'esbuild';
 const compiled=await build({entryPoints:['terminal/feed.ts'],bundle:true,format:'esm',write:false});
 const {overview,history,events}=await import('data:text/javascript;base64,'+Buffer.from(compiled.outputFiles[0].contents).toString('base64'));
 const feed=JSON.parse(await readFile('site/data/terminal.json','utf8'));
+const calendarBuild=await build({entryPoints:['terminal/sofr.ts'],bundle:true,format:'esm',write:false});
+const {nextSofrPublication}=await import('data:text/javascript;base64,'+Buffer.from(calendarBuild.outputFiles[0].contents).toString('base64'));
+for(const [now,next] of [
+ ['2026-12-10T01:00Z','2026-12-10T13:00Z'], // 22:00 Seoul
+ ['2026-12-10T13:00Z','2026-12-11T13:00Z'],
+ ['2026-03-06T13:01Z','2026-03-09T12:00Z'], // DST starts over the weekend
+ ['2026-10-30T12:01Z','2026-11-02T13:00Z'],
+ ['2026-04-02T13:00Z','2026-04-06T12:00Z'], // NY Fed Good Friday exception
+ ['2026-07-02T13:00Z','2026-07-06T12:00Z'],
+ ['2026-12-23T14:00Z','2026-12-24T13:00Z'], // early close still publishes
+ ['2026-12-24T14:00Z','2026-12-28T13:00Z'],
+ ['2027-12-30T14:00Z','2027-12-31T13:00Z']
+])assert.equal(nextSofrPublication(Date.parse(now),feed.closures.US),Date.parse(next),now);
 const at=(date,market)=>overview(feed,date,market).observations;
 assert.equal(Number(at('2024-01-03','US').find(r=>r.series_id==='US_T120').rate_pct),3.91);
 const snapshot=at('2026-12-07','ALL');
