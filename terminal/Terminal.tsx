@@ -4,6 +4,7 @@ import type {ECharts} from 'echarts';
 
 import type {MarketRow as Row,Overview,MarketMeta as Meta,Event} from './contracts';
 import {readFeed, checkSources, overview, history as seriesHistory, events as calendar, names as sourceName} from './feed';
+import type {Decisions} from './feed';
 const number=(v:string|number|null|undefined,digits=2)=>v==null?'—':Number(v).toFixed(digits);
 const signed=(v:string|null|undefined)=>v==null?'—':`${Number(v)>0?'+':''}${number(v,1)}`;
 const seoulToday=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
@@ -23,6 +24,7 @@ export default function Terminal(){
  const [bundle,setBundle]=useState<Awaited<ReturnType<typeof readFeed>>|null>(null);
  const [rolling,setRolling]=useState(false);const sequence=useRef(0);
  const [checked,setChecked]=useState('');
+ const [policies,setPolicies]=useState<Decisions>({});
  const [saved,setSaved]=useState({version:'',updated:''});
  const searchRef=useRef<HTMLInputElement>(null);const chartRef=useRef<HTMLDivElement>(null);const chart=useRef<ECharts|null>(null);
  const load=useCallback(async(d:string,c:string,m:string,mkt:string,snapshotId?:string,live=false)=>{
@@ -33,13 +35,15 @@ export default function Terminal(){
    const chosen=!live&&snapshotId?url.searchParams.get('version'):null;
    const {feed:base,sha}=await readFeed(chosen);
    let feed=base, checkedAt='', report='';
+   let decisions:Decisions={};
    if(id!==sequence.current)return;
    if(live){
     setInfo('한국은행 ECOS · 미국 재무부 · 뉴욕 연은 공식 원천 조회 중…');
     try{
      const result=await checkSources(base);
      feed=result.feed;
-     checkedAt=Object.values(result.sources).some(Boolean)?result.checked:'';
+     decisions=result.policies;
+     checkedAt=[...Object.values(result.sources),...Object.values(decisions)].some(Boolean)?result.checked:'';
      report=Object.entries(result.sources).map(([name,day])=>name+' '+(day?'최근 관측 '+day:'연결 실패 · 저장본 사용')).join(' / ');
     }catch{report='공식 원천에 연결하지 못해 저장본을 표시합니다.';}
    }
@@ -47,6 +51,7 @@ export default function Terminal(){
    if(snapshotId&&snapshotId!==feed.version)throw Error('고정 링크의 스냅숏과 공개본이 일치하지 않습니다. 최신 원천 조회를 선택하세요.');
    if(c&&Date.parse(c)<Date.parse(feed.updated))throw Error('해당 정보가용시각에 생성된 공개본이 없습니다. 정보가용시각을 비우거나 최신 원천 조회를 선택하세요.');
    const asof=d; const data=overview(feed,asof,mkt);
+   setPolicies(decisions);
    setChecked(checkedAt);setSaved({version:base.version,updated:base.updated});
    setData(data);setBundle({feed,sha});setEvents(calendar(feed,asof));setRolling(live);setDate(d);setMarket(mkt);setMode(m);
    setCutoff(live?'':utcInput(feed.updated));
@@ -130,7 +135,25 @@ export default function Terminal(){
    {tab==='market'&&<>
     <div className="info-strip"><span>ⓘ</span><span>{data?.history_warning||'시장 자료를 불러옵니다.'}<br/>{meta?(rolling?'최신 조회':'고정 조회'):'조회 중'} · 조회 기준일 {meta?.as_of||'—'} · {rolling&&checked?'원천 조회 완료 '+time(checked):'저장본 생성 '+time(meta?.knowledge_cutoff)} KST</span><span className="snapshot">{meta&&<a href={'/market?'+new URLSearchParams({snapshot:saved.version,date:meta.as_of,cutoff:saved.updated,mode:meta.mode,market,source,selected,version:bundle?.sha||''})}>{saved.version!==meta.snapshot_id?'저장본 고정 링크':'고정 링크'} · {saved.version.slice(0,8)}</a>}</span></div>
     <div className="metrics">
-     {[source==='ecos_sample'?'KR_POLICY_SAMPLE':'KR_POLICY','US_TARGET_LOW','US_SOFR','US_T120'].map(id=>{const r=rows.find(x=>x.series_id===id);const hi=id==='US_TARGET_LOW'?rows.find(x=>x.series_id==='US_TARGET_HIGH'):undefined;return <article className="metric" key={id}><div>{id==='KR_POLICY'?'한국은행 기준금리':id==='KR_POLICY_SAMPLE'?'한국은행 기준금리 · 샘플':id==='US_TARGET_LOW'?'연준 목표 범위':id==='US_SOFR'?'SOFR · 담보 익일물':'미국 국채 10년'}<span>{r?.market||'—'}</span></div><strong>{r?`${number(r.rate_pct,r.market==='KR'?3:2)}${hi?`–${number(hi.rate_pct)}`:''}`:'—'}<small>%</small></strong><footer><span>{r?.obs_date||'해당 시점 미확보'}{r?' · '+freshness(r,meta?.as_of):''}</span><span className={Number(r?.changes.d1.bp)<0?'negative':'positive'}>{r?.changes.d1.bp!=null?`전일 ${signed(r.changes.d1.bp)} bp (${r.changes.d1.baseline_date?.slice(5)})`:'비교값 없음'}</span></footer></article>;})}
+     {['KR_POLICY','US_TARGET_LOW','US_SOFR','US_T120'].map(id=>{
+      const r=rows.find(x=>x.series_id===id);
+      const region=id==='KR_POLICY'?'KR':'US';
+      const policy=id==='KR_POLICY'||id==='US_TARGET_LOW';
+      const headline=rolling&&policy&&source==='all'&&(market==='ALL'||market===region)&&(!search||!!r);
+      const decision=headline?policies[region]:null;
+      const upper=id==='US_TARGET_LOW'?rows.find(x=>x.series_id==='US_TARGET_HIGH'):undefined;
+      const title=id==='KR_POLICY'?'한국은행 기준금리':id==='US_TARGET_LOW'?'연준 목표 범위':id==='US_SOFR'?'SOFR · 담보 익일물':'미국 국채 10년';
+      const rate=headline?(decision?number(decision.low)+(decision.high?'–'+number(decision.high):''):'—'):
+       (r?number(r.rate_pct,r.market==='KR'?3:2)+(upper?'–'+number(upper.rate_pct):''):'—');
+      const delta=headline?decision?.bp:r?.changes.d1.bp;
+      return <article className="metric" key={id}><div>{title}<span>{region}</span></div><strong>{rate}<small>%</small></strong>
+       <footer>{decision?<><a href={decision.url} target="_blank" rel="noreferrer">{region==='US'?'FOMC 결정문':'한국은행 변경 이력'} ↗</a>
+        {decision.announced&&<span>발표 {time(decision.announced)} KST</span>}
+        <span>{region==='US'?'미국 효력일':'최근 변경일'} {decision.effective||'미확인'}</span></>:
+        <span>{headline?'정책 결정 원문 조회 실패':r?(id==='US_TARGET_LOW'?'EFFR 관측일 ':'일별 관측일 ')+r.obs_date:'해당 시점 미확보'}</span>}
+        {delta!=null&&<span className={Number(delta)<0?'negative':Number(delta)>0?'positive':''}>{headline?(region==='KR'?'직전 금리 대비':'이번 결정'):'직전 영업일 대비'} {signed(delta)} bp {!headline&&r?.changes.d1.baseline_date?'('+r.changes.d1.baseline_date+')':''}</span>}
+       </footer></article>;
+     })}
     </div>
     <div className="market-grid"><section className="panel rates-panel"><div className="panel-heading"><h2>시장금리 <span>Market Rates</span></h2><div className="segmented">{[['ALL','전체'],['KR','한국'],['US','미국']].map(([v,n])=><button key={v} aria-pressed={market===v} className={market===v?'on':''} disabled={busy} onClick={()=>switchMarket(v)}>{n}</button>)}</div></div>
      <div className="table-tools"><label>원천<select aria-label="원천 필터" value={source} onChange={e=>filterSource(e.target.value)}><option value="all">모든 원천</option>{Object.entries(sourceName).filter(([id])=>Object.values(bundle?.feed.series||{}).some(s=>s.source===id)).map(([id,n])=><option key={id} value={id}>{n}</option>)}</select></label><span>{rows.length}개 지표 · 금리 % / 변화 bp</span><button disabled={busy} onClick={()=>void refreshData()}>↻ 원천 갱신</button><button disabled={!rows.length} onClick={exportCsv}>↓ CSV</button></div>

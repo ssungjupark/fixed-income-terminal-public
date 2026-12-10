@@ -6,7 +6,7 @@
   "functions": {
     "api/latest.py": {
       "maxDuration": 45,
-      "includeFiles": "{scripts/market_model.py,scripts/source_contracts.py,site/data/terminal.json}",
+      "includeFiles": "{scripts/market_model.py,scripts/source_contracts.py,scripts/policy_decisions.py,site/data/terminal.json}",
       "excludeFiles": "{node_modules/**,dist/**,site/runtime/**}"
     }
   },

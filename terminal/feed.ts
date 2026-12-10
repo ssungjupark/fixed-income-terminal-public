@@ -25,9 +25,11 @@ export async function readFeed(revision:string|null) {
  if(!values.length)throw Error('요청한 공개 스냅숏을 불러올 수 없습니다.');
  return values.sort((a,b)=>b.feed.updated.localeCompare(a.feed.updated))[0];
 }
+export type Decision = {low:string,high:string|null,bp:string|null,announced:string|null,effective:string|null,url:string};
+export type Decisions = Partial<Record<'US'|'KR',Decision|null>>;
 type LivePatch = {
  base:string,version:string,checked:string,sources:Record<string,string|null>,
- series:Record<string,Point[]>,spreads:Record<string,Point[]>
+ series:Record<string,Point[]>,spreads:Record<string,Point[]>,policies:Decisions
 };
 export async function checkSources(base:Bundle) {
  const response=await fetch('/api/latest?base='+base.version,{cache:'no-store',signal:AbortSignal.timeout(42000)});
@@ -44,7 +46,7 @@ export async function checkSources(base:Bundle) {
    feed[group][key]={...series,points};
   }
  }
- return {feed,checked:patch.checked,sources:patch.sources};
+ return {feed,checked:patch.checked,sources:patch.sources,policies:patch.policies??{}};
 }
 function elapsed(start:string,end:string,holidays:Set<string>){
  const d=new Date(start+'T12:00:00Z');let count=0;
@@ -60,7 +62,7 @@ function row(feed:Bundle,id:string,s:Series,p:Point,asof:string):MarketRow{
   const d=deltas[i];return [k,{bp:d?.[1]??null,baseline_date:d?.[0]??null,baseline_value:d?.[2]??null,
    current_date:day,target_date:null,reason:d?null:'허용 공백 내 비교값 없음'}];
  }));
- return {series_id:id,id:Number(day.replaceAll('-','')),name:s.name,source_id:s.source,market:s.market,
+ return {series_id:id,id:Number(day.replaceAll('-','')),name:id.startsWith('US_TARGET_')?s.name+' · EFFR 관측일':s.name,source_id:s.source,market:s.market,
   currency:s.market==='KR'?'KRW':'USD',quote_kind:s.kind,tenor_months:s.months,frequency:'daily',obs_date:day,
   effective_date:effective,rate_pct:pct,value:decimal,changes,available_at:captured,ingested_at:captured,event_at:null,
   quality:s.source==='bok'?'정책 결정 효력 기준':'공식 원표 관측',availability_basis:'공개 원표 수집 시각 기준 · 최초 공표 빈티지 미확인',

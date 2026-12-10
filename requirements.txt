@@ -1,2 +1,3 @@
 holidays==0.110
 python-dateutil==4.0.0
+beautifulsoup4==4.15.0

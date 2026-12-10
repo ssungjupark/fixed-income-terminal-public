@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 
 from scripts.market_model import change
 from scripts.source_contracts import ITEMS, TENORS
+from scripts.policy_decisions import bok, fomc
 
 ROOT = Path(__file__).resolve().parents[1]
 SEOUL = timezone(timedelta(hours=9))
@@ -131,7 +132,10 @@ def collect(base):
     tasks = {'ECOS 시장금리': (ecos, '817Y002'), 'ECOS 기준금리': (ecos, '722Y001'),
              '미국 재무부': (treasury,), 'SOFR': (nyfed, 'secured/sofr'), 'EFFR': (nyfed, 'unsecured/effr')}
     statuses, rates = {}, {}
-    with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
+    policies = {}
+    with ThreadPoolExecutor(max_workers=len(tasks)+2) as pool:
+        policy_requests = {'US': pool.submit(fomc,fetch,datetime.now(timezone.utc)),
+                           'KR': pool.submit(bok,fetch,today)}
         requests = {label: pool.submit(fn, *args, today) for label, (fn, *args) in tasks.items()}
         for label, future in requests.items():
             try:
@@ -143,6 +147,11 @@ def collect(base):
             except Exception:
                 # An ECOS exception may contain the credential-bearing request URL.
                 statuses[label] = None
+        for market, future in policy_requests.items():
+            try:
+                policies[market] = future.result()
+            except Exception:
+                policies[market] = None
     checked = datetime.now(timezone.utc).isoformat()
     series, spreads = {}, {}
     for ident, incoming in rates.items():
@@ -166,7 +175,7 @@ def collect(base):
     version = base['version']
     if series or spreads:
         version = sha256(json.dumps([version, series, spreads], sort_keys=True).encode()).hexdigest()
-    return dict(base=base['version'], version=version, checked=checked, sources=statuses, series=series, spreads=spreads)
+    return dict(base=base['version'], version=version, checked=checked, sources=statuses, policies=policies, series=series, spreads=spreads)
 
 
 class handler(BaseHTTPRequestHandler):
