@@ -69,7 +69,8 @@ export default function Terminal(){
   setDark(localStorage.getItem('fit-theme')!=='light');setDate(d);setMode(m);setCutoff(c?utcInput(c):'');setMarket(mkt);setSource(u.get('source')||'all');setSelected(u.get('selected')||'US_T120');
   void load(d,c,m,mkt,u.get('snapshot')||undefined,!u.has('snapshot')&&!u.has('date')&&!c&&m==='latest_revised');
   const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){searchRef.current?.blur();}if(e.key==='/'&&!(e.target as HTMLElement).closest('input,textarea,select')){e.preventDefault();searchRef.current?.focus();}};
-  window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+  window.addEventListener('keydown',key);
+  return()=>{sequence.current++;window.removeEventListener('keydown',key);};
  },[load]);
  const rows=useMemo(()=>data?.observations.filter(r=>(source==='all'?!(archive(r.source_id)&&r.stale):r.source_id===source)&&(!search||`${r.name} ${r.series_id} ${r.source_id}`.toLowerCase().includes(search.toLowerCase())))||[],[data,source,search]);
  const active=rows.find(r=>r.series_id===selected)||rows[0];
