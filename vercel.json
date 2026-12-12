@@ -33,6 +33,38 @@
     {
       "source": "/market",
       "destination": "/index.html"
+    },
+    {
+      "source": "/curves",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/strategies",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bonds",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bonds/:id/analytics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolios",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portfolios/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/repo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/analysis.html",
+      "destination": "/index.html"
     }
   ],
   "trailingSlash": false

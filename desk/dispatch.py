@@ -1,0 +1,58 @@
+"""Route the terminal's local screen contracts to the browser's Python engine."""
+from datetime import date, datetime, timezone, timedelta
+from decimal import Decimal
+import json
+from urllib.parse import urlsplit, parse_qsl, unquote
+from uuid import UUID
+from services import bonds, db
+from services import portfolio_models as pm, repo_models as rm
+
+def route(path, body, key, feed):
+    url = urlsplit(path)
+    parts = [unquote(v) for v in url.path.strip('/').split('/')]
+    q = dict(parse_qsl(url.query))
+    day = date.fromisoformat(q['day']) if q.get('day') else datetime.now(timezone(timedelta(hours=9))).date()
+    if parts == ['snapshots']:
+        return db.snapshot(body, feed)
+    if parts == ['bonds']:
+        return bonds.search(q.get('namespace','actual'),q.get('q',''),q.get('currency'),
+            date.fromisoformat(q.get('as_of',str(day))),datetime.fromisoformat(q['cutoff']) if q.get('cutoff') else datetime.now(timezone.utc),
+            int(q.get('offset',0)),int(q.get('limit',15)),q.get('asset_type'),
+            Decimal(q['min_coupon']) if q.get('min_coupon') else None,Decimal(q['max_coupon']) if q.get('max_coupon') else None,
+            date.fromisoformat(q['maturity_from']) if q.get('maturity_from') else None,date.fromisoformat(q['maturity_to']) if q.get('maturity_to') else None)
+    if parts[0]=='bonds' and len(parts)==2:
+        return bonds.detail(parts[1],int(q['version_id']) if q.get('version_id') else None)
+    if parts == ['analytics','price']:
+        return bonds.analyze(bonds.PriceInput(**body))
+    if parts[0] in {"curves","scenarios","strategies","backtests"}:
+        from services import curves
+    if parts==['curves','fit']:return curves.build(curves.Selection(**body))
+    if parts[0]=='curves':return curves.build(curves.Selection(**curves.read('curve',parts[1])))
+    if parts==['scenarios']:return curves.scenario(curves.Scenario(**body))
+    if parts==['strategies','compare']:return curves.compare(curves.Compare(**body))
+    if parts==['backtests']:return curves.run_backtest(curves.Backtest(**body))
+    from services import portfolios as books, repo_api
+    if parts==['repo','example']:return repo_api.example(rm.Example(**body))
+    if parts[0]=='valuations':return books.read_close(parts[1])
+    if parts==['portfolios']:return books.list_books() if body is None else books.create(pm.Book(**body))
+    if parts[0]=='portfolios':
+        ident=UUID(parts[1])
+        action='/'.join(parts[2:])
+        if not action:return books.detail(ident,day)
+        if action=='repos' and body is None:return repo_api.desk(ident,day)
+        if action=='repos/stress':return repo_api.stress_book(ident,rm.Stress(**body))
+        if action=='valuations':return books.close(ident,pm.Closing(**body))
+        if len(parts)==5 and parts[2]=='trades':
+            model,kind={'reversals':(pm.Reversal,'reverse'),'corrections':(pm.Correction,'amend')}[parts[4]]
+            return books.submit(ident,key,kind,model(**body),int(parts[3]))
+        model,kind={'cashflows':(pm.Cash,'cash'),'trades':(pm.Trade,'trade'),'trades/preview':(pm.Trade,'trade'),
+            'reservations':(pm.Reserve,'reserve'),'repos':(rm.Contract,'repo'),'repos/preview':(rm.Contract,'repo'),
+            'repos/allocations':(rm.Replace,'repo_replace'),'repos/margins':(rm.MarginEvent,'repo_margin')}[action]
+        return books.submit(ident,key,kind,model(**body),preview=action.endswith('/preview'))
+    raise ValueError('지원하지 않는 작업 화면입니다')
+
+def dispatch(raw, feed_raw):
+    request=json.loads(raw)
+    db.initialize()
+    result=route(request['path'],request.get('body'),request.get('key'),json.loads(feed_raw) if feed_raw else None)
+    return json.dumps(result,default=str,allow_nan=False)
