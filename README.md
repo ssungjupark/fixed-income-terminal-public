@@ -35,6 +35,8 @@ GitHub Actions의 **Refresh public rates**가 한국시간 화~토 09:23에 미�
 
 최신 조회의 연준 목표 범위 카드는 연준 통화정책 RSS에서 최신 FOMC 성명을 읽어 발표된 목표 범위와 변동폭을 표시하고 시행지침의 효력일을 별도로 표시합니다. 한국은행 기준금리 카드는 공식 기준금리 변경 이력에서 현재 수준과 직전 변경 대비 변동폭을 읽습니다. 정책 원문 확인에 실패하면 카드에 오류를 표시합니다. 일별 표와 고정 조회에서 연준 목표 범위는 뉴욕 연은 EFFR 관측일 기준입니다. SOFR 카드의 다음 정기 공시는 뉴욕 오전 8시경을 한국시간으로 변환합니다. 주말과 미국 채권시장 휴일을 건너뛰고 서머타임을 반영합니다. 미국 10년물 카드의 수치는 미 재무부 일별 파 수익률입니다. ‘10년물 장중 수익률 보기’에서 TradingView의 미국 10년물 현물 수익률 페이지를 엽니다. 공급자가 TVC:US10Y의 외부 위젯 표시를 제한하므로 장중 숫자는 원문에서 조회합니다. CSV·bp 비교·과거 조회에는 공식 일별 관측을 사용합니다.
 
+시장 홈의 미국 국채 시계열은 2023년 12월부터 미 재무부 연도별 CSV와 당해 연도 일별 관측을 합칩니다. 완료 연도 원표를 다시 수집하려면 프로젝트 루트에서 `python scripts/treasury_history.py`, `python scripts/terminal_data.py`를 순서대로 실행합니다. 연도별 원문 주소와 SHA-256은 `scripts/treasury_reference.json`에 기록합니다.
+
 시장 홈은 만기별 실제 관측일을 기준으로 전일과 전주 변동을 bp로 표시합니다. 전일은 직전 시장 영업일, 전주는 7달력일 전이 기준이며 결측 시 최대 5영업일까지 소급합니다. 비교일을 직접 고르는 기간 비교와는 별도로 표시합니다. 시장 홈의 국내 관측일은 ECOS에 실제로 수록된 각 계열의 마지막 날짜입니다.
 
 Windows에서 수동으로 갱신하려면 `python -m pip install httpx beautifulsoup4 holidays python-dateutil` 후 `python scripts/refresh.py`, `npm ci`, `npm test`, `npm run build`를 순서대로 실행합니다. 검증한 공개 데이터 파일을 이 저장소의 main에 푸시합니다. 사이트 코드 변경 시에는 이 공개 프로젝트 폴더에서 `npx vercel deploy --prod --yes --project fixed-income-terminal-public --scope ssungjupark`를 실행합니다. 금리 데이터만 변경된 경우 별도 Vercel 재배포는 필요하지 않습니다.

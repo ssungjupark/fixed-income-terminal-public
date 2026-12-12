@@ -79,7 +79,7 @@ export default function Terminal(){
   void import('echarts').then(e=>{
    if(disposed||!chartRef.current)return;
    chart.current=e.init(chartRef.current);const color=dark?'#aabdc8':'#506570';
-   const points=history.flatMap(r=>r.break_before?[[r.obs_date,null],[r.obs_date,r.rate_pct]]:[[r.obs_date,r.rate_pct]]);
+   const points=history.flatMap(r=>r.break_before?[[null,null],[r.obs_date,r.rate_pct]]:[[r.obs_date,r.rate_pct]]);
    chart.current.setOption({animation:false,backgroundColor:'transparent',textStyle:{fontFamily:'Segoe UI, Malgun Gothic, sans-serif',color},tooltip:{trigger:'axis',valueFormatter:(v:unknown)=>v==null?'결측':`${v}%`},grid:{left:52,right:25,top:27,bottom:55},xAxis:{type:'time',axisLabel:{color,hideOverlap:true},axisLine:{lineStyle:{color:'#344550'}}},yAxis:{type:'value',name:'금리 (%)',scale:true,axisLabel:{color},splitLine:{lineStyle:{color:dark?'#22323e':'#e0e7eb'}}},dataZoom:[{type:'inside',start:0,end:100},{type:'slider',height:14,bottom:5,borderColor:'transparent',textStyle:{color},brushSelect:false}],series:[{type:'line',name:active?.name,data:points,showSymbol:true,symbolSize:5,connectNulls:false,lineStyle:{color:'#55c5be',width:2},itemStyle:{color:'#55c5be'}}]});
    resize=new ResizeObserver(()=>chart.current?.resize());resize.observe(chartRef.current);
   });

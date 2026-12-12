@@ -50,18 +50,20 @@ def build():
                 c=change(row,history,kind_id)
                 deltas.append([str(c['baseline_date']),str(c['bp']),str(c['baseline_value'])] if c['bp'] is not None else None)
             old=prior.get(stamp)
-            captured=old[3] if old and Decimal(old[1])==pct and effective==old[2] else collected
+            captured=old[3] if old and Decimal(old[1])==pct and effective==old[2] else (collected[stamp] if isinstance(collected,dict) else collected)
             output.append([stamp,str(pct),effective,captured,deltas,str(row['value'])])
             history.append(row)
         series[key]=dict(name=name,market=market,source=source,kind=kind,months=months,url=url,points=output)
     reference=json.loads(Path(__file__).with_name('treasury_reference.json').read_text(encoding='utf-8'))
+    us_captured={d:reference['captured'] for d in reference['observed']}
+    us_captured.update(dict.fromkeys(data['US'],data['market_updated']['US']))
     data['US']={**reference['observed'],**data['US']}
     for tenor in sorted({t for row in data['US'].values() for t in row},key=float):
         if tenor=='1.5':continue
         m=int(tenor)
         name='미 국채 '+(f'{m} Mo' if m<12 else f'{m//12} Yr')
         add(f'US_T{m}',name,'US','treasury','par_yield',m,US,
-            {d:(r[tenor],d) for d,r in data['US'].items() if tenor in r},data['market_updated']['US'])
+            {d:(r[tenor],d) for d,r in data['US'].items() if tenor in r},us_captured)
     for ident,item in ecos['series'].items():
         add(ident,item['name'],'KR','ecos',item['kind'],item['months'],ECOS,
             {d:(v,d) for d,v in item['rates'].items()},ecos['captured'])
@@ -82,7 +84,7 @@ def build():
         l,r=series[left],series[right]
         rhs={p[0]:Decimal(p[1]) for p in r['points']}
         points={p[0]:(Decimal(p[1])-rhs[p[0]],p[0]) for p in l['points'] if p[0] in rhs}
-        add(ident,name,l['market'],l['source'],'spread',0,l['url'],points,ecos['captured'] if l['market']=='KR' else data['market_updated']['US'])
+        add(ident,name,l['market'],l['source'],'spread',0,l['url'],points,ecos['captured'] if l['market']=='KR' else us_captured)
         spreads[ident]={**series.pop(ident),'legs':[left,right]}
         for point in spreads[ident]['points']:
             point.append(str(Decimal(point[1])*100))

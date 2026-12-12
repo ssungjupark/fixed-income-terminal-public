@@ -18,6 +18,19 @@ for(const [now,next] of [
  ['2027-12-30T14:00Z','2027-12-31T13:00Z']
 ])assert.equal(nextSofrPublication(Date.parse(now),feed.closures.US),Date.parse(next),now);
 const at=(date,market)=>overview(feed,date,market).observations;
+// Treasury annual CSVs: the market chart must include the interior of each year.
+const tenYears=history(feed,'US_T120','2025-12-31','ALL');
+for(const [year,count] of [['2024',250],['2025',249]]){
+ assert.equal(tenYears.filter(p=>p.obs_date.startsWith(year)).length,count);
+}
+for(const [date,pct] of [['2024-06-28',4.36],['2025-06-30',4.24],['2025-11-28',4.02]]){
+ const row=tenYears.find(p=>p.obs_date===date);
+ assert.equal(Number(row?.rate_pct),pct);
+}
+const dec1=tenYears.find(p=>p.obs_date==='2025-12-01');
+assert.equal(dec1.break_before,false);
+assert.equal(dec1.changes.d1.baseline_date,'2025-11-28');
+assert.equal(Number(dec1.changes.d1.bp),7);
 assert.equal(Number(at('2024-01-03','US').find(r=>r.series_id==='US_T120').rate_pct),3.91);
 const snapshot=at('2026-12-07','ALL');
 for(const id of ['KR_POLICY','US_T120','US_SOFR','US_TARGET_LOW','US_TARGET_HIGH'])assert.ok(snapshot.find(r=>r.series_id===id));
