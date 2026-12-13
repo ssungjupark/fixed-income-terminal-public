@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from decimal import Decimal
+from functools import lru_cache
 import json
 from pathlib import Path
 import sqlite3
@@ -32,9 +33,7 @@ def connect():
     finally:
         db.close()
 
-def initialize():
-    if DATABASE.exists():
-        return
+def create_workspace():
     with connect() as db:
         db.executescript("""
           CREATE TABLE bond_terms(version_id INTEGER PRIMARY KEY,bond_id TEXT,namespace TEXT,
@@ -51,6 +50,30 @@ def initialize():
             cols = list(term)
             db.execute(f"INSERT INTO bond_terms({','.join(cols)}) VALUES({','.join('?' for _ in cols)})",
                        tuple(term[k] for k in cols))
+
+@lru_cache(maxsize=1)
+def ktb_catalog():
+    return json.loads((ROOT / 'ktb_terms.json').read_text(encoding='utf-8'))
+
+def initialize():
+    created = not DATABASE.exists()
+    if created:
+        create_workspace()
+    with connect() as db:
+        existing = {r['version_id']: r for r in db.execute(
+            "SELECT version_id,bond_id,evidence_sha256 FROM bond_terms WHERE source_id='mofe_ktb_notice'")}
+        pending = []
+        for term in ktb_catalog():
+            row = existing.get(term['version_id'])
+            if row is None:
+                pending.append(term)
+            elif (row['bond_id'], row['evidence_sha256']) != (term['bond_id'], term['evidence_sha256']):
+                raise ValueError('기존 국고채 조건 버전과 배포 자료가 일치하지 않습니다')
+        if pending:
+            cols = list(pending[0])
+            db.executemany(f"INSERT INTO bond_terms({','.join(cols)}) VALUES({','.join('?' for _ in cols)})",
+                           [tuple(t[k] for k in cols) for t in pending])
+    return created or bool(pending)
 
 def snapshot(payload, feed):
     if payload['mode'] != 'latest_revised':

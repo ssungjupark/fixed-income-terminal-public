@@ -17,6 +17,7 @@ def search(namespace,query,currency,as_of,cutoff,offset,limit,asset_type='',min_
     with connect() as conn:
         entries=conn.execute('SELECT b.* '+READ+
             ' WHERE namespace=? AND available_at<=? ORDER BY bond_id,version_id DESC',(namespace,cutoff)).fetchall()
+    query_key=''.join(query.casefold().split())
     def match(row):
         return (row['issue']<=as_of and (not currency or currency==row['currency'])
                 and (not asset_type or asset_type==row['asset_type'])
@@ -24,7 +25,7 @@ def search(namespace,query,currency,as_of,cutoff,offset,limit,asset_type='',min_
                 and (max_coupon is None or row['coupon_pct']<=max_coupon)
                 and (maturity_from is None or row['maturity']>=maturity_from)
                 and (maturity_to is None or row['maturity']<=maturity_to)
-                and query.casefold() in ' '.join(str(row[k]) for k in ('bond_id','issuer','name','asset_type')).casefold())
+                and any(query_key in ''.join(row[k].casefold().split()) for k in ('bond_id','issuer','name','asset_type')))
     filtered=sorted(filter(match,entries),key=lambda r:(r['maturity'],r['bond_id']))
     return dict(rows=filtered[offset:offset+limit],total=len(filtered),offset=offset,cutoff=cutoff,as_of=as_of)
 

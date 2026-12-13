@@ -23,9 +23,9 @@ export default function Screener(){
  const bond=rows.find(b=>b.bond_id===selected)||rows[0];
  const nav=new URLSearchParams(params);if(bond){nav.set('selected',bond.bond_id);nav.set('version',String(bond.version_id));}
  return <Workspace title="채권 검색" sub="Bond Screener" screen="SCR" params={nav}>
- <div className="bond-toolbar"><div className="segmented">{[['actual','실제 발행채'],['synthetic','합성 검산채']].map(([v,n])=><button className={space===v?'on':''} key={v} onClick={()=>change('namespace',v)}>{n}</button>)}</div><span>공개 범위 · 미 재무부 발행조건 / 합성 검산 · {params.get('as_of')}</span></div>
+ <div className="bond-toolbar"><div className="segmented">{[['actual','실제 발행채'],['synthetic','합성 검산채']].map(([v,n])=><button className={space===v?'on':''} key={v} onClick={()=>change('namespace',v)}>{n}</button>)}</div><span>공개 범위 · 한국 국고채 / 미국 국채 / 합성 검산 · {params.get('as_of')}</span></div>
  <div className="screen-grid"><section className="panel bond-filters"><div className="panel-heading"><h2>검색 조건</h2></div><div className="fields">
- <label>종목 · ISIN · CUSIP · 발행인<input value={params.get('q')||''} onChange={e=>change('q',e.target.value)} placeholder="국고, U.S. Treasury, T01"/></label>
+ <label>종목명 · 종목코드 · 발행인<input value={params.get('q')||''} onChange={e=>change('q',e.target.value)} placeholder="국고채 3년, 03625-2912, CUSIP"/></label>
  <label>조회 기준일<input type="date" value={params.get('as_of')||''} onChange={e=>{if(e.target.value)change('as_of',e.target.value)}}/></label>
  <label>통화<select value={params.get('currency')||''} onChange={e=>change('currency',e.target.value)}><option value="">전체 통화</option><option>KRW</option><option>USD</option></select></label>
  <label>채권 종류<input value={params.get('asset_type')||''} onChange={e=>change('asset_type',e.target.value)} placeholder="국고채, 미국 국채 등"/></label>

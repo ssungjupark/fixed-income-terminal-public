@@ -1,6 +1,7 @@
 """Browser service contracts against the local reference vectors T01, T06 and T07."""
 import json
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 import sys
 import tempfile
@@ -32,6 +33,43 @@ class DeskTest(unittest.TestCase):
         self.assertAlmostEqual(priced['clean'],96.2829015972,8)
         solved=self.call('/analytics/price',dict(inputs,value=priced['clean'],input_kind='clean'))
         self.assertAlmostEqual(solved['ytm_pct'],6,7)
+
+    def test_korean_catalog_upgrade_preserves_books(self):
+        db.DATABASE=Path(self.temp.name)/'previous.sqlite'
+        db.create_workspace()
+        before=self.call('/portfolios',dict(name='기존 장부',namespace='synthetic'))
+        self.call('/portfolios/'+str(before['id'])+'/cashflows',
+                  dict(day='2024-01-15',currency='KRW',amount=10000),'prior-deposit')
+        self.assertTrue(db.initialize())
+        self.assertFalse(db.initialize())
+        result=self.call('/bonds?currency=KRW&q=국고채&as_of=2026-12-13&cutoff=2026-12-31T00:00:00Z&limit=100')
+        self.assertGreaterEqual(result['total'],15)
+        self.assertEqual(len({r['bond_id'] for r in result['rows']}),result['total'])
+        self.assertTrue(all(r['namespace']=='actual' for r in result['rows']))
+        old=self.call('/portfolios/'+str(before['id'])+'?day=2024-01-15')
+        self.assertEqual(old['revision'],1)
+        self.assertEqual(self.call('/bonds/SYN-T01')['version_id'],1)
+
+    def test_real_korean_bond_search_price_and_inverse(self):
+        r=self.call('/bonds?q=국고%2003625-2912&currency=KRW&as_of=2026-12-13&cutoff=2026-12-31T00:00:00Z')
+        self.assertEqual(r['total'],1)
+        bond=r['rows'][0]
+        self.assertEqual((bond['bond_id'],bond['coupon_pct'],bond['maturity']),
+                         ('KTB-03625-2912-0300',Decimal('3.625'),date(2029,12,10)))
+        self.assertEqual(self.call('/bonds?q=03625-2912&cutoff=2026-11-01T00:00:00Z')['total'],0)
+        inputs=dict(bond_id=bond['bond_id'],version_id=bond['version_id'],settlement='2026-12-11',
+                    value=3.5,input_kind='yield_pct')
+        result=self.call('/analytics/price',inputs)
+        # Six remaining payments. Simple discount over 181/182 of the first coupon period.
+        d=Decimal
+        coupon=d('3.625')/2
+        semi=d('0.035')/2
+        dirty=(sum(coupon/(1+semi)**i for i in range(6))+100/(1+semi)**5)/(1+semi*181/182)
+        self.assertAlmostEqual(result['dirty'],float(dirty),10)
+        self.assertAlmostEqual(result['clean'],float(dirty-coupon/182),10)
+        inverse=self.call('/analytics/price',dict(inputs,input_kind='clean',value=result['clean']))
+        self.assertAlmostEqual(inverse['ytm_pct'],3.5,8)
+        self.assertGreater(result['dv01_position'],0)
 
     def test_curves_and_strategy(self):
         data=json.loads((ROOT/'site/data/terminal.json').read_text(encoding='utf8'))

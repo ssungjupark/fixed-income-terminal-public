@@ -42,10 +42,10 @@ async function run(data){
    if(bytes)py.FS.writeFile(file,bytes);else if(py.FS.analyzePath(file).exists)py.FS.unlink(file);
    const raw=py.globals.get('dispatch');
    let result;
-   try{result=JSON.parse(raw(JSON.stringify({path:data.path,body:data.body,key:data.key}),data.feed?JSON.stringify(data.feed):''));}
+   try{result=JSON.parse(raw(JSON.stringify({path:data.path,body:data.body,key:data.key}),data.feed?JSON.stringify(data.feed):'',true));}
    finally{raw.destroy();}
-   if(!bytes||data.body!==undefined||data.path.startsWith('/curves/'))await access(db,py.FS.readFile(file));
-   return result;
+   if(result.catalogChanged||data.body!==undefined||data.path.startsWith('/curves/'))await access(db,py.FS.readFile(file));
+   return result.value;
   }finally{db.close();}
  });
 }

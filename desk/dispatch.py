@@ -51,8 +51,10 @@ def route(path, body, key, feed):
         return books.submit(ident,key,kind,model(**body),preview=action.endswith('/preview'))
     raise ValueError('지원하지 않는 작업 화면입니다')
 
-def dispatch(raw, feed_raw):
+def dispatch(raw, feed_raw, report_catalog=False):
     request=json.loads(raw)
-    db.initialize()
+    catalog_changed=db.initialize()
     result=route(request['path'],request.get('body'),request.get('key'),json.loads(feed_raw) if feed_raw else None)
+    if report_catalog:
+        result={'value':result,'catalogChanged':catalog_changed}
     return json.dumps(result,default=str,allow_nan=False)
