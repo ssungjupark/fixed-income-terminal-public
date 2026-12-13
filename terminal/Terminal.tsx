@@ -14,7 +14,7 @@ const archive=(id:string)=>id==='ecos_sample'||id==='bok_monthly';
 const freshness=(r:Row,asOf?:string)=>r.obs_date===asOf?'기준일 관측':r.lag_business_days===0?'직전 관측':r.lag_business_days!=null?`기준일보다 ${r.lag_business_days}영업일 전`:'최근 관측';
 const time=(v:string|undefined)=>v?new Date(v).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}):'—';
 const kinds:Record<string,string>={par_yield:'파 수익률',benchmark_ytm:'지표채 YTM',evaluated_ytm:'평가사 평균',money_market:'단기금융',policy_rate:'정책금리',policy_target_low:'목표 하한',policy_target_high:'목표 상한',overnight_secured:'담보 익일물',overnight_unsecured:'무담보 익일물'};
-const links:Record<string,string>={'수익률 곡선':'/curves','채권 검색':'/bonds','채권 계산':'/bonds/SYN-T01/analytics','운용 전략':'/strategies','포트폴리오':'/portfolios','RP 데스크':'/repo'};
+const links:Record<string,string>={'수익률 곡선':'/curves','채권 검색':'/bonds','채권 계산':'/bonds/SYN-T01/analytics','운용 전략':'/strategies','포트폴리오':'/portfolios','RP 데스크':'/repo','운용 보고서':'/reports'};
 const navNames=['수익률 곡선','채권 검색','채권 계산','운용 전략','포트폴리오','RP 데스크','운용 보고서'];
 export default function Terminal(){
  const [tab,setTab]=useState(location.hash==='#sources'?'sources':'market');const [dark,setDark]=useState(true);const [date,setDate]=useState('');
@@ -123,12 +123,12 @@ export default function Terminal(){
   <header className="topbar"><a href="/market" className="brand"><span className="brand-icon">FI</span><span>FIXED INCOME <b>TERMINAL</b></span></a><div className="global-search"><span>⌕</span><input ref={searchRef} aria-label="지표 검색" placeholder="지표명, 코드 또는 원천 검색" value={search} onChange={e=>{setSearch(e.target.value);setTab('market');}}/><kbd>/</kbd></div><div className="private-badge"><i/> WEB · 공개 연구</div><button className="icon-button" aria-label="화면 테마 전환" onClick={()=>{localStorage.setItem('fit-theme',dark?'light':'dark');setDark(!dark);}}>{dark?'☀':'☾'}</button></header>
   <aside className="sidebar"><div className="nav-label">WORKSPACE</div><nav aria-label="작업 화면">
    <button className={tab==='market'?'active':''} onClick={()=>setTab('market')}><span>▥</span>시장 개요<small>01</small></button>
-   {navNames.map((name,i)=><button key={name} disabled={!links[name]} title={links[name]?name:'후속 개발'} onClick={()=>{window.dispatchEvent(new CustomEvent('terminal-navigate',{detail:deskUrl(name)}))}}><span>{['⌁','⌕','⊞','⇄','▤','⇆','▧'][i]}</span>{name}<small>{['CRV','SCR','ANL','STR','PTF','RPO'][i]||'준비'}</small></button>)}
+   {navNames.map((name,i)=><button key={name} disabled={!links[name]} title={links[name]?name:'후속 개발'} onClick={()=>{window.dispatchEvent(new CustomEvent('terminal-navigate',{detail:deskUrl(name)}))}}><span>{['⌁','⌕','⊞','⇄','▤','⇆','▧'][i]}</span>{name}<small>{['CRV','SCR','ANL','STR','PTF','RPO','RPT'][i]||'준비'}</small></button>)}
    <div className="nav-divider"/><div className="nav-label">DATA MANAGEMENT</div>
    <button className={tab==='sources'?'active':''} onClick={()=>setTab('sources')}><span>◈</span>데이터 원천</button><button disabled title="개인 워크스페이스 전용"><span>↥</span>파일 가져오기</button>
   </nav><div className="sidebar-bottom"><div className="status-dot"><i/> Python Engine</div><p>채권시장 · 공개 연구</p><p>외부 서비스 비용 0원</p><span>SEOUL · UTC +09</span></div></aside>
   <main>
-   <nav className="compact-nav" aria-label="작업 화면 바로가기"><button onClick={()=>setTab('market')}>시장 개요</button>{navNames.slice(0,6).map(name=>links[name]?<a className="button" key={name} href={deskUrl(name)}>{name}</a>:<button key={name} disabled>{name}</button>)}<button onClick={()=>setTab('sources')}>데이터 원천</button><button disabled>파일 가져오기</button></nav>
+   <nav className="compact-nav" aria-label="작업 화면 바로가기"><button onClick={()=>setTab('market')}>시장 개요</button>{navNames.map(name=>links[name]?<a className="button" key={name} href={deskUrl(name)}>{name}</a>:<button key={name} disabled>{name}</button>)}<button onClick={()=>setTab('sources')}>데이터 원천</button><button disabled>파일 가져오기</button></nav>
    <div className="page-heading"><div><div className="eyebrow">FIXED INCOME / {tab.toUpperCase()}</div><h1>{titles[tab]} <span>{tab==='market'?'Market Overview':tab==='sources'?'Source Registry':'File Import'}</span></h1><p>관측값과 정보의 시점을 확인하는 한국·미국 채권시장 모니터</p></div><div className="heading-actions"><span className="badge">ACTUAL DATA</span><span className="badge neutral">G1 · 일별 관측</span></div></div>
    {error&&<div role="alert" className="alert error">{error}<button onClick={()=>void load(date,appliedCutoff,mode,market,undefined,date===seoulToday()&&!appliedCutoff&&mode==='latest_revised')}>다시 시도</button></div>}
    {info&&<div role="status" className="alert">{info}</div>}

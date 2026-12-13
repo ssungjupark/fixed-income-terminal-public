@@ -335,6 +335,22 @@ def close(ident,request):
         return facts
 
 
+def reports(key=None):
+    query = """SELECT c.id, c.day, c.revision, p.name, p.namespace, p.id AS portfolio_id,
+                      json_extract(c.facts, '$.status') AS status
+               FROM portfolio_close c JOIN portfolio p ON p.id=c.portfolio_id
+               WHERE p.owner_name='local'"""
+    with connect() as conn:
+        if key is None:
+            return conn.execute(query + ' ORDER BY c.day DESC,c.created_at DESC,c.rowid DESC').fetchall()
+        row = conn.execute("""SELECT p.name,p.namespace,p.id AS portfolio_id,c.facts
+                              FROM portfolio_close c JOIN portfolio p ON p.id=c.portfolio_id
+                              WHERE p.owner_name='local' AND c.id=?""", (key,)).fetchone()
+        if not row:
+            raise LookupError('이 브라우저에서 해당 일마감을 찾을 수 없습니다.')
+        return row
+
+
 def read_close(key):
     with connect() as conn:
         row=conn.execute('SELECT * FROM portfolio_close WHERE id=?',(key,)).fetchone()

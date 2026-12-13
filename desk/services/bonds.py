@@ -15,8 +15,10 @@ from engine.bonds import Terms, evaluate
 READ='FROM bond_terms b'
 def search(namespace,query,currency,as_of,cutoff,offset,limit,asset_type='',min_coupon=None,max_coupon=None,maturity_from=None,maturity_to=None):
     with connect() as conn:
-        entries=conn.execute('SELECT b.* '+READ+
-            ' WHERE namespace=? AND available_at<=? ORDER BY bond_id,version_id DESC',(namespace,cutoff)).fetchall()
+        entries=conn.execute('''SELECT b.* FROM bond_terms b JOIN (
+                SELECT bond_id,MAX(version_id) AS version_id FROM bond_terms
+                WHERE namespace=? AND available_at<=? GROUP BY bond_id
+            ) visible ON visible.version_id=b.version_id''',(namespace,cutoff)).fetchall()
     query_key=''.join(query.casefold().split())
     def match(row):
         return (row['issue']<=as_of and (not currency or currency==row['currency'])

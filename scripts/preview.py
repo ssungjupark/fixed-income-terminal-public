@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path=urlsplit(self.path).path
-        if re.fullmatch(r'/(market|curves|strategies|bonds(/[^/]+/analytics)?|portfolios(/[^/]+)?|repo)/?',path):
+        if re.fullmatch(r'/(market|curves|strategies|bonds(/[^/]+/analytics)?|portfolios(/[^/]+)?|reports|repo)/?',path):
             self.path='/index.html'
         super().do_GET()
 

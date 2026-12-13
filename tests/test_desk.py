@@ -71,6 +71,40 @@ class DeskTest(unittest.TestCase):
         self.assertAlmostEqual(inverse['ytm_pct'],3.5,8)
         self.assertGreater(result['dv01_position'],0)
 
+    def test_search_uses_visible_version_before_applying_filters(self):
+        original=self.call('/bonds/SYN-T01')
+        new=dict(original,version_id=10000,coupon_pct=Decimal('5'),available_at='2025-01-01T00:00:00+00:00')
+        with db.connect() as conn:
+            columns=','.join(new)
+            conn.execute(f"INSERT INTO bond_terms({columns}) VALUES({','.join('?' for _ in new)})",tuple(new.values()))
+        url='/bonds?namespace=synthetic&q=SYN-T01&as_of=2025-02-01&cutoff='
+        self.assertEqual(self.call(url+'2024-12-31T23:59:59Z')['rows'][0]['version_id'],original['version_id'])
+        result=self.call(url+'2025-01-01T00:00:00Z')
+        self.assertEqual((result['total'],result['rows'][0]['version_id']),(1,10000))
+        self.assertEqual(self.call(url+'2025-01-01T00:00:00Z&max_coupon=4')['total'],0)
+        self.assertEqual(self.call('/bonds/SYN-T01?version_id=1')['coupon_pct'],Decimal('4'))
+
+    def test_report_reads_exact_close_including_partial_valuation(self):
+        url='/portfolios/'+str(self.call('/portfolios',dict(name='보고서 검산',namespace='synthetic'))['id'])
+        day='2024-01-15'
+        self.assertEqual(self.call('/reports'),[])
+        self.call(url+'/cashflows',dict(day=day,currency='KRW',amount=10000),'deposit')
+        self.call(url+'/trades',dict(day=day,settle=day,bond_id='SYN-T01',version_id=1,face=100,
+                  side='buy',basis='clean',price=99,ai=0,reference='검산'),'trade')
+        partial=self.call(url+'/valuations',dict(day=day))
+        full=self.call(url+'/valuations',dict(day=day,marks=[dict(version_id=1,day=day,basis='clean',price=101,ai=0,reference='검산')]))
+        self.assertNotEqual(full['id'],partial['id'])
+        self.assertEqual([r['id'] for r in self.call('/reports')],[full['id'],partial['id']])
+        for close in (full,partial):
+            doc=self.call('/reports/'+close['id'])
+            self.assertEqual(doc['namespace'],'synthetic')
+            self.assertEqual(doc['facts'],close)
+        self.assertIsNone(partial['nav'])
+        self.assertEqual(partial['coverage'],{'held':1,'priced':0})
+        self.assertEqual(Decimal(full['nav']),Decimal(10002))
+        with self.assertRaisesRegex(LookupError,'이 브라우저'):
+            self.call('/reports/missing')
+
     def test_curves_and_strategy(self):
         data=json.loads((ROOT/'site/data/terminal.json').read_text(encoding='utf8'))
         markets={'KR':{},'US':{}}
@@ -87,6 +121,8 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(len(b['results']),3)
         c=self.call('/curves/fit',{'market':'T06'})
         s=self.call('/scenarios',dict(curve_id=c['id'],nodes=[dict(years=1,bp=0)]))
+        saved=self.call('/scenarios/'+s['id'])
+        self.assertEqual(saved,dict(curve_id=c['id'],nodes=[dict(years=1,bp=0)],spread_shock_bp=0))
         r=self.call('/strategies/compare',dict(curve_id=c['id'],scenario_id=s['id']))
         self.assertAlmostEqual(r['carry']['pnl'],4.63175734,7)
 

@@ -39,7 +39,7 @@ export function Portfolios({id}:{id?:string}){
 
 function BookDesk({id,p}:{id:string;p:URLSearchParams}){
  const endpoint='/portfolios/'+id;
- const [day,setDay]=useState(p.get('book_day')||p.get('settlement')||p.get('as_of')||today()),[book,setBook]=useState<Ledger|null>(null),[tab,setTab]=useState('보유·거래');
+ const [day,setDay]=useState(p.get('book_day')||p.get('settlement')||p.get('as_of')||today()),[book,setBook]=useState<Ledger|null>(null),[tab,setTab]=useState(p.get('tab')==='close'?'일마감·위험':'보유·거래');
  const [frozen,setFrozen]=useState<Close|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[counter,refresh]=useState(0);
  const keys=useRef(new Map<string,string>());
  useEffect(()=>{let live=true;setBook(null);setFrozen(null);setError('');api(endpoint+'?day='+day).then(r=>{if(live)setBook(r)}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[endpoint,day,counter]);

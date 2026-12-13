@@ -71,7 +71,7 @@ def record(kind,inputs):
 def read(kind,ident):
     with connect() as conn:
         row=conn.execute('SELECT inputs FROM curve_artifact WHERE id=? AND kind=?',(ident,kind)).fetchone()
-    if not row:raise LookupError()
+    if not row:raise LookupError('이 브라우저에 저장된 커브 또는 시나리오가 없습니다. 최신 자료로 갱신하세요.')
     data=dict(row['inputs'])
     if data.pop('version')!=VERSION:raise ValueError('계산 엔진 버전 불일치')
     return data

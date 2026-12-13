@@ -24,6 +24,8 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
  const [market,setMarket]=useState(strategy?'US':'KR'),[model,setModel]=useState('NS'),[day,setDay]=useState(''),[overlays,setOverlays]=useState<string[]>([]);
  const [dates,setDates]=useState<string[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(true);
  const [nodes,setNodes]=useState('2:-10, 5:0, 10:10'),[spread,setSpread]=useState('0');
+ const [savedInputs,setSavedInputs]=useState({nodes:'',spread:''});
+ const unsaved=nodes!==savedInputs.nodes||spread!==savedInputs.spread;
  const ticket=useRef(0);
  async function fetchCurve(params:URLSearchParams,m:string,method:string,d:string,ds:string[]|null,replay=false){
   const n=++ticket.current;setError('');setBusy(true);setCurve(null);
@@ -37,8 +39,17 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
    const data:CurveData=replay?await api('/curves/'+params.get('curve')):await api('/curves/fit',{market:m,snapshot_id:m==='T06'?null:snap,day:d||null,model:method,overlays:ds});
    if(n!==ticket.current)return;
    if(params.get('curve')!==data.id)params.delete('scenario');
+   let restoredNodes=data.market==='T06'?'1:25, 2:25':'2:-10, 5:0, 10:10',restoredSpread='0';
+   if(params.get('scenario')){
+    const saved=await api('/scenarios/'+encodeURIComponent(params.get('scenario')!));
+    if(n!==ticket.current)return;
+    if(saved.curve_id!==data.id)throw Error('저장 시나리오와 기준 커브가 다릅니다. 최신 자료로 갱신하세요.');
+    restoredNodes=saved.nodes.map((v:{years:number;bp:number})=>v.years+':'+v.bp).join(', ');
+    restoredSpread=String(saved.spread_shock_bp);
+   }
+   setNodes(restoredNodes);setSpread(restoredSpread);setSavedInputs({nodes:restoredNodes,spread:restoredSpread});
    params.set('curve',data.id);params.set('curve_market',data.market);params.set('curve_model',method);
-   history.replaceState(null,'','?'+params);setParams(new URLSearchParams(params));setCurve(data);setMarket(data.market);setDay(data.day);setDates(data.days);setOverlays(data.overlays.map(o=>o.day));setNodes(data.market==='T06'?'1:25, 2:25':'2:-10, 5:0, 10:10');
+   history.replaceState(null,'','?'+params);setParams(new URLSearchParams(params));setCurve(data);setMarket(data.market);setDay(data.day);setDates(data.days);setOverlays(data.overlays.map(o=>o.day));
   }catch(e){if(n===ticket.current)setError((e as Error).message)}finally{if(n===ticket.current)setBusy(false)}
  }
  useEffect(()=>{const params=new URLSearchParams(location.search);
@@ -51,7 +62,7 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
   if(!curve)return;const n=++ticket.current;setBusy(true);setError('');
   try{const pairs=nodes.split(',').map(pair=>{const bits=pair.trim().split(':');if(bits.length!==2||bits.some(b=>!b.trim()||!Number.isFinite(Number(b))))throw Error('노드는 만기:bp 형식으로 입력하세요');return {years:Number(bits[0]),bp:Number(bits[1])}});
    const s=await api('/scenarios',{curve_id:curve.id,nodes:pairs,spread_shock_bp:Number(spread)});if(n!==ticket.current)return;
-   const next=new URLSearchParams(p);next.set('scenario',s.id);history.replaceState(null,'','?'+next);setParams(next);
+   setSavedInputs({nodes,spread});const next=new URLSearchParams(p);next.set('scenario',s.id);history.replaceState(null,'','?'+next);setParams(next);
   }catch(e){if(n===ticket.current)setError((e as Error).message)}finally{if(n===ticket.current)setBusy(false)}
  }
  return <Workspace title={strategy?'운용 전략':'수익률 곡선'} sub={strategy?'Strategy Lab':'Yield Curves'} screen={strategy?'STR':'CRV'} params={p}>
@@ -66,6 +77,6 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
  <Panel title="과거 관측 비교" unit="최대 3일"><div className="fields">{[0,1,2].map(i=><label key={i}>비교일 {i+1}<select value={overlays[i]||''} onChange={e=>{const next=[...overlays];next[i]=e.target.value;setOverlays(next)}}><option value="">선택 해제</option>{dates.filter(d=>d<day).map(d=><option key={d}>{d}</option>)}</select></label>)}<button disabled={busy} onClick={()=>update(market,model,day,Array.from(new Set(overlays.filter(Boolean))))}>비교 적용</button></div></Panel></div>
  <div className="curve-layout"><Panel title="관측·적합 잔차" unit={curve.fit.model+' · '+curve.fit.status+(curve.fit.rmse_bp!==undefined?' · RMSE '+fmt(curve.fit.rmse_bp,2)+' bp':'')}><Grid heatFrom={4} headers={['만기 (년)','관측 %','적합 %','잔차 bp',...curve.overlays.map(o=>o.day+' Δbp · '+o.shape)]} rows={curve.points.map(v=>{const f=curve.fit.rows.find(x=>x.years===v.years);return [fmt(v.years,2),fmt(v.rate_pct),fmt(f?.fit_pct??null),fmt(f?.residual_bp??null,2),...curve.overlays.map(o=>fmt(o.changes.find(x=>x.years===v.years)?.bp??null,2))]})}/></Panel>
  <Panel title="할인계수·선도" unit="로그 할인계수 선형보간">{curve.approved?<><Grid headers={['만기 (년)','DF','연속제로 %','직전 노드→만기 단리 %']} rows={curve.nodes.map(v=>[v.years,fmt(v.df,7),fmt(v.zero_pct),fmt(v.forward_pct)])}/><p className="table-note">최대 파채 가격 잔차 {curve.max_price_error?.toExponential(2)??'해당 없음'} / 100</p></>:<p className="empty">{curve.reason}</p>}</Panel></div>
- {curve.approved&&<Panel title="금리·스프레드 시나리오" unit="연속제로 충격"><div className="curve-tools"><label>만기(년):충격(bp)<input value={nodes} onChange={e=>setNodes(e.target.value)}/></label><label>Z-spread 충격 bp<input type="number" value={spread} onChange={e=>setSpread(e.target.value)}/></label><button disabled={busy} onClick={()=>setNodes('1:25')}>평행 +25bp</button><button disabled={busy} onClick={()=>setNodes(curve.market==='T06'?'1:-10, 2:10':'2:-10, 5:0, 10:10')}>트위스트</button><button disabled={busy} onClick={saveScenario}>시나리오 저장</button><a className="button" href={'/strategies?'+p}>운용 전략에서 열기 →</a></div>{p.get('scenario')&&<p className="table-note">저장된 시나리오 <code>{p.get('scenario')}</code></p>}</Panel>}</>}
+ {curve.approved&&<Panel title="금리·스프레드 시나리오" unit="연속제로 충격"><div className="curve-tools"><label>만기(년):충격(bp)<input value={nodes} onChange={e=>setNodes(e.target.value)}/></label><label>Z-spread 충격 bp<input type="number" value={spread} onChange={e=>setSpread(e.target.value)}/></label><button disabled={busy} onClick={()=>setNodes('1:25')}>평행 +25bp</button><button disabled={busy} onClick={()=>setNodes(curve.market==='T06'?'1:-10, 2:10':'2:-10, 5:0, 10:10')}>트위스트</button><button disabled={busy} onClick={saveScenario}>시나리오 저장</button>{unsaved?<span role="status">변경한 충격을 저장하면 운용 전략에 적용됩니다.</span>:<a className="button" href={'/strategies?'+p}>운용 전략에서 열기 →</a>}</div>{p.get('scenario')&&<p className="table-note">저장된 시나리오 <code>{p.get('scenario')}</code></p>}</Panel>}</>}
  </>}</Workspace>
 }

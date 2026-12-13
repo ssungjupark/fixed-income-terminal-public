@@ -28,11 +28,14 @@ def route(path, body, key, feed):
         from services import curves
     if parts==['curves','fit']:return curves.build(curves.Selection(**body))
     if parts[0]=='curves':return curves.build(curves.Selection(**curves.read('curve',parts[1])))
+    if len(parts)==2 and parts[0]=='scenarios':return curves.read('scenario',parts[1])
     if parts==['scenarios']:return curves.scenario(curves.Scenario(**body))
     if parts==['strategies','compare']:return curves.compare(curves.Compare(**body))
     if parts==['backtests']:return curves.run_backtest(curves.Backtest(**body))
     from services import portfolios as books, repo_api
     if parts==['repo','example']:return repo_api.example(rm.Example(**body))
+    if parts==['reports']:return books.reports()
+    if len(parts)==2 and parts[0]=='reports':return books.reports(parts[1])
     if parts[0]=='valuations':return books.read_close(parts[1])
     if parts==['portfolios']:return books.list_books() if body is None else books.create(pm.Book(**body))
     if parts[0]=='portfolios':

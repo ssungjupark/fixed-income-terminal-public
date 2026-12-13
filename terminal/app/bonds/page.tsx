@@ -10,12 +10,18 @@ export default function Screener(){
  function change(key:string,value:string){
    const u=new URLSearchParams(p||undefined);if(value)u.set(key,value);else u.delete(key);if(key!=='offset')u.set('offset','0');
    if(key==='as_of'){u.delete('snapshot');}u.delete('version');
+   u.delete('selected');setSelected('');
    window.history.replaceState(null,'','/bonds?'+u);setP(u);
+ }
+ function select(b:BondTerm){
+   setSelected(b.bond_id);
+   const u=new URLSearchParams(location.search);u.set('selected',b.bond_id);u.set('version',String(b.version_id));
+   history.replaceState(null,'','/bonds?'+u);
  }
  useEffect(()=>{
    if(!p)return;
    const u=new URLSearchParams(p);u.set('limit','15');
-   let current=true;setBusy(true);setError('');setRows([]);
+   let current=true;setBusy(true);setError('');setRows([]);setTotal(0);
    api('/bonds?'+u).then(d=>{if(current){setRows(d.rows);setTotal(d.total);}}).catch(e=>{if(current)setError(e.message);}).finally(()=>{if(current)setBusy(false);});
    return ()=>{current=false};
  },[p]);
@@ -32,8 +38,8 @@ export default function Screener(){
  {([['min_coupon','최소 표면금리 %','number'],['max_coupon','최대 표면금리 %','number'],['maturity_from','만기 시작일','date'],['maturity_to','만기 종료일','date']] as const).map(([k,n,t])=><label key={k}>{n}<input type={t} step="any" value={params.get(k)||''} onChange={e=>change(k,e.target.value)}/></label>)}
  </div></section>
  <section className="panel"><div className="panel-heading"><h2>검색 결과</h2><span className="badge neutral">{busy?'조회 중':total+'종목'}</span></div>
- {error&&<p role="alert" className="alert error">{error}</p>}<div className="table-wrap"><table><thead><tr><th>종목 / 식별자</th><th>통화</th><th>표면 %</th><th>만기일</th></tr></thead><tbody>{rows.map(b=><tr key={b.version_id} tabIndex={0} aria-selected={bond?.version_id===b.version_id} className={bond?.version_id===b.version_id?'selected':''} onClick={()=>setSelected(b.bond_id)} onKeyDown={e=>{if(e.key==='Enter')setSelected(b.bond_id)}}><td><b>{b.name}</b><small>{b.bond_id}</small></td><td>{b.currency}</td><td>{fmt(b.coupon_pct,3)}</td><td>{b.maturity}</td></tr>)}</tbody></table></div>
- {!busy&&!rows.length&&<p className="empty">조회 조건에 맞는 발행조건이 없습니다. 기준일 또는 필터를 변경하세요.</p>}<div className="pager"><button disabled={!offset||busy} onClick={()=>change('offset',String(Math.max(0,offset-15)))}>이전</button><span>{total?offset+1:0}–{Math.min(total,offset+15)} / {total}</span><button disabled={offset+15>=total||busy} onClick={()=>change('offset',String(offset+15))}>다음</button></div></section>
+ {error&&<p role="alert" className="alert error">{error}</p>}<div className="table-wrap"><table><thead><tr><th>종목 / 식별자</th><th>통화</th><th>표면 %</th><th>만기일</th></tr></thead><tbody>{rows.map(b=><tr key={b.version_id} tabIndex={0} aria-selected={bond?.version_id===b.version_id} className={bond?.version_id===b.version_id?'selected':''} onClick={()=>select(b)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(b)}}}><td><b>{b.name}</b><small>{b.bond_id}</small></td><td>{b.currency}</td><td>{fmt(b.coupon_pct,3)}</td><td>{b.maturity}</td></tr>)}</tbody></table></div>
+ {!busy&&!error&&!rows.length&&<p className="empty">조회 조건에 맞는 발행조건이 없습니다. 기준일 또는 필터를 변경하세요.</p>}<div className="pager"><button disabled={!offset||busy} onClick={()=>change('offset',String(Math.max(0,offset-15)))}>이전</button><span>{total?offset+1:0}–{Math.min(total,offset+15)} / {total}</span><button disabled={offset+15>=total||busy} onClick={()=>change('offset',String(offset+15))}>다음</button></div></section>
  <aside>{bond&&<><TermsPanel bond={bond}/><a className="analyze-link" href={analyticsUrl(bond,nav)}>채권 계산 열기　→</a></>}</aside></div>
  </Workspace>
 }
