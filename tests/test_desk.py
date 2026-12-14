@@ -159,6 +159,89 @@ class DeskTest(unittest.TestCase):
         r=self.call('/strategies/compare',dict(curve_id=c['id'],scenario_id=s['id']))
         self.assertAlmostEqual(r['carry']['pnl'],4.63175734,7)
 
+    def ktb_snapshot(self):
+        data=json.loads((ROOT/'site/data/terminal.json').read_text(encoding='utf8'))
+        history={}
+        for key,series in data['series'].items():
+            if not key.startswith('KR_GOV'):
+                continue
+            self.assertEqual((series['source'],series['kind']),('ecos','benchmark_ytm'))
+            for day,rate,*_ in series['points']:
+                if day <= '2026-12-08':
+                    history.setdefault(day,[]).append([series['months']/12,float(rate)/100])
+        feed=dict(markets={'KR':history},version=data['version'],updated=data['updated'])
+        snap=db.snapshot(dict(mode='latest_revised',as_of='2026-12-08',
+                              knowledge_cutoff='2026-12-14T00:00:00Z'),feed)
+        return snap,history
+
+    def test_ktb_discount_repricing_roll_and_missing_tenor(self):
+        from services.curves import construct
+        snap,history=self.ktb_snapshot()
+        model=self.call('/curves/fit',dict(market='KTB',snapshot_id=snap['id'],model='points'))
+        self.assertTrue(model['approved'])
+        self.assertEqual(model['currency'],'KRW')
+        self.assertEqual(len(model['nodes']),8)
+        self.assertFalse(construct('KTB',history['2026-12-08'][:-1])[0])
+        self.assertFalse(construct('KR',history['2026-12-08'])[0])
+        # Independent annuity formula and geometric DF interpolation on the coupon grid.
+        for day,quotes in history.items():
+            curve,errors,_=construct('KTB',quotes)
+            self.assertIsNotNone(curve,day)
+            left,prev,total=0,1.,0.
+            for (t,y),node in zip(sorted(quotes),curve.nodes()):
+                right=int(2*t)
+                df=node['df']
+                total+=sum(prev*(df/prev)**((k-left)/(right-left)) for k in range(left+1,right+1))
+                factor=(1+y/2)**(-right)
+                target=100*factor+1.5*(1-factor)/(y/2)
+                self.assertAlmostEqual(100*df+1.5*total,target,8,day)
+                left,prev=right,df
+        roll=self.call('/strategies/compare',dict(curve_id=model['id'],tenor=2,months=12))['carry']
+        df1,df2=[v['df'] for v in model['nodes'][:2]]
+        self.assertAlmostEqual(roll['roll'],100*(df1-df2**.5),9)
+        self.assertAlmostEqual(roll['pnl'],100*(df1-df2),9)
+        bond=self.call('/bonds/KTB-03250-3512-1000')
+        request=dict(curve_id=model['id'],bond_id=bond['bond_id'],version_id=bond['version_id'],
+                     settlement='2026-12-08',months=12)
+        result=self.call('/strategies/compare',request)
+        carry=result['carry']
+        self.assertAlmostEqual(carry['receipts'],3.25,9)
+        self.assertAlmostEqual(carry['carry']+carry['roll'],carry['pnl'],9)
+        self.assertGreater(result['risk']['parallel_dv01'],0)
+        with self.assertRaisesRegex(ValueError,'관측일 불일치'):
+            self.call('/strategies/compare',dict(request,settlement='2026-12-09'))
+
+    def test_korean_calendar_and_strategy_cashflows(self):
+        from engine.market import business_gap
+        snap,history=self.ktb_snapshot()
+        model=self.call('/curves/fit',dict(market='KTB',snapshot_id=snap['id'],model='points'))
+        self.assertEqual(business_gap(date(2026,10,2),date(2026,10,6),'KR'),1)
+        self.assertEqual(business_gap(date(2026,10,2),date(2026,10,6),'US'),2)
+        run=self.call('/backtests',dict(curve_id=model['id'],start='2026-09-30',end='2026-10-02',fee_bp=1))
+        self.assertEqual(run['market'],'KR')
+        self.assertEqual(run['excluded'],[])
+        buy,mark=[self.call('/curves/fit',dict(market='KTB',snapshot_id=snap['id'],day=day,model='points'))
+                  for day in ('2026-10-01','2026-10-02')]
+        def discount(curve,t):
+            left,prev=0,1.
+            for node in curve['nodes']:
+                right=node['years']
+                if t<=right:
+                    return prev*(node['df']/prev)**((t-left)/(right-left))
+                prev,left=node['df'],right
+        # ACT/ACT across full calendar years. Both dates fall in 365-day years.
+        for result,tenors in zip(run['results'],[[5],[2,8],[2,3.5,5,6.5,8]]):
+            self.assertEqual(result['trades'][0]['execution'],date(2026,10,1))
+            expected=0
+            for tenor in tenors:
+                maturity=date(2026+int(tenor),10,1) if int(tenor)==tenor else date(2027+int(tenor),4,1)
+                year=maturity.year
+                fraction=(maturity-date(year,1,1)).days/(date(year+1,1,1)-date(year,1,1)).days
+                t=year-2027+92/365+fraction
+                expected+=100/len(tenors)*discount(mark,t-1/365)/discount(buy,t)
+            self.assertAlmostEqual(result['rows'][-1]['nav'],expected/1.0001,8)
+            self.assertAlmostEqual(result['gross_return_pct'],expected-100,8)
+
     def test_report_t14_excludes_deposits_and_checks_currency(self):
         url='/portfolios/'+str(self.call('/portfolios',dict(name='T14',namespace='synthetic'))['id'])
         self.call(url+'/cashflows',dict(day='2024-02-01',currency='KRW',amount=100),'deposit')

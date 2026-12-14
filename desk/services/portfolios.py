@@ -150,7 +150,7 @@ def curve_context(request,p):
     namespace='synthetic' if sel.market=='T06' else 'actual'
     if p['namespace']!=namespace or request.day!=day:raise ValueError('장부 구분 또는 마감일이 커브와 다릅니다')
     if request.snapshot_id and (not snap or snap['id']!=request.snapshot_id):raise ValueError('스냅숏과 커브 불일치')
-    return dict(id=curve_id,currency='USD' if sel.market=='US' else 'KRW',snapshot_id=snap['id'] if snap else None)
+    return dict(id=curve_id,market=sel.market,currency='USD' if sel.market=='US' else 'KRW',snapshot_id=snap['id'] if snap else None)
 
 
 def check_snapshot(conn,request,p):
@@ -180,7 +180,7 @@ def value_position(pos,row,request,mark,context,namespace):
                                 dirty=float(dirty) if dirty is not None else None))['risk']
             if dirty is None:
                 dirty=D(str(risk['base']))
-                out['price_source']='승인 커브 연구가격'
+                out['price_source']='ECOS 국고채 표준채 모형 v1' if context['market']=='KTB' else '승인 커브 연구가격'
             out['stress']=D(str(risk['pnl']))*face/100
             out['kr01']=[dict(years=k['years'],amount=D(str(k['kr01']))*face/100) for k in risk['keys']]
         except ValueError as exc:

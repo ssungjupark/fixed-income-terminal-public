@@ -10,12 +10,13 @@ from services.db import Jsonb
 from services.contracts import StrictModel
 from services.db import connect,snapshot_history
 from services import bonds
-from engine.curves import Curve, bootstrap, fit_quotes, pv, risk, z_spread
+from engine.curves import Curve, bootstrap, ktb_curve, standard_price, fit_quotes, pv, risk, z_spread
 from engine.strategy import carry, zero_carry, weights, years, backtest
 from engine.bonds import Terms, cashflows, evaluate, shift_month, PROFILES, discounted
 
 VERSION='curve-research-1.0'
-Market=Literal['KR','US','T06']
+Market=Literal['KR','KTB','US','T06']
+KTB_MODEL='KTB-ECOS-3pct-semiannual-v1'
 class Selection(StrictModel):
     market: Market
     snapshot_id: UUID|None=None
@@ -61,6 +62,8 @@ class Backtest(StrictModel):
 
 def record(kind,inputs):
     value={'version':VERSION,**inputs}
+    if kind=='curve' and inputs.get('market')=='KTB':
+        value['discount_model']=KTB_MODEL
     ident=kind+'-'+sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
     with connect() as conn:
         conn.execute('INSERT INTO curve_artifact(id,kind,inputs) VALUES(?,?,?) ON CONFLICT DO NOTHING',
@@ -74,6 +77,8 @@ def read(kind,ident):
     if not row:raise LookupError('이 브라우저에 저장된 커브 또는 시나리오가 없습니다. 최신 자료로 갱신하세요.')
     data=dict(row['inputs'])
     if data.pop('version')!=VERSION:raise ValueError('계산 엔진 버전 불일치')
+    if kind=='curve' and data.get('market')=='KTB' and data.pop('discount_model',None)!=KTB_MODEL:
+        raise ValueError('국고채 할인모형 버전 불일치')
     return data
 
 
@@ -82,11 +87,17 @@ def history(selection,point_in_time_marks=False):
         if selection.snapshot_id:raise ValueError('합성 커브와 실측 스냅숏을 분리하세요')
         return {date(2024,1,15):[(1.,.03),(2.,.04)]},None
     if not selection.snapshot_id:raise ValueError('실제 시장 스냅숏이 필요합니다')
-    return snapshot_history(selection.snapshot_id,selection.market)
+    return snapshot_history(selection.snapshot_id,'KR' if selection.market=='KTB' else selection.market)
 
 
 def construct(market,quotes):
-    if market=='KR':return None,[], '지표채 YTM · 종목별 가격·쿠폰 미확보'
+    if market=='KR':return None,[], '지표채 YTM · 관측 전용'
+    if market=='KTB':
+        try:
+            curve,errors=ktb_curve(quotes)
+        except (ValueError, OverflowError):
+            return None,[], '국고채 8개 만기 또는 표준채 재가격 검증 미충족'
+        return curve,errors,'ECOS 지표채 YTM · 표준채 할인모형 v1'
     if market=='T06':
         return Curve(tuple(t for t,_ in quotes),tuple(-t*log1p(r) for t,r in quotes)),[],'연복리 제로 검산'
     par=[(t,r) for t,r in quotes if t>=.5]
@@ -126,11 +137,13 @@ def build(selection,full=True):
     par=selection.market=='US'
     smooth=fit_quotes([(t,r) for t,r in quotes if not par or t>=.5],selection.model,par)
     return dict(id=ident,version=VERSION,market=selection.market,day=day,currency='USD' if par else 'KRW',
-                namespace='synthetic' if selection.market=='T06' else 'actual',source={'KR':'한국은행 ECOS','US':'U.S. Treasury','T06':'T06 합성 검산'}[selection.market],
-                quote_kind={'KR':'지표채 YTM','US':'공표 파금리','T06':'연복리 제로'}[selection.market],
+                namespace='synthetic' if selection.market=='T06' else 'actual',source={'KTB':'한국은행 ECOS','KR':'한국은행 ECOS','US':'U.S. Treasury','T06':'T06 합성 검산'}[selection.market],
+                quote_kind={'KTB':'국고채 모형 할인곡선','KR':'지표채 YTM','US':'공표 파금리','T06':'연복리 제로'}[selection.market],
                 mode=snap['mode'] if snap else 'synthetic',days=sorted(hist,reverse=True),points=points(quotes),
                 snapshot_id=selection.snapshot_id,knowledge_cutoff=snap['knowledge_cutoff'] if snap else None,
                 overlays=comparisons,fit=smooth,approved=bool(curve),reason=reason,
+                calibration=[dict(years=t,price=standard_price(t,y),error=e)
+                             for (t,y),e in zip(sorted(quotes),errors)] if selection.market=='KTB' else [],
                 nodes=curve.nodes() if curve else [],max_price_error=max(map(abs,errors),default=None))
 
 
@@ -195,20 +208,33 @@ def compare(request):
 
 def run_backtest(request):
     selection=Selection(**read('curve',request.curve_id))
-    if selection.market!='US':raise ValueError('기간 전략은 미국 파금리 기반 가상 무이표채 전용입니다')
+    if selection.market not in ('US','KTB'):
+        raise ValueError('국고채 모형 또는 미국 파금리 할인곡선을 선택하세요')
+    market='KR' if selection.market=='KTB' else 'US'
     hist,snap=history(selection,point_in_time_marks=True)
     if request.start>=request.end or request.end>selection.day:raise ValueError('커브 기준일까지의 기간을 선택하세요')
     daily={}
+    excluded=[]
     target=request.target+request.tilt
     weights('barbell',request.short,target,request.long)
     for day,q in hist.items():
         if request.start<=day<=request.end:
-            curve,_,_=construct('US',q)
-            if curve and curve.times[-1]>request.long:daily[day]=curve
+            curve,_,_=construct(selection.market,q)
+            if curve and curve.times[-1]>request.long:
+                daily[day]=curve
+            else:
+                excluded.append(day)
+    if not daily or selection.day not in hist:
+        raise ValueError('기간 내 할인곡선을 구성할 수 없습니다')
+    if selection.market=='KTB' and not construct('KTB',hist[selection.day])[0]:
+        raise ValueError('기준일 국고채 할인곡선 검증 미충족')
     results=[]
     for k in ('bullet','barbell','ladder'):
-        net=backtest(daily,k,request.short,target,request.long,request.fee_bp)
-        gross=backtest(daily,k,request.short,target,request.long,0.) if request.fee_bp else net
+        net=backtest(daily,k,request.short,target,request.long,request.fee_bp,market)
+        gross=backtest(daily,k,request.short,target,request.long,0.,market) if request.fee_bp else net
+        if not net['trades']:
+            raise ValueError('월말 신호와 다음 영업일 체결이 가능한 기간을 선택하세요')
         results.append(dict(net,gross_return_pct=gross['return_pct'],target_duration=target))
     return dict(id=record('backtest',request.model_dump(mode='json')),mode=snap['mode'],
-                valuation='미 재무부 관측 커브 기반 가상 무이표채 · 실거래 성과 미산출',results=results)
+                market=market,first=min(daily),last=max(daily),excluded=sorted(excluded),
+                valuation=KTB_MODEL if market=='KR' else '미 재무부 가상 파채',results=results)

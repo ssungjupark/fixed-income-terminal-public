@@ -12,7 +12,7 @@ async function collect(dir) {
 }
 await collect('desk');
 const feed=JSON.parse(await readFile('site/data/terminal.json','utf8'));
-modules['holidays.json']=JSON.stringify(feed.closures.US);
+modules['holidays.json']=JSON.stringify(feed.closures);
 await writeFile('dist/desk.json',JSON.stringify(modules));
 await copyFile('terminal/desk-worker.js','dist/desk-worker.js');
 

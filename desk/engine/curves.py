@@ -32,7 +32,28 @@ class Curve:
         return rows
 
 
-def bootstrap(quotes, frequency=2):
+KTB_TENORS = (1, 2, 3, 5, 10, 20, 30, 50)
+KTB_COUPON = .03
+
+
+def standard_price(t, ytm, frequency=2):
+    """Model quote per 100 for a regular bond settling on its coupon date."""
+    count = round(t*frequency)
+    coupon = 100*KTB_COUPON/frequency
+    discount = 1/(1+ytm/frequency)
+    return fsum(coupon*discount**i for i in range(1, count+1)) + 100*discount**count
+
+
+def ktb_curve(quotes):
+    ordered = sorted(quotes)
+    if tuple(t for t, _ in ordered) != KTB_TENORS:
+        raise ValueError('국고채 8개 만기 중 누락 또는 중복')
+    if any(not isfinite(y) or y <= -2 for _, y in ordered):
+        raise ValueError('국고채 금리 범위 오류')
+    return bootstrap(ordered, standard=True)
+
+
+def bootstrap(quotes, frequency=2, *, standard=False):
     times, logs, errors = [], [], []
     for t, rate in sorted(quotes):
         count = round(t*frequency)
@@ -40,9 +61,11 @@ def bootstrap(quotes, frequency=2):
             raise ValueError('중복 또는 쿠폰 주기와 일치하지 않는 만기')
         grid=np.arange(1,count+1,dtype=float)/frequency
         known_times=(0.,*times,t)
+        coupon = KTB_COUPON if standard else rate
+        target = standard_price(t, rate, frequency) if standard else 100.
         def residual(endpoint):
             discounts=np.exp(np.interp(grid,known_times,(0.,*logs,endpoint)))
-            return 100*(discounts[-1]+rate/frequency*discounts.sum()-1)
+            return 100*(discounts[-1]+coupon/frequency*discounts.sum())-target
         endpoint = brentq(residual, -35., 12., xtol=1e-14)
         errors.append(residual(endpoint))
         times.append(t)

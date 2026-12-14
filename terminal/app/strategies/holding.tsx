@@ -37,7 +37,7 @@ export default function Holding({params}:{params:URLSearchParams}){
  return <Workspace title="운용 전략" sub="Holding Period" screen="STR" params={back}>
   <div className="bond-toolbar"><a className="button" href={'/bonds/'+encodeURIComponent(bond)+'/analytics?'+back}>← 채권 계산</a>
    <strong>{bond} · v{params.get('version')}</strong><span>{params.get('namespace')==='synthetic'?'합성 검산':'실제 발행조건'} · 결제일 {params.get('settlement')}</span>
-   <a className="button" href="/strategies">커브 전략 · 백테스트 →</a>
+   <a className="button" href={'/strategies?'+back}>커브 전략 · 백테스트 →</a>
   </div>
   <Panel title="YTM 보유손익 분석" unit="세전 · 액면 100당">
    <form className="curve-tools" onSubmit={e=>{e.preventDefault();void run()}}>

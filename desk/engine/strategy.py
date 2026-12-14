@@ -64,8 +64,8 @@ def weights(kind,short,target,long):
     return [(target+width*i/2,.2) for i in range(-2,3)]
 
 
-def backtest(daily,kind,short,target,long,fee_bp):
-    """Month-end signal, following US business day's close execution on research zero prices."""
+def backtest(daily,kind,short,target,long,fee_bp,market="US"):
+    """Month-end signal, following market business day's close execution on research zero prices."""
     allocation=weights(kind,short,target,long)
     cash=100.
     holdings=[]
@@ -86,12 +86,12 @@ def backtest(daily,kind,short,target,long,fee_bp):
         def mark():
             return fsum(face*curve.df(years(day,maturity)) for maturity,face in holdings)
         before=cash+mark()
-        missing=prior is not None and business_gap(prior,day,'US')>1
+        missing=prior is not None and business_gap(prior,day,market)>1
         if missing:gaps.append(dict(start=prior,end=day))
         # Verify prior was the final business date using exchange calendar independently of available rows.
         new_month=prior is not None and (prior.year,prior.month)!=(day.year,day.month)
         month_end=prior.replace(day=monthrange(prior.year,prior.month)[1]) if prior else day
-        signal=new_month and business_gap(prior,month_end,'US')==0
+        signal=new_month and business_gap(prior,month_end,market)==0
         scheduled=signal and not missing
         if scheduled or (kind=='ladder' and matured and not missing):
             desired=allocation

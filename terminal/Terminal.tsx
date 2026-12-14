@@ -128,6 +128,7 @@ export default function Terminal(){
   if(!rolling&&meta){context.set('as_of',meta.as_of);context.set('cutoff',meta.knowledge_cutoff);context.set('mode',meta.mode);context.set('market_snapshot',saved.version);if(bundle?.sha)context.set('release',bundle.sha);}
   if(market==='KR'||market==='US'){
    if(name==='수익률 곡선')context.set('curve_market',market);
+   if(name==='운용 전략')context.set('curve_market',market==='KR'?'KTB':'US');
    if(name==='채권 검색')context.set('currency',market==='KR'?'KRW':'USD');
   }
   return links[name]+(context.size?'?'+context:'');

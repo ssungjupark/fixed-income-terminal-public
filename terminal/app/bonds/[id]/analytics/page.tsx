@@ -38,7 +38,7 @@ export default function Analyzer({params}:{params:Promise<{id:string}>}){
  const strategyContext=new URLSearchParams(safeNav);
  for(const key of ['curve','scenario','curve_model','curve_day','snapshot','method','book_day','tab'])strategyContext.delete(key);
  if(bond){
-   strategyContext.set('curve_market',bond.namespace==='synthetic'?'T06':bond.currency==='USD'?'US':'KR');
+   strategyContext.set('curve_market',bond.namespace==='synthetic'?'T06':bond.currency==='USD'?'US':'KTB');
    strategyContext.set('settlement',settle);
  }
  if(result)strategyContext.set('priced_dirty',String(result.dirty));
@@ -53,7 +53,7 @@ export default function Analyzer({params}:{params:Promise<{id:string}>}){
  <div className="bond-toolbar"><a className="button" href={'/bonds?'+back}>← 채권 검색</a>{result&&<>
  {result.face>0&&!['BANK_DISCOUNT','SIMPLE_INVESTMENT'].includes(result.profile)&&
   <a className="button" href={'/strategies?'+holding}>YTM 보유손익 분석 →</a>}
- {(bond?.currency==='USD'||bond?.namespace==='synthetic')&&<a className="button" href={'/strategies?'+strategyContext}>커브 전략 분석 →</a>}
+ <a className="button" href={'/strategies?'+strategyContext}>커브 전략 분석 · 롤다운 →</a>
  {result.face!==0&&result.clean>0&&<a className="button" href={'/portfolios?'+ticket}>모의 거래로 가져가기 →</a>}</>}<strong>{bond?.name||id}</strong><span className="badge neutral">{bond?.namespace==='synthetic'?'합성 검산채':'실제 발행조건'}</span></div>
  <div className="analysis-grid"><section className="panel"><div className="panel-heading"><h2>평가 조건</h2><span className="unit">세전 연구가격</span></div>
  <form className="fields" onSubmit={e=>{e.preventDefault();void run();}}>

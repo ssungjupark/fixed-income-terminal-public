@@ -12,7 +12,7 @@ async function initialize(){
   py.FS.writeFile(target,source);
  }
  await py.loadPackage('pydantic');
- py.runPython("import sys,json;sys.path.insert(0,'/desk');from engine import market;market.CLOSED=set(json.load(open('/desk/holidays.json')));from dispatch import dispatch");
+ py.runPython("import sys,json;sys.path.insert(0,'/desk');from dispatch import dispatch");
  return py;
 }
 function database(){
