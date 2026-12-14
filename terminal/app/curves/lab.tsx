@@ -76,6 +76,7 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
   }catch(e){if(n===ticket.current)setError((e as Error).message)}finally{if(n===ticket.current)setBusy(false)}
  }
  return <Workspace title={strategy?'운용 전략':'수익률 곡선'} sub={strategy?'Strategy Lab':'Yield Curves'} screen={strategy?'STR':'CRV'} params={p}>
+ {strategy&&<div className="bond-toolbar"><a className="button" href="/strategies?method=transactions">국고채 실거래 백테스트 →</a></div>}
  <div className="curve-tools"><label>시장·자료<select value={market} disabled={busy} onChange={e=>{setMarket(e.target.value);setDates([]);update(e.target.value,model,'',null)}}>{!strategy&&<option value="KR">한국 · ECOS 지표금리</option>}<option value="KTB">한국 · 국고채 모형 할인곡선</option><option value="US">미국 · Treasury</option><option value="T06">합성 · T06</option></select></label>
  <label>관측일<select value={day} disabled={!dates.length||busy} onChange={e=>update(market,model,e.target.value,null)}>{dates.map(d=><option key={d}>{d}</option>)}</select></label>
  {!strategy&&<label>적합 방식<select value={model} disabled={busy} onChange={e=>{setModel(e.target.value);update(market,e.target.value)}}>{['points','NS','NSS'].map(v=><option key={v}>{v}</option>)}</select></label>}

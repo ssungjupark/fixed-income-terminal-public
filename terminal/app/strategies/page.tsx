@@ -1,4 +1,5 @@
 'use client';
+import Trades from './trades';
 import Holding from './holding';
 import type {BondTerm} from '../../lib/contracts';
 import {useEffect,useRef,useState} from 'react';
@@ -75,5 +76,6 @@ function Desk({c,p}:{c:CurveData;p:URLSearchParams}){
 }
 export default function Strategy(){
  const params=new URLSearchParams(location.search);
+ if(params.get('method')==='transactions')return <Trades params={params}/>;
  if(params.get('method')==='ytm'&&params.get('selected'))return <Holding params={params}/>;
  return <Lab strategy>{(c,p)=><Desk key={c.id+'-'+p.get('scenario')} c={c} p={p}/>}</Lab>}

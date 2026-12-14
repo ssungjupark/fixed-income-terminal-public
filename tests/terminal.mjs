@@ -57,3 +57,40 @@ const window=history(feed,'US_T120','2026-12-07','1M');
 assert.ok(window.length>15&&window.every(p=>p.obs_date<='2026-12-07'&&p.obs_date>='2026-11-07'));
 assert.ok(events(feed,'2026-12-08').some(e=>e.scheduled_date==='2026-12-09'));
 console.log('Market cards, market filter, dated changes, historical query, chart window and calendar passed.');
+
+// FSC fixtures exercise pagination and failure modes without credentials or real prints.
+{
+ const bundle=await build({entryPoints:['terminal/app/strategies/quotes.ts'],bundle:true,format:'esm',write:false});
+ const {fetchQuotes,parseRows}=await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+ const args=['test%2B%3D','03250-3512','KTS','2026-06-08','2026-06-10'];
+ const previous=globalThis.fetch;
+ let calls=0;
+ try{
+  globalThis.fetch=async(url,options)=>{
+   const {origin,searchParams:q}=new URL(url);
+   assert.equal(origin,'https://apis.data.go.kr');
+   assert.equal(q.get('serviceKey'),'test+=');
+   assert.equal(q.get('mrktCtg'),'KTS');
+   assert.equal(q.get('likeItmsNm'),'03250-3512');
+   assert.equal(q.get('endBasDt'),'20260611');
+   assert.equal(q.get('pageNo'),String(++calls));
+   assert.equal(options.credentials,'omit');
+   assert.equal(options.cache,'no-store');
+   assert.equal(options.redirect,'error');
+   const item={basDt:'2026060'+(7+calls),trqu:1200,mrktCtg:'KTS',secretField:'unused'};
+   return Response.json({response:{header:{resultCode:'00'},body:{totalCount:2,pageNo:calls,items:{item:calls===1?[item]:item}}}});
+  };
+  const r=await fetchQuotes(...args);
+  assert.equal(r.length,2);assert.equal(r[1].trqu,'1200');assert.equal(r[0].secretField,undefined);
+  globalThis.fetch=async()=>Response.json({response:{header:{resultCode:'00'},body:{totalCount:2,pageNo:1,items:{item:[]}}}});
+  await assert.rejects(fetchQuotes(...args),/불완전/);
+  globalThis.fetch=async()=>new Response('private',{status:401});
+  await assert.rejects(fetchQuotes(...args),/인증 실패/);
+  globalThis.fetch=async url=>{throw Error(url)};
+  await assert.rejects(fetchQuotes(...args),e=>!e.message.includes('serviceKey'));
+  const [row]=parseRows('2026-06-09 국고03250-3512 KTS 10,000.0 3.25% 12,000 KR0000000005');
+  assert.equal(row.clprPrc,'10000.0');assert.equal(row.trqu,'12000');
+  assert.throws(()=>parseRows('2026-06-09 국고03250-3512 KTS 10,00 3.25% 12,000 KR0000000005'));
+ }finally{globalThis.fetch=previous}
+ console.log('KTB request, pages, validation, errors and manual input passed.');
+}

@@ -24,6 +24,9 @@ def route(path, body, key, feed):
         return bonds.detail(parts[1],int(q['version_id']) if q.get('version_id') else None)
     if parts == ['analytics','holding']:
         return bonds.holding(bonds.HoldingInput(**body))
+    if parts == ['analytics','ktb-trades']:
+        from services import ktb_trades
+        return ktb_trades.run(ktb_trades.TradeRequest(**body))
     if parts == ['analytics','price']:
         return bonds.analyze(bonds.PriceInput(**body))
     if parts[0] in {"curves","scenarios","strategies","backtests"}:

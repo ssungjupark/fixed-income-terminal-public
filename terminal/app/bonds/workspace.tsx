@@ -24,7 +24,8 @@ export function Workspace({title,sub,screen,children,params}:{title:string;sub:s
 }
 export function TermsPanel({bond:b}:{bond:BondTerm}){
  return <section className="panel"><div className="panel-heading"><h2>발행조건</h2><span className="unit">v{b.version_id}</span></div><div className="bond-detail">
- <code>{b.bond_id}</code><h3>{b.name}</h3><dl>{Object.entries({'발행인':b.issuer,'통화 / 종류':b.currency+' / '+b.asset_type,'표면금리':fmt(b.coupon_pct,3)+'%','지급주기':'연 '+b.frequency+'회','발행일':b.issue,'이자기산일':b.accrual,'만기일':b.maturity,'연구 프로필':b.profile,'유통가격 / YTM':'미수집','거래량 / 신용등급':'미확보','조건 수집일':b.available_at.slice(0,10)}).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+ <code>{b.bond_id}</code><h3>{b.name}</h3><dl>{Object.entries({'발행인':b.issuer,'통화 / 종류':b.currency+' / '+b.asset_type,'표면금리':fmt(b.coupon_pct,3)+'%','지급주기':'연 '+b.frequency+'회','발행일':b.issue,'이자기산일':b.accrual,'만기일':b.maturity,'연구 프로필':b.profile,'유통가격 / YTM':b.source_id==='mofe_ktb_notice'?'개인 조회':'미수집','거래량 / 신용등급':b.source_id==='mofe_ktb_notice'?'개인 조회 / 미확보':'미확보','조건 수집일':b.available_at.slice(0,10)}).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+ {b.source_id==='mofe_ktb_notice'&&<a className="analyze-link" href={'/strategies?method=transactions&selected='+encodeURIComponent(b.bond_id)}>국고채 실거래 백테스트 →</a>}
  {/^https:\/\//.test(b.evidence_url)?<a className="source-link" href={b.evidence_url} target="_blank" rel="noreferrer">{b.source_id==='mofe_ktb_notice'?'재정경제부 국고채 발행공고 · 한국은행 게시':'발행조건 원문'} ↗</a>:<small>{b.evidence_url}</small>}
  </div></section>
 }

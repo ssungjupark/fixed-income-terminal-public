@@ -44,7 +44,7 @@ async function run(data){
    let result;
    try{result=JSON.parse(raw(JSON.stringify({path:data.path,body:data.body,key:data.key}),data.feed?JSON.stringify(data.feed):'',true));}
    finally{raw.destroy();}
-   if(result.catalogChanged||data.body!==undefined||data.path.startsWith('/curves/'))await access(db,py.FS.readFile(file));
+   if(result.catalogChanged||(data.body!==undefined&&data.path!=='/analytics/ktb-trades')||data.path.startsWith('/curves/'))await access(db,py.FS.readFile(file));
    return result.value;
   }finally{db.close();}
  });
