@@ -7,7 +7,11 @@ import {Input,Select,Rows,n,labels,type Ledger,type Close,type Mark,type Job} fr
 export function ClosingForm({book,p,endpoint,job,frozen,setFrozen}:{book:Ledger;p:URLSearchParams;endpoint:string;job:Job;frozen:Close|null;setFrozen:(c:Close)=>void}){
  const [marks,setMarks]=useState<Record<number,Mark>>({}),[fx,setFx]=useState(''),[fxDay,setFxDay]=useState(book.day),[fxRef,setFxRef]=useState('');
  const [benchmark,setBenchmark]=useState(''),[level,setLevel]=useState(''),[benchCCY,setBenchCCY]=useState(book.portfolio.base_ccy);
- const [curve,setCurve]=useState(p.get('curve')||''),[scenario,setScenario]=useState(p.get('scenario')||''),[snap,setSnap]=useState(p.get('namespace')==='synthetic'?'':p.get('snapshot')||'');
+ const matchesCurve=p.get('curve_market')!=='KR'&&p.get('curve_day')===book.day&&
+  (p.get('curve_market')==='T06'?'synthetic':'actual')===book.portfolio.namespace;
+ const [curve,setCurve]=useState(matchesCurve?p.get('curve')||'':'');
+ const [scenario,setScenario]=useState(matchesCurve?p.get('scenario')||'':'');
+ const [snap,setSnap]=useState(matchesCurve&&book.portfolio.namespace==='actual'?p.get('snapshot')||'':'');
  const [history,setHistory]=useState(book.closes);
  const base=book.portfolio.base_ccy, foreign=base==='KRW'?'USD':'KRW';
  const blank:Mark={day:book.day,basis:'clean',price:'',ai:'0',reference:''};

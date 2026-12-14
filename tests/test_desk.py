@@ -71,6 +71,39 @@ class DeskTest(unittest.TestCase):
         self.assertAlmostEqual(inverse['ytm_pct'],3.5,8)
         self.assertGreater(result['dv01_position'],0)
 
+    def test_ktb_holding_coupon_maturity_and_input_directions(self):
+        row=self.call('/bonds/KTB-03625-2912-0300')
+        data=dict(bond_id=row['bond_id'],version_id=row['version_id'],settlement='2026-12-10',
+                  input_kind='yield_pct',value=3.625,face=1000000,shock_bp=0)
+        run=lambda **kwargs:self.call('/analytics/holding',dict(data,**kwargs))
+        one=run(months=6)
+        self.assertAlmostEqual(one['base'],100,10)
+        self.assertAlmostEqual(one['fixed_end'],100,10)
+        self.assertAlmostEqual(one['pnl'],1.8125,10)
+        self.assertAlmostEqual(one['position_pnl'],18125,7)
+        self.assertEqual(len(one['receipts']),1)
+        for kind in ('clean','dirty'):
+            priced=run(input_kind=kind,value=100,months=6,shock_bp=100)
+            expected=sum(1.8125/(1+.04625/2)**i for i in range(1,6))+100/(1+.04625/2)**5
+            self.assertAlmostEqual(priced['shocked_end'],expected,9)
+            self.assertAlmostEqual(priced['pnl'],expected+1.8125-100,9)
+        end=run(months=60,shock_bp=100,funding_pct=3.65,cost=.1)
+        self.assertEqual(end['horizon'],row['maturity'])
+        self.assertEqual(end['shock'],0)
+        self.assertAlmostEqual(end['cash'],110.875,9)
+        self.assertAlmostEqual(end['pnl'],10.875-1096*.01-.1,9)
+        with self.assertRaisesRegex(ValueError,'보유 종료일'):
+            run(horizon='2030-01-01')
+
+    def test_holding_cashflow_timing_and_reinvestment(self):
+        result=self.call('/analytics/holding',dict(bond_id='SYN-T01',version_id=1,
+            settlement='2024-07-15',input_kind='yield_pct',value=4,months=12,
+            reinvest_pct=3.65,funding_pct=3.65,shock_bp=0))
+        self.assertEqual(len(result['receipts']),2)
+        self.assertAlmostEqual(result['cash'],4+2*.0365*181/365,10)
+        self.assertAlmostEqual(result['funding'],3.65,10)
+        self.assertAlmostEqual(result['pnl'],.35+2*.0365*181/365,9)
+
     def test_search_uses_visible_version_before_applying_filters(self):
         original=self.call('/bonds/SYN-T01')
         new=dict(original,version_id=10000,coupon_pct=Decimal('5'),available_at='2025-01-01T00:00:00+00:00')
@@ -125,6 +158,56 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(saved,dict(curve_id=c['id'],nodes=[dict(years=1,bp=0)],spread_shock_bp=0))
         r=self.call('/strategies/compare',dict(curve_id=c['id'],scenario_id=s['id']))
         self.assertAlmostEqual(r['carry']['pnl'],4.63175734,7)
+
+    def test_report_t14_excludes_deposits_and_checks_currency(self):
+        url='/portfolios/'+str(self.call('/portfolios',dict(name='T14',namespace='synthetic'))['id'])
+        self.call(url+'/cashflows',dict(day='2024-02-01',currency='KRW',amount=100),'deposit')
+        self.call(url+'/trades',dict(day='2024-02-02',settle='2024-02-02',bond_id='SYN-T01',
+                  version_id=1,face=100,side='buy',basis='clean',price=100,ai=0,reference='검산'),'buy')
+        def close(day, price, level, currency='KRW'):
+            mark=dict(version_id=1,day=day,basis='clean',price=price,ai=0,reference='검산')
+            benchmark=dict(name='총수익',currency=currency,day=day,level=level)
+            saved=self.call(url+'/valuations',dict(day=day,marks=[mark],benchmark=benchmark))
+            return self.call('/reports/'+saved['id'])['facts']
+        close('2024-02-02',100,100)
+        self.call(url+'/cashflows',dict(day='2024-02-05',currency='KRW',amount=100),'topup')
+        first=close('2024-02-05',110,110)
+        second=close('2024-02-06',131,120)
+        self.assertEqual(Decimal(first['period_pnl'])+Decimal(second['period_pnl']),31)
+        self.assertEqual(Decimal(second['twr_pct']),21)
+        self.assertAlmostEqual(float(second['cumulative_excess_pp']),1,10)
+        self.assertIsNone(close('2024-02-06',131,120,'USD')['excess_pp'])
+
+    def test_repo_substitution_margin_and_report(self):
+        url='/portfolios/'+str(self.call('/portfolios',dict(name='RP',namespace='synthetic'))['id'])
+        self.call(url+'/cashflows',dict(day='2024-07-01',currency='KRW',amount=2000000),'deposit')
+        trade=dict(day='2024-07-02',settle='2024-07-02',bond_id='SYN-T01',version_id=1,
+                   face=500000,side='buy',basis='clean',price=100,ai=0,reference='검산')
+        for key in ['a','b']:
+            self.call(url+'/trades',trade,key)
+        pledge=dict(version_id=1,lot=2,face=500000,dirty=100,haircut_pct=3)
+        ticket=dict(day='2024-07-10',end='2024-07-17',principal=400000,rate_pct='3.65',currency='KRW',
+                    basis='ACT/365F',direction='borrow',counterparty='합성',reference='검산',collateral=[pledge])
+        self.call(url+'/repos',ticket,'borrow')
+        def report(day):
+            mark=dict(version_id=1,day=day,basis='dirty',price=100,ai=0,reference='검산')
+            saved=self.call(url+'/valuations',dict(day=day,marks=[mark]))
+            return self.call('/reports/'+saved['id'])['facts']
+        initial=report('2024-07-11')
+        self.assertEqual(Decimal(initial['nav']),1999960)
+        self.assertEqual(Decimal(initial['totals']['KRW']['repo_debt']),400000)
+        self.call(url+'/repos/allocations',dict(day='2024-07-12',repo_seq=4,reference='대체',
+                  collateral=[dict(pledge,lot=3)]),'replace')
+        for action in ['notice','settle']:
+            self.call(url+'/repos/margins',dict(day='2024-07-12',repo_seq=4,action=action,
+                      amount=10000,reference='검산'),action)
+        desk=self.call(url+'/repos?day=2024-07-12')
+        self.assertEqual([lot['available'] for lot in desk['lots']],[500000,0])
+        self.assertEqual(desk['balances']['KRW']['repo_margin'],10000)
+        final=report('2024-07-17')
+        self.assertEqual(Decimal(final['nav']),2019720)
+        self.assertEqual(Decimal(final['totals']['KRW']['repo_debt']),0)
+        self.assertEqual(Decimal(final['totals']['KRW']['reconciliation']),0)
 
     def test_book_and_repo(self):
         book=self.call('/portfolios',dict(name='T01',namespace='synthetic'))

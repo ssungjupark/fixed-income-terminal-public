@@ -29,20 +29,20 @@ export function Rows({headers,rows,empty='해당 내역이 없습니다.'}:{head
 const ccys=[['KRW','KRW'],['USD','USD']];
 export function Portfolios({id}:{id?:string}){
  const [params,setParams]=useState<URLSearchParams|null>(null),[books,setBooks]=useState<Book[]>([]),[name,setName]=useState(''),[ns,setNs]=useState('actual'),[ccy,setCcy]=useState('KRW'),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- useEffect(()=>{const p=new URLSearchParams(location.search);setParams(p);setNs(p.get('namespace')==='synthetic'?'synthetic':'actual');if(!id)api('/portfolios').then(setBooks).catch(e=>setError(e.message));},[id]);
+ useEffect(()=>{const p=new URLSearchParams(location.search);setParams(p);if(p.get('bond_ccy')==='USD')setCcy('USD');setNs(p.get('namespace')==='synthetic'?'synthetic':'actual');if(!id)api('/portfolios').then(setBooks).catch(e=>setError(e.message));},[id]);
  const p=params||new URLSearchParams();
  return <Workspace title="모의 장부" sub="Portfolio" screen="PTF" params={p}>{error&&<p role="alert" className="alert error">{error}</p>}
- {id?(params&&<BookDesk key={id} id={id} p={params}/>):<div className="pt-grid"><Panel title="내 장부" unit="개인 모드"><div className="pt-links">{books.map(b=><a key={b.id} href={'/portfolios/'+b.id+'?'+p}><b>{b.name}</b><small>{b.namespace==='actual'?'실종목':'합성 검산'} · {b.base_ccy} · v{b.version} →</small></a>)}</div>{!books.length&&<p className="pt-note">새 장부를 만들고 기초 현금을 입력하세요.</p>}</Panel><Panel title="새 장부"><form className="pt-fields" onSubmit={async e=>{e.preventDefault();setBusy(true);try{const b=await api('/portfolios',{name,base_ccy:ccy,namespace:ns});location.assign('/portfolios/'+b.id+'?'+p)}catch(err){setError((err as Error).message);setBusy(false)}}}>
+ {id?(params&&<BookDesk key={id} id={id} p={params}/>):<div className="pt-grid"><Panel title="내 장부" unit="개인 모드"><div className="pt-links">{books.map(b=><a key={b.id} href={'/portfolios/'+b.id+'?'+p}><b>{b.name}</b><small>{b.namespace==='actual'?'실종목':'합성 검산'} · {b.base_ccy} · v{b.version} →</small></a>)}</div>{!books.length&&<p className="pt-note">새 장부를 만들고 기초 현금을 입력하세요.</p>}</Panel><Panel title="새 장부"><form className="pt-fields" onSubmit={async e=>{e.preventDefault();setBusy(true);try{const b=await api('/portfolios',{name,base_ccy:ccy,namespace:ns});window.dispatchEvent(new CustomEvent('terminal-navigate',{detail:'/portfolios/'+b.id+'?'+p}))}catch(err){setError((err as Error).message);setBusy(false)}}}>
  <Input title="장부명" required value={name} onChange={setName}/><Select title="기준통화" value={ccy} onChange={setCcy} options={ccys}/><Select title="종목 구분" value={ns} onChange={setNs} options={[['actual','실제 발행조건 · 모의 거래'],['synthetic','합성 검산']]}/><button disabled={busy} className="primary">장부 만들기</button></form></Panel></div>}
  </Workspace>
 }
 
 function BookDesk({id,p}:{id:string;p:URLSearchParams}){
  const endpoint='/portfolios/'+id;
- const [day,setDay]=useState(p.get('book_day')||p.get('settlement')||p.get('as_of')||today()),[book,setBook]=useState<Ledger|null>(null),[tab,setTab]=useState(p.get('tab')==='close'?'일마감·위험':'보유·거래');
+ const [day,setDay]=useState(p.get('book_day')||p.get('settlement')||p.get('curve_day')||p.get('as_of')||today()),[book,setBook]=useState<Ledger|null>(null),[tab,setTab]=useState(p.get('tab')==='close'?'일마감·위험':'보유·거래');
  const [frozen,setFrozen]=useState<Close|null>(null),[error,setError]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false),[counter,refresh]=useState(0);
  const keys=useRef(new Map<string,string>());
- useEffect(()=>{let live=true;setBook(null);setFrozen(null);setError('');api(endpoint+'?day='+day).then(r=>{if(live)setBook(r)}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[endpoint,day,counter]);
+ useEffect(()=>{let live=true;setBook(null);setFrozen(null);setError('');api(endpoint+'?day='+day).then(r=>{if(live){setBook(r);setCurrency(r.portfolio.base_ccy)}}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[endpoint,day,counter]);
  async function job(action:()=>Promise<void>){setBusy(true);setError('');setNotice('');try{await action()}catch(e){setError((e as Error).message)}finally{setBusy(false)}}
  async function send(path:string,payload:unknown){
   const sig=path+JSON.stringify(payload);if(!keys.current.has(sig))keys.current.set(sig,crypto.randomUUID());
@@ -74,11 +74,25 @@ function TradeForm({book,p,send,job,endpoint}:{book:Ledger;p:URLSearchParams;sen
  if(active){setBonds(rows);setVersion(v=>rows.some(b=>String(b.version_id)===v)?v:String(rows[0]?.version_id||''))}}
  fetchTerms().catch(e=>{if(active)setErr(e.message)});return()=>{active=false}},[book,p]);
  const bond=bonds.find(b=>String(b.version_id)===version);
+ const fromPrice=p.get('ticket')==='price'&&bond&&bond.bond_id===p.get('selected')&&
+  String(bond.version_id)===p.get('version')&&settle===p.get('settlement')&&p.has('value');
+ async function applyPrice(){
+  if(!fromPrice)return;
+  const result=await api('/analytics/price',{bond_id:bond.bond_id,version_id:bond.version_id,settlement:settle,
+   input_kind:p.get('kind'),value:Number(p.get('value')),face:Number(p.get('face')),shock_bp:0});
+  setBasis('clean');setPrice(result.clean.toFixed(8));setAi(result.accrued.toFixed(8));
+  setFace(String(Math.abs(result.face)));setSide(result.face<0?'sell':'buy');
+  setRef('연구가격 · YTM '+result.ytm_pct.toFixed(6)+'% · '+settle);setPreview(null);
+ }
+ function clearQuote(){
+  setPrice('');setAi('');setRef('');setPreview(null);
+ }
  const payload={day:book.day,settle,bond_id:bond?.bond_id,version_id:Number(version),side,face,price,ai,fee,basis,reference:ref};const sig=JSON.stringify(payload);
  return <Panel title="모의 거래 티켓" unit="가격·경과이자 / 액면 100"><form className="pt-fields" onSubmit={e=>{e.preventDefault();void job(async()=>{if(change){await send('/trades/'+change+'/corrections',{...payload,reason});return}
  if(preview?.sig===sig){await send('/trades',payload);return}const r=await api(endpoint+'/trades/preview',payload);setPreview({...r,sig})})}}>
- <div className="pt-wide"><Select title="종목 · 조건 버전" value={version} onChange={setVersion} options={bonds.map(b=>[String(b.version_id),b.name+' · '+b.bond_id+' · v'+b.version_id])}/></div>
- <Select title="방향" value={side} onChange={setSide} options={[['buy','매수'],['sell','매도']]}/><Input title="결제일" type="date" value={settle} onChange={setSettle} required/>
+ <div className="pt-wide"><Select title="종목 · 조건 버전" value={version} onChange={v=>{clearQuote();setVersion(v)}} options={bonds.map(b=>[String(b.version_id),b.name+' · '+b.bond_id+' · v'+b.version_id])}/></div>
+ {fromPrice&&<button type="button" className="pt-wide" onClick={()=>void job(applyPrice)}>채권 계산값 적용 · 가격, 경과이자, 액면</button>}
+ <Select title="방향"  value={side} onChange={setSide} options={[['buy','매수'],['sell','매도']]}/><Input title="결제일" type="date" value={settle} onChange={v=>{clearQuote();setSettle(v)}} required/>
  <Input title="거래 액면" type="number" value={face} onChange={setFace} required/><Select title="단가 기준" value={basis} onChange={setBasis} options={[['clean','Clean'],['dirty','Dirty']]}/>
  <Input title="거래 가격" type="number" value={price} onChange={setPrice} required/><Input title="경과이자" type="number" value={ai} onChange={setAi} required/>
  <Input title="수수료 · 거래 통화" type="number" value={fee} onChange={setFee} required/><Input title="가격 근거" value={ref} onChange={setRef} required/>

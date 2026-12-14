@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState,useRef,type FormEvent} from 'react';
 import {Workspace,api,today} from '../bonds/workspace';
+import FundingRates from './funding-rates';
 import {Panel,Grid} from '../curves/lab';
 import {Field,Ticket,FundingForm,Margins,num,val,type Lot,type Repo} from './forms';
 import '../portfolios/portfolio.css';
@@ -48,7 +49,7 @@ export default function RepoPage(){
  return <Workspace title="RP 데스크" sub="Repo Desk" screen="RPO" params={params}>
  <nav className="pt-tabs" aria-label="RP 업무">{['내 약정','담보·마진','만기자금','합성 검산','시장'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav>
  {error&&<p role="alert" className="alert error">{error}</p>}{notice&&<p role="status">{notice}</p>}
- {tab==='합성 검산'?<Example/>:tab==='시장'?<Panel title="기관·고객 RP 시장" unit="예탁결제원"><p className="pt-note">REPO정보서비스의 운영 응답과 금액 단위를 검증한 뒤 거래액·일평균잔액·통화별 잔액을 표시합니다. 현재 미연결입니다.</p></Panel>:<>
+ {tab==='합성 검산'?<Example/>:tab==='시장'?<FundingRates params={params} day={day} setDay={setDay}/>:<>
  <div className="pt-toolbar"><label>개인 장부<select disabled={busy} value={id} onChange={e=>{setId(e.target.value);setNotice('');setError('')}}><option value="">장부 선택</option>{books.map(b=><option key={b.id} value={b.id}>{b.name} · {b.namespace==='synthetic'?'합성':'실종목'} · {b.base_ccy}</option>)}</select></label>
  <label>기준일<input disabled={busy} type="date" value={day} onChange={e=>{if(e.target.value)setDay(e.target.value)}}/></label>
  <a className="button" href={id?'/portfolios/'+id+'?book_day='+day:'/portfolios'}>{id?'선택 장부 열기':'새 장부 만들기'}</a></div>

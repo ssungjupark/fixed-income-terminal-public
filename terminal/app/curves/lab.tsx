@@ -36,9 +36,17 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
     const result=await api('/snapshots',{as_of:asof,knowledge_cutoff:cutoff,mode:params.get('mode')||'latest_revised',namespace:'actual',release:params.get('release'),market_snapshot:params.get('market_snapshot')});
     snap=result.id;params.set('as_of',asof);params.set('cutoff',cutoff);params.set('snapshot',snap!);
    }
-   const data:CurveData=replay?await api('/curves/'+params.get('curve')):await api('/curves/fit',{market:m,snapshot_id:m==='T06'?null:snap,day:d||null,model:method,overlays:ds});
+   const fit=(date:string|null)=>api('/curves/fit',{market:m,snapshot_id:m==='T06'?null:snap,day:date,model:method,overlays:ds});
+   let data:CurveData;
+   try{
+    data=replay?await api('/curves/'+params.get('curve')):await fit(d||null);
+   }catch(e){
+    if(!strategy||replay||!d||d!==params.get('settlement')||!(e as Error).message.includes('선택일에 관측이 없습니다'))throw e;
+    data=await fit(null);
+   }
    if(n!==ticket.current)return;
    if(params.get('curve')!==data.id)params.delete('scenario');
+   if(!data.approved)params.delete('scenario');
    let restoredNodes=data.market==='T06'?'1:25, 2:25':'2:-10, 5:0, 10:10',restoredSpread='0';
    if(params.get('scenario')){
     const saved=await api('/scenarios/'+encodeURIComponent(params.get('scenario')!));
@@ -48,14 +56,14 @@ export function Lab({strategy=false,children}:{strategy?:boolean;children?:(c:Cu
     restoredSpread=String(saved.spread_shock_bp);
    }
    setNodes(restoredNodes);setSpread(restoredSpread);setSavedInputs({nodes:restoredNodes,spread:restoredSpread});
-   params.set('curve',data.id);params.set('curve_market',data.market);params.set('curve_model',method);
+   params.set('curve',data.id);params.set('curve_day',data.day);params.set('curve_market',data.market);params.set('curve_model',method);
    history.replaceState(null,'','?'+params);setParams(new URLSearchParams(params));setCurve(data);setMarket(data.market);setDay(data.day);setDates(data.days);setOverlays(data.overlays.map(o=>o.day));
   }catch(e){if(n===ticket.current)setError((e as Error).message)}finally{if(n===ticket.current)setBusy(false)}
  }
  useEffect(()=>{const params=new URLSearchParams(location.search);
  const m=params.get('curve_market')||(params.get('namespace')==='synthetic'?'T06':strategy?'US':'KR');
  const method=params.get('curve_model')||'NS';setMarket(m);setModel(method);setParams(params);
- void fetchCurve(params,m,method,params.get('selected')?params.get('settlement')||'':'',null,!!params.get('curve'));
+ void fetchCurve(params,m,method,strategy&&params.get('selected')&&m==='US'&&params.get('bond_ccy')==='USD'?params.get('settlement')||'':'',null,!!params.get('curve'));
  return ()=>{ticket.current++};},[strategy]);
  function update(m=market,method=model,d=day,days:string[]|null=overlays){void fetchCurve(new URLSearchParams(p),m,method,d,days)}
  async function saveScenario(){

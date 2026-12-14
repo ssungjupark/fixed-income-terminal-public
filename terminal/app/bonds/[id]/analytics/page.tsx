@@ -11,10 +11,10 @@ export default function Analyzer({params}:{params:Promise<{id:string}>}){
  const pending=useRef(0);
  useEffect(()=>{
    let current=true;
-   const p=new URLSearchParams(location.search);setNav(p);
+   const p=new URLSearchParams(location.search);p.delete('ticket');p.delete('method');p.delete('priced_dirty');setNav(p);
    api('/bonds/'+encodeURIComponent(id)+(p.get('version')?'?version_id='+p.get('version'):'')).then((b:BondTerm)=>{
      if(!current)return;
-     setBond(b);p.set('version',String(b.version_id));p.set('selected',b.bond_id);p.set('namespace',b.namespace);setNav(new URLSearchParams(p));
+     setBond(b);p.set('version',String(b.version_id));p.set('selected',b.bond_id);p.set('namespace',b.namespace);p.set('bond_ccy',b.currency);setNav(new URLSearchParams(p));
      const d=p.get('as_of')||today();const valid=d>=b.issue&&d<b.maturity;
      setSettle(p.get('settlement')||(b.namespace==='synthetic'?b.issue:valid?d:b.issue));
      setKind(p.get('kind')||'yield_pct');setValue(p.get('value')||(b.namespace==='synthetic'?'6':String(b.coupon_pct)));
@@ -33,11 +33,28 @@ export default function Analyzer({params}:{params:Promise<{id:string}>}){
    }catch(e){if(ticket===pending.current)setError((e as Error).message);}
    finally{if(ticket===pending.current)setBusy(false);}
  }
- const strategyContext=new URLSearchParams(nav);
- for(const key of ['curve','scenario','curve_model'])strategyContext.delete(key);
+ const safeNav=new URLSearchParams(nav);
+ if(!result)for(const key of ['kind','value','face','settlement','shock'])safeNav.delete(key);
+ const strategyContext=new URLSearchParams(safeNav);
+ for(const key of ['curve','scenario','curve_model','curve_day','snapshot','method','book_day','tab'])strategyContext.delete(key);
+ if(bond){
+   strategyContext.set('curve_market',bond.namespace==='synthetic'?'T06':bond.currency==='USD'?'US':'KR');
+   strategyContext.set('settlement',settle);
+ }
+ if(result)strategyContext.set('priced_dirty',String(result.dirty));
+ const holding=new URLSearchParams(strategyContext);
+ holding.set('method','ytm');
+ const ticket=new URLSearchParams(strategyContext);
+ ticket.set('book_day',settle);
+ ticket.set('ticket','price');
+ if(bond)ticket.set('bond_ccy',bond.currency);
  const back=new URLSearchParams(nav);for(const k of ['kind','value','face','settlement','shock'])back.delete(k);
- return <Workspace title="채권 계산" sub="Bond Analytics" screen="ANL" params={nav}>
- <div className="bond-toolbar"><a className="button" href={'/bonds?'+back}>← 채권 검색</a>{bond&&<a className="button" href={'/strategies?'+new URLSearchParams({...Object.fromEntries(strategyContext),selected:id,version:String(bond.version_id),settlement:settle,curve_market:bond.namespace==='synthetic'?'T06':bond.currency==='USD'?'US':'KR'})}>선택 종목 전략 분석 →</a>}<strong>{bond?.name||id}</strong><span className="badge neutral">{bond?.namespace==='synthetic'?'합성 검산채':'실제 발행조건'}</span></div>
+ return <Workspace title="채권 계산" sub="Bond Analytics" screen="ANL" params={safeNav}>
+ <div className="bond-toolbar"><a className="button" href={'/bonds?'+back}>← 채권 검색</a>{result&&<>
+ {result.face>0&&!['BANK_DISCOUNT','SIMPLE_INVESTMENT'].includes(result.profile)&&
+  <a className="button" href={'/strategies?'+holding}>YTM 보유손익 분석 →</a>}
+ {(bond?.currency==='USD'||bond?.namespace==='synthetic')&&<a className="button" href={'/strategies?'+strategyContext}>커브 전략 분석 →</a>}
+ {result.face!==0&&result.clean>0&&<a className="button" href={'/portfolios?'+ticket}>모의 거래로 가져가기 →</a>}</>}<strong>{bond?.name||id}</strong><span className="badge neutral">{bond?.namespace==='synthetic'?'합성 검산채':'실제 발행조건'}</span></div>
  <div className="analysis-grid"><section className="panel"><div className="panel-heading"><h2>평가 조건</h2><span className="unit">세전 연구가격</span></div>
  <form className="fields" onSubmit={e=>{e.preventDefault();void run();}}>
  <label>결제일<input required type="date" value={settle} onChange={e=>{invalidate();setSettle(e.target.value)}}/></label>

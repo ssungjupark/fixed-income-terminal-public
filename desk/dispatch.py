@@ -22,6 +22,8 @@ def route(path, body, key, feed):
             date.fromisoformat(q['maturity_from']) if q.get('maturity_from') else None,date.fromisoformat(q['maturity_to']) if q.get('maturity_to') else None)
     if parts[0]=='bonds' and len(parts)==2:
         return bonds.detail(parts[1],int(q['version_id']) if q.get('version_id') else None)
+    if parts == ['analytics','holding']:
+        return bonds.holding(bonds.HoldingInput(**body))
     if parts == ['analytics','price']:
         return bonds.analyze(bonds.PriceInput(**body))
     if parts[0] in {"curves","scenarios","strategies","backtests"}:

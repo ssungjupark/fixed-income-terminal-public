@@ -9,7 +9,10 @@ export default function Screener(){
  useEffect(()=>{const u=new URLSearchParams(location.search);if(!u.get('as_of'))u.set('as_of',today());if(!u.get('cutoff'))u.set('cutoff',new Date().toISOString());setP(u);setSelected(u.get('selected')||'');},[]);
  function change(key:string,value:string){
    const u=new URLSearchParams(p||undefined);if(value)u.set(key,value);else u.delete(key);if(key!=='offset')u.set('offset','0');
-   if(key==='as_of'){u.delete('snapshot');}u.delete('version');
+   if(key==='as_of'||key==='namespace'){
+    for(const k of ['snapshot','curve','scenario','curve_market','curve_model','curve_day'])u.delete(k);
+   }
+   u.delete('version');
    u.delete('selected');setSelected('');
    window.history.replaceState(null,'','/bonds?'+u);setP(u);
  }
@@ -27,7 +30,13 @@ export default function Screener(){
  },[p]);
  const params=p||new URLSearchParams(),space=params.get('namespace')||'actual',offset=Number(params.get('offset')||0);
  const bond=rows.find(b=>b.bond_id===selected)||rows[0];
- const nav=new URLSearchParams(params);if(bond){nav.set('selected',bond.bond_id);nav.set('version',String(bond.version_id));}
+ const nav=new URLSearchParams(params);
+ if(!bond||params.get('selected')!==bond.bond_id||params.get('version')!==String(bond.version_id)){
+   for(const k of ['settlement','value','kind','face','shock','ticket','priced_dirty','bond_ccy','method','selected','version'])nav.delete(k);
+ }
+ if(bond){
+  nav.set('selected',bond.bond_id);nav.set('version',String(bond.version_id));nav.set('bond_ccy',bond.currency);
+ }
  return <Workspace title="채권 검색" sub="Bond Screener" screen="SCR" params={nav}>
  <div className="bond-toolbar"><div className="segmented">{[['actual','실제 발행채'],['synthetic','합성 검산채']].map(([v,n])=><button className={space===v?'on':''} key={v} onClick={()=>change('namespace',v)}>{n}</button>)}</div><span>공개 범위 · 한국 국고채 / 미국 국채 / 합성 검산 · {params.get('as_of')}</span></div>
  <div className="screen-grid"><section className="panel bond-filters"><div className="panel-heading"><h2>검색 조건</h2></div><div className="fields">
