@@ -85,7 +85,7 @@ export default function Trades({params}:{params:URLSearchParams}){
      <button className="primary" disabled={!bond||busy}>{busy?'처리 중…':sample?'다시 계산':'시세 확인 및 실행'}</button>
     </fieldset>
     <p className="table-note">첫 거래일에 매수합니다. 하한을 설정하면 직전 유효 관측의 거래량이 하한 이상인 다음 거래일에 매수합니다. 보유일 경과 후 첫 거래일에 매도하며, 거래량 0과 결측은 건너뜁니다. 거래량은 원천 단위이며 체결 가능 규모를 보장하지 않습니다.</p>
-    <p className="table-note">액면 1만원 기준 · {market==='KTS'?'KTS 익영업일 결제 가정(특례 미반영)':'일반채권 당일 결제'} · 이표 포함은 단가 기준을 확인한 경우에만 선택하세요. 매수 결제일 초과~매도 결제일 이하 약정 이표를 현금 보유합니다. 세금·조달·재투자 제외.</p>
+    <p className="table-note">액면 1만원 기준 · {market==='KTS'?'KTS 익영업일 결제 · 지준 마감일 이월(2025~26년 일정)':'일반채권 당일 결제'} · 이표 포함은 단가 기준을 확인한 경우에만 선택하세요. 매수 결제일 초과~매도 결제일 이하 약정 이표를 현금 보유합니다. 세금·조달·재투자 제외.</p>
    </Panel>
   </form>
   {error&&<p role="alert" className="alert error">{error}</p>}

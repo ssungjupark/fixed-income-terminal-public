@@ -42,12 +42,35 @@ def number(value):
     raise ValueError('시세 필드가 누락되었거나 숫자가 아닙니다.')
 
 
+# BOK maintenance periods, 2025 and 2026 (including the following January).
+# https://www.bok.or.kr/portal/bbs/P0001773/view.do?menuNo=200295&nttId=10088581
+# https://www.bok.or.kr/portal/bbs/P0001773/view.do?menuNo=200295&nttId=10094914
+# KRX Enforcement Rules, Art. 9: a closed deadline moves to the prior trading day.
+def trading_day(day):
+    return day.weekday() < 5 and day.isoformat() not in CLOSED['KR']
+
+
+def reserve_dates():
+    deadlines = """
+2025-01-08 2025-02-05 2025-03-05 2025-04-09 2025-05-07 2025-06-11 2025-07-09 2025-08-06 2025-09-10 2025-10-08 2025-11-05 2025-12-10
+2026-01-07 2026-02-11 2026-03-11 2026-04-08 2026-05-06 2026-06-10 2026-07-08 2026-08-05 2026-09-09 2026-10-07 2026-11-11 2026-12-09 2027-01-06
+"""
+    for stamp in deadlines.split():
+        day = date.fromisoformat(stamp)
+        while not trading_day(day):
+            day -= timedelta(days=1)
+        yield day
+
+
+RESERVE_END = frozenset(reserve_dates())
+
+
 def settlement(day, market):
     if market == '일반채권':
         return day
     while True:
         day += timedelta(days=1)
-        if day.weekday() < 5 and day.isoformat() not in CLOSED['KR']:
+        if trading_day(day) and day not in RESERVE_END:
             return day
 
 

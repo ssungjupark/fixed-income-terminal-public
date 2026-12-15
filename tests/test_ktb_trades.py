@@ -20,20 +20,29 @@ class Trades(unittest.TestCase):
         self.req = dict(source='fsc', market='KTS', start='2026-06-08', end='2026-06-12',
                         min_previous_volume=0, holding_days=1, cost_bp=1, basis='dirty',
                         bond_id=bond['bond_id'], version_id=bond['version_id'])
-        # Par on the coupon date. T+1 prior settlement trades cum coupon.
+        # June 10 is a reserve deadline. June 9 and 10 both settle on June 11.
         self.rows = [dict(basDt='202606'+day, itmsNm='국고03250-3512(25-11)', mrktCtg='KTS',
                           isinCd='KR0000000005', xpYrCnt='10', trqu=vol, clprBnfRt='3.25',
                           clprPrc=price, loprPrc=price-1, hiprPrc=price+1)
-                     for day, price, vol in [('08',10161.6,20), ('09',10000,1), ('10',10000.9,5)]]
+                     for day, price, vol in [('08',10161.6,20), ('09',10000.9,1), ('10',10000.9,5)]]
 
     def calc(self, **options):
         return route('/analytics/ktb-trades', dict(self.req, rows=self.rows) | options, None, None)
+
+    def test_reserve_days(self):
+        from services.ktb_trades import settlement
+        for month in (9,12):
+            day = date(2026,month,8)
+            self.assertEqual(settlement(day,'KTS'),date(2026,month,10))
+            self.assertEqual(settlement(day,'일반채권'),day)
+        self.assertEqual(settlement(date(2025,10,1),'KTS'),date(2025,10,10))
+        self.assertEqual(settlement(date(2026,6,9),'KTS'),date(2026,6,11))
 
     def test_coupon_and_cost(self):
         r = self.calc(rows=self.rows[::-1])
         s = r['summary']
         self.assertEqual(s['income'], 162.5)
-        self.assertAlmostEqual(s['pnl'], 10000+162.5-10161.6-(10000+10161.6)*.0001)
+        self.assertAlmostEqual(s['pnl'], 10000.9+162.5-10161.6-(10000.9+10161.6)*.0001)
         self.assertAlmostEqual(s['net_pct'], 100*s['pnl']/(10161.6*1.0001))
         self.assertEqual(r['missing'], 2)
         self.assertEqual(self.calc(basis='price')['summary']['income'], 0)
