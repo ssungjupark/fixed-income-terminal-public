@@ -4,6 +4,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
+    "api/fsc.py": {
+      "maxDuration": 40,
+      "includeFiles": "desk/ktb_terms.json",
+      "excludeFiles": "{node_modules/**,dist/**,site/runtime/**}"
+    },
     "api/latest.py": {
       "maxDuration": 45,
       "includeFiles": "{scripts/market_model.py,scripts/source_contracts.py,scripts/policy_decisions.py,site/data/terminal.json}",
