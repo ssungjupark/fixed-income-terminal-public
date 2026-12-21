@@ -44,6 +44,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/rv",
+      "destination": "/index.html"
+    },
+    {
       "source": "/strategies",
       "destination": "/index.html"
     },

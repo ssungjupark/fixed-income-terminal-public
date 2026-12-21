@@ -30,7 +30,7 @@ async function marketInputs(body:any){
  return {version:feed.version,updated:feed.updated,markets};
 }
 export async function api(path:string,body?:any,key?:string){
- const feed=path==='/snapshots'?await marketInputs(body):null;
+ const feed=(path==='/snapshots'||path==='/strategies/rv')?await marketInputs(body):null;
  const id=++next,runner=engine();
  return new Promise<any>((resolve,reject)=>{
   pending.set(id,{resolve,reject});

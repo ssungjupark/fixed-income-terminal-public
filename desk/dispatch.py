@@ -29,6 +29,18 @@ def route(path, body, key, feed):
         return ktb_trades.run(ktb_trades.TradeRequest(**body))
     if parts == ['analytics','price']:
         return bonds.analyze(bonds.PriceInput(**body))
+    if parts==['strategies','rv']:
+        from engine import rv
+        from engine.bonds import Terms
+        p=rv.Settings(**body['settings'])
+        groups=[]
+        for tape in body['tapes']:
+            b=bonds.detail(tape['id'])
+            if b['source_id']!='mofe_ktb_notice' or b['namespace']!='actual':
+                raise ValueError('Unsupported KTB terms')
+            terms=Terms(b['issue'],b['accrual'],b['maturity'],float(b['coupon_pct']/100),b['frequency'],b['profile'],b['currency'])
+            groups.append(dict(id=tape['id'],terms=terms,name=b['name'],checked=tape['checked'],rows=tape['rows']))
+        return rv.run(p,groups,feed['markets']['KR'])
     if parts[0] in {"curves","scenarios","strategies","backtests"}:
         from services import curves
     if parts==['curves','fit']:return curves.build(curves.Selection(**body))

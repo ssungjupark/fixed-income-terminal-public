@@ -19,9 +19,9 @@ export async function disconnect(){
  await request({action:'disconnect'});
  location.reload();
 }
-export async function ownerQuotes(bond:string,market:string,start:string,end:string,signal?:AbortSignal){
+export async function ownerQuotes(bond:string,market:string,start:string,end:string,signal?:AbortSignal,emptyOk=false){
  const result=await request({bond,market,start,end},signal);
  const rows:PersonalPrint[]=result.rows;
- if(!Array.isArray(rows)||!rows.length)throw new Error('조회된 시세가 없습니다. 기간 또는 시장을 변경하세요.');
+ if(!Array.isArray(rows)||(!emptyOk&&!rows.length))throw new Error('조회된 시세가 없습니다. 기간 또는 시장을 변경하세요.');
  return {rows,time:new Date(result.checked).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})};
 }

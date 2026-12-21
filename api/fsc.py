@@ -18,7 +18,7 @@ LOCAL = 'http://127.0.0.1:8000'
 SESSION = '__Host-fit-fsc'
 LIFE = 30 * 86400
 ENDPOINT = 'https://apis.data.go.kr/1160100/GetBondSecuritiesInfoService_V2/getBondPriceInfo_V2'
-FIELDS = 'basDt mrktCtg xpYrCnt isinCd itmsNm clprPrc clprBnfRt trqu hiprPrc loprPrc'.split()
+FIELDS = 'basDt mrktCtg xpYrCnt itmsCtg isinCd itmsNm clprPrc clprBnfRt trqu hiprPrc loprPrc'.split()
 
 
 def secret():

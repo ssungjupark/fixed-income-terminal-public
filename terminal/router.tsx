@@ -4,6 +4,7 @@ import Terminal from './Terminal';
 import {Lab} from './app/curves/lab';
 import Screener from './app/bonds/page';
 import Analyzer from './app/bonds/[id]/analytics/page';
+import RV from './app/rv/page';
 import Strategy from './app/strategies/page';
 import {Portfolios} from './app/portfolios/desk';
 import Reports from './app/portfolios/reports';
@@ -16,7 +17,7 @@ export function mount(){
  document.addEventListener('click',event=>{
   const link=event.target instanceof Element?event.target.closest('a[href]'):null;
   if(!(link instanceof HTMLAnchorElement)||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download')||link.origin!==location.origin)return;
-  if(!/^\/(market|curves|bonds|strategies|portfolios|reports|repo)(\/|$)/.test(link.pathname))return;
+  if(!/^\/(market|curves|bonds|rv|strategies|portfolios|reports|repo)(\/|$)/.test(link.pathname))return;
   event.preventDefault();navigate(link.href);
  });
  window.addEventListener('popstate',render);
@@ -28,6 +29,7 @@ export function mount(){
  const page=(content:React.ReactNode)=>root.render(<Fragment key={location.href}>{content}</Fragment>);
  switch(parts[0]){
   case 'curves':page(<Lab/>);break;
+  case 'rv':page(<RV/>);break;
   case 'strategies':page(<Strategy/>);break;
   case 'reports':page(<Reports closeId={location.hash.slice(1)}/>);break;
   case 'repo':page(<Repo/>);break;
