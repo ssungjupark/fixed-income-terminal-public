@@ -21,7 +21,24 @@ GROSS = 100_000_000
 SEOUL = timezone(timedelta(hours=9))
 
 
+from uuid import UUID
+
+
+class Paper(StrictModel):
+    book_id: UUID
+    ticket: UUID | None=None
+    version: int=Field(default=0,ge=0)
+    side: Literal[1,-1]
+    gross: int=Field(ge=10000,le=1000000000000)
+    signal: date
+    exit_signal: date | None=None
+    mark_day: date | None=None
+    commit: bool=False
+    token: str=Field(default='',max_length=64)
+
+
 class Settings(StrictModel):
+    paper: Paper | None=None
     start: date
     end: date
     market: Literal['KTS','일반채권']='KTS'
@@ -139,11 +156,11 @@ def round_won(amount):
     return int(Decimal(str(amount)).quantize(Decimal('1'),rounding=ROUND_HALF_UP))
 
 
-def fill(signal, left, right, day, p):
+def fill(signal, left, right, day, p, gross=GROSS):
     # Sizes use only the signal close. No resizing with future execution marks.
     da,db=left['points'][signal]['dv01'],right['points'][signal]['dv01']
-    a=round_won(GROSS*db/(da+db))
-    b=GROSS-a
+    a=round_won(gross*db/(da+db))
+    b=gross-a
     if min(a,b)<=0:
         raise ValueError('DV01 헤지 비중을 확인하세요.')
     buys=[]
@@ -279,6 +296,9 @@ def run(p,groups,history):
     universe={g['id']:series(p,g,curves) for g in groups}
     if len(universe)!=len(groups):
         raise ValueError('중복 종목입니다.')
+    if p.paper:
+        from services.rv_book import execute
+        return execute(p,universe)
     asof=max((d for item in universe.values() for d,q in item['points'].items() if q['gap'] is not None),default=None)
     if not asof:
         raise ValueError('종가와 공시 수익률을 검증한 종목이 없습니다.')

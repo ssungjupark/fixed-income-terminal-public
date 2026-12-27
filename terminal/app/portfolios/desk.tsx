@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState } from 'react';
+import {Tickets} from '../rv/book';
 import {Workspace,api,fmt,today} from '../bonds/workspace';
 import {Panel,Grid} from '../curves/lab';
 import type {BondTerm} from '../../lib/contracts';
@@ -32,6 +33,7 @@ export function Portfolios({id}:{id?:string}){
  useEffect(()=>{const p=new URLSearchParams(location.search);setParams(p);if(p.get('bond_ccy')==='USD')setCcy('USD');setNs(p.get('namespace')==='synthetic'?'synthetic':'actual');if(!id)api('/portfolios').then(setBooks).catch(e=>setError(e.message));},[id]);
  const p=params||new URLSearchParams();
  return <Workspace title="모의 장부" sub="Portfolio" screen="PTF" params={p}>{error&&<p role="alert" className="alert error">{error}</p>}
+ <Tickets id={id}/>
  {id?(params&&<BookDesk key={id} id={id} p={params}/>):<div className="pt-grid"><Panel title="내 장부" unit="개인 모드"><div className="pt-links">{books.map(b=><a key={b.id} href={'/portfolios/'+b.id+'?'+p}><b>{b.name}</b><small>{b.namespace==='actual'?'실종목':'합성 검산'} · {b.base_ccy} · v{b.version} →</small></a>)}</div>{!books.length&&<p className="pt-note">새 장부를 만들고 기초 현금을 입력하세요.</p>}</Panel><Panel title="새 장부"><form className="pt-fields" onSubmit={async e=>{e.preventDefault();setBusy(true);try{const b=await api('/portfolios',{name,base_ccy:ccy,namespace:ns});window.dispatchEvent(new CustomEvent('terminal-navigate',{detail:'/portfolios/'+b.id+'?'+p}))}catch(err){setError((err as Error).message);setBusy(false)}}}>
  <Input title="장부명" required value={name} onChange={setName}/><Select title="기준통화" value={ccy} onChange={setCcy} options={ccys}/><Select title="종목 구분" value={ns} onChange={setNs} options={[['actual','실제 발행조건 · 모의 거래'],['synthetic','합성 검산']]}/><button disabled={busy} className="primary">장부 만들기</button></form></Panel></div>}
  </Workspace>

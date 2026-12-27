@@ -3,6 +3,8 @@ import {useState,useRef,useEffect,type ReactNode} from 'react';
 import {Workspace,today,fmt} from '../bonds/workspace';
 import {loader,connectUrl} from './loader';
 import './rv.css';
+import {PaperDesk} from './book';
+import {api} from '../bonds/workspace';
 
 const standard={market:'KTS',start:'',end:'',a:'KTB-04125-3109-0500',b:'KTB-04500-5609-3000',window:20,entry:1.5,exit:.25,hold:20,fee:1,funding:.5,borrow:.25,volume:0};
 const fields=[['window','통계 표본 수',5,120],['entry','진입 |Z|',.01,8],['exit','청산 Z 폭',0,5],['hold','보유 기한 · 일',1,365],['fee','편도 비용 bp',0,500],['funding','순조달 연 %',-10,50],['borrow','대차 연 %',0,50],['volume','최소 거래량',0,9007199254740991]] as const;
@@ -84,7 +86,15 @@ export default function RV(){
  useEffect(()=>{
   if(started.current)return;started.current=true;
   setParams(new URLSearchParams(location.search));
-  const v={...standard,start:ago(365),end:ago(1)};set(v);void submit(v);
+  const id=new URLSearchParams(location.search).get('ticket');
+  if(id){
+   api('/rv-books').then((items:any[])=>{
+    const t=items.find(x=>x.id===id);if(!t)throw Error('저장된 거래가 없습니다.');
+    const v={...t.settings,end:ago(1)};set(v);void submit(v);
+   }).catch(e=>fail(e.message));
+  }else{
+   const v={...standard,start:ago(365),end:ago(1)};set(v);void submit(v);
+  }
  },[]);
  const focus=d?.screen.find((x:any)=>x.id===selected)||d?.screen[0];
  const dirty=JSON.stringify(p)!==JSON.stringify(applied);
@@ -104,6 +114,7 @@ export default function RV(){
  {error==='연결 필요'?<Block title="개인 시세 연결" unit="금융위원회 채권시세정보"><p>금융위 시세는 개인 연결이 있는 브라우저에서만 조회합니다. 로컬 터미널이 실행 중인 PC에서 연결한 뒤 상대가치를 다시 여세요.</p><p><a className="button" href={connectUrl}>이 PC에서 연결</a>　<a href="/curves?curve_market=KTB">공개 국고채 곡선 보기 →</a></p></Block>:error&&<p role="alert">{error}</p>}
  {d&&<>
  {(dirty||error||busy)&&<p className="rv-flag">아래는 마지막으로 계산된 결과입니다. {applied.market} · {applied.start} ~ {applied.end}</p>}
+ {!dirty&&!error&&!busy&&<PaperDesk key={d.fingerprint} p={applied} d={d} load={load.current} params={params}/>}
  <Block title="종목별 고평가 · 저평가" unit={applied.market+' / '+d.asof+' 기준 · 실제 거래'}>
  <p>금융위 최종 거래 {d.latest_quote} · 한국은행 ECOS {d.latest_curve} · 8개 만기 일치 {d.curve_days}일 · 유효 종목 {d.screen.filter((x:any)=>x.q).length} / {d.screen.length} · 검증 제외 {d.screen.reduce((s:number,x:any)=>s+x.excluded,0)}건</p>
  <Table headers={['종목 / ISIN','구분','잔존 년','종가','거래량','시장 %','모형 %','괴리 bp','Z','판정','최근 거래','페어 선택']} rows={d.screen.map((x:any)=>{

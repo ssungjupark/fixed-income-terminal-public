@@ -29,6 +29,9 @@ def route(path, body, key, feed):
         return ktb_trades.run(ktb_trades.TradeRequest(**body))
     if parts == ['analytics','price']:
         return bonds.analyze(bonds.PriceInput(**body))
+    if parts==['rv-books']:
+        from services.rv_book import read_all
+        return read_all()
     if parts==['strategies','rv']:
         from engine import rv
         from engine.bonds import Terms
