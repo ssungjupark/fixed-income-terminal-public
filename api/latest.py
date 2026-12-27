@@ -46,18 +46,27 @@ def archive(version):
     return base
 
 
-def ecos(table, today):
+def ecos(table, base, today):
     key = os.environ['ECOS_API_KEY'].strip()
-    start = today - timedelta(days=12)
     items = {item[2]: item for item in ITEMS if item[1] == table}
+    # Refresh the revision window, and bridge *every* day back to the oldest
+    # series watermark if a scheduled snapshot has fallen behind.
+    start = min(today - timedelta(days=12),
+                *(date.fromisoformat(base['series'][item[0]]['points'][-1][0]) for item in items.values()))
     suffix = '/0101000' if table == '722Y001' else ''
     route = f'{table}/D/{start:%Y%m%d}/{today:%Y%m%d}{suffix}'
-    payload = json.loads(fetch(f'https://ecos.bok.or.kr/api/StatisticSearch/{key}/json/kr/1/1000/{route}'))
-    records = payload['StatisticSearch']
-    if len(records['row']) != int(records['list_total_count']):
-        raise ValueError('incomplete ECOS response')
+    rows, total = [], None
+    while total is None or len(rows) < total:
+        first = len(rows) + 1
+        url = f'https://ecos.bok.or.kr/api/StatisticSearch/{key}/json/kr/{first}/{first+999}/{route}'
+        page = json.loads(fetch(url))['StatisticSearch']
+        count = int(page['list_total_count'])
+        if count <= 0 or total not in (None,count) or len(page['row']) != min(1000,count-first+1):
+            raise ValueError('incomplete ECOS response')
+        total = count
+        rows.extend(page['row'])
     rates = {}
-    for row in records['row']:
+    for row in rows:
         item = items.get(row['ITEM_CODE1'])
         if item is None:
             continue
@@ -66,7 +75,10 @@ def ecos(table, today):
         day = datetime.strptime(row['TIME'], '%Y%m%d').date()
         if not start <= day <= today:
             raise ValueError('ECOS date')
-        rates.setdefault(item[0], {})[day.isoformat()] = Decimal(row['DATA_VALUE'])
+        points = rates.setdefault(item[0], {})
+        if day.isoformat() in points:
+            raise ValueError('duplicate ECOS observation')
+        points[day.isoformat()] = Decimal(row['DATA_VALUE'])
     if len(rates) != len(items):
         raise ValueError('ECOS series missing')
     return rates
@@ -129,7 +141,7 @@ def tail(series, incoming, checked):
 
 def collect(base):
     today = datetime.now(SEOUL).date()
-    tasks = {'ECOS 시장금리': (ecos, '817Y002'), 'ECOS 기준금리': (ecos, '722Y001'),
+    tasks = {'ECOS 시장금리': (ecos, '817Y002', base), 'ECOS 기준금리': (ecos, '722Y001', base),
              '미국 재무부': (treasury,), 'SOFR': (nyfed, 'secured/sofr'), 'EFFR': (nyfed, 'unsecured/effr')}
     statuses, rates = {}, {}
     policies = {}

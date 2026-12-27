@@ -8,6 +8,21 @@ from scripts.policy_decisions import fomc, RSS, FED
 
 
 class LatestRates(unittest.TestCase):
+    def test_ecos_spans_old_snapshot_and_paginates(self):
+        import json
+        from datetime import date
+        from api.latest import ecos, ITEMS
+        items=[x for x in ITEMS if x[1]=='817Y002']
+        base={'series':{i[0]:{'points':[['2026-12-08']]} for i in items}}
+        rows=[dict(STAT_CODE=i[1],ITEM_CODE1=i[2],ITEM_NAME1=i[3],UNIT_NAME='연%',TIME='20261209',DATA_VALUE='3.25') for i in items]
+        padding=[dict(ITEM_CODE1='other')]*1000
+        def page(data):
+            return json.dumps({'StatisticSearch':dict(row=data,list_total_count=1000+len(rows))})
+        with patch.dict('os.environ',{'ECOS_API_KEY':'test'}),patch('api.latest.fetch',side_effect=[page(padding),page(rows)]) as f:
+            result=ecos('817Y002',base,date(2026,12,27))
+        self.assertEqual(result['KR_GOV10']['2026-12-09'],Decimal('3.25'))
+        self.assertIn('/1001/2000/817Y002/D/20261208/20261227',f.call_args.args[0])
+
     def test_fomc_announced_before_daily_fixing_and_effective_date(self):
         url = FED + '/newsevents/pressreleases/monetary20261209a.htm'
         note = url[:-4]+'1.htm'
