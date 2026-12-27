@@ -35,7 +35,7 @@ class RelativeValue(unittest.TestCase):
         self.assertIsNone(rv.zscore([1,2],8,5))
         self.assertAlmostEqual(rv.zscore([900,1,2,3,4,5],11,5),8/stdev(range(1,6)))
 
-    def replay(self,volume=0,remove=(),stop=13):
+    def replay(self,volume=0,remove=(),stop=13,fee=1):
         a,b=[dict(name=name,terms=self.terms,points={}) for name in 'AB']
         days=[date(2026,1,2)+timedelta(days=n) for n in range(20)]
         days=[d for d in days if d.weekday()<5][:stop]
@@ -44,7 +44,7 @@ class RelativeValue(unittest.TestCase):
             a['points'][d]=dict(row,gap=[1,-1,1,-1,0,5,4,4,-2,-2,-2,0,0][i],price=10020 if i>=10 else 10000)
             if i not in remove:
                 b['points'][d]=dict(row,dv01=6)
-        return rv.pairs(self.p.model_copy(update={'volume':volume}),a,b)
+        return rv.stress(self.p.model_copy(update={'volume':volume,'fee':fee}),a,b)
 
     def test_execution_lag_sizes_coupons_costs(self):
         q=self.replay()
@@ -64,6 +64,17 @@ class RelativeValue(unittest.TestCase):
         self.assertIsNotNone(held['open'])
         self.assertEqual(held['order']['reason'],'평균 회귀')
         self.assertEqual(self.replay(remove=(7,8,9,10))['expired'],1)
+
+    def test_stress_replays_and_missing_tail(self):
+        trial=self.replay(fee=1.7)
+        self.assertEqual([s['fee'] for s in trial['sensitivity']],[0,1,1.7,2,5])
+        self.assertEqual(trial['sensitivity'][1]['cost'],20015)
+        self.assertEqual(trial['sensitivity'][2]['net_pct'],trial['net_pct'])
+        self.assertGreater(trial['stale'],0)
+        self.assertEqual(trial['longest_gap'],0)
+        self.assertEqual(self.replay(remove=(7,8))['longest_gap'],2)
+        self.assertEqual(self.replay(stop=10)['sensitivity'][1]['cost'],10000)
+        self.assertFalse(self.replay(volume=21)['sensitivity'])
 
     def test_bad_configuration(self):
         for change in [dict(a=self.p.b),dict(exit=2),dict(end=self.p.start-timedelta(days=1))]:

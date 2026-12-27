@@ -51,14 +51,18 @@ function Backtest({result,p}:{result:any;p:typeof standard}){
  if(!q?.common)return <p>선택한 두 종목의 유효한 공통 거래일이 없습니다. 종목 또는 기간을 바꿔 주세요.</p>;
  const last=q.rows.at(-1);
  return <>
+ {q.stale>0&&<p className="rv-flag" role="note">평가 공백 · {last.day} 이후 조회 종료일 {p.end}까지 {q.stale}영업일 동안 두 종목의 유효한 공통 시세가 없습니다. 손익과 낙폭은 {last.day}까지만 계산했습니다.</p>}
  <Metrics items={[[ '순손익률 · 총액면 대비',pct(q.net_pct)],['최대 낙폭',pct(q.mdd)],['실현손익 · 원',num(q.realized,0)],['미청산 평가 · 원',num(q.open?.mark_pnl,0)],['청산 횟수',q.trades.length+'회'],['최종 페어 Z',num(last.z)]]}/>
- <p>최종 평가 {last.day} · 공통 거래 {q.common}일 중 곡선 일치 {q.priced}일 · 기간 내 공통 시세 없음 {q.missing}영업일 · 진입 만료 {q.expired}건 · {q.order?q.order.day+' '+q.order.reason+' 대기':'대기 주문 없음'}</p>
+ <p>평가 구간 {q.rows[0].day} ~ {last.day} · 구간 내 최장 관측 공백 {q.longest_gap}영업일 · 공통 거래 {q.common}일 중 곡선 일치 {q.priced}일 · 기간 내 공통 시세 없음 {q.missing}영업일 · 진입 만료 {q.expired}건 · {q.order?q.order.day+' '+q.order.reason+' 대기':'대기 주문 없음'}</p>
  {q.net_pct==null&&<p className="rv-flag">{q.priced<=p.window?'표본이 부족합니다. 이전 '+p.window+'개 공통 관측 후부터 신호를 계산합니다.':'조건을 충족해 체결된 거래가 없습니다.'}</p>}
  {q.open&&<p className="rv-flag">미청산 · {q.open.entry} 매수 {short(q.open.long)} {num(q.open.long_face,0)}원 / 매도 {short(q.open.short)} {num(q.open.short_face,0)}원 · 마지막 공통 종가로 평가, 청산 비용 미포함</p>}
  <div className="rv-duo"><Block title="괴리 차이 Z" unit={'A − B · 진입 ±'+p.entry}><Chart data={q.rows} mode="z" entry={p.entry}/></Block>
  <Block title="비용 차감 후 지수" unit="총액면 1억 원 · 시작 100">{q.net_pct==null?<p>체결 후 표시됩니다.</p>:<Chart data={q.rows} mode="nav" entry={p.entry}/>}</Block></div>
  {q.trades.length>0&&<Block title="청산 내역" unit="액면·손익 원 / 단가 1만 원당 / DV01 원·bp">
  <Table headers={['진입 신호','체결 → 청산','매수 / 매도','액면','진입 단가','청산 단가','순 DV01','가격손익','순이표','매매비용','조달·대차','순손익','청산 신호','사유']} rows={q.trades.map((t:any)=>[t.signal,<>{t.entry}<small>{t.exit}</small></>,<>{short(t.long)}<small>{short(t.short)}</small></>,<>{num(t.long_face,0)}<small>{num(t.short_face,0)}</small></>,<>{num(t.long_price)}<small>{num(t.short_price)}</small></>,<>{num(t.long_exit)}<small>{num(t.short_exit)}</small></>,num(t.net_dv01,4),num(t.price_pnl,0),num(t.coupon,0),num(t.fees,0),num(t.funding,0),<b>{num(t.pnl,0)}</b>,t.exit_signal,t.reason])}/></Block>}
+ {q.sensitivity?.length>0&&<Block title="매매비용 민감도" unit="같은 신호·액면 · 순조달 및 대차 비용 유지">
+ <Table headers={['편도 비용','매매비용 합계 · 원','순손익 · 원','총액면 대비','최대 낙폭']} rows={q.sensitivity.map((s:any)=>[s.fee===p.fee?<b>{s.fee} bp · 적용</b>:s.fee+' bp',num(s.cost,0),num(s.net,0),pct(s.net_pct),pct(s.mdd)])}/>
+ <p>양쪽 종목의 체결 대금마다 비용을 차감합니다. 0 bp에서도 조달·대차 비용은 반영하며 미청산 포지션은 진입 비용만 포함합니다.</p></Block>}
  <details><summary>일별 대사표 · 신호와 체결</summary><Table headers={['거래일','A 종가','B 종가','A 거래량','B 거래량','YTM 차 bp','괴리 차 bp','Z','지수','이벤트']} rows={[...q.rows].reverse().map((r:any)=>[r.day,num(r.a_price),num(r.b_price),r.a_vol,r.b_vol,num(r.spread),num(r.gap),num(r.z),num(r.nav,4),r.action])}/></details>
  </>
 }

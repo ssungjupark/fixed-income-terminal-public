@@ -16,7 +16,7 @@ from engine.market import business_gap
 from services.contracts import StrictModel
 from services.ktb_trades import settlement, trading_day
 
-MODEL = 'KTB-RV-1 · ECOS 3% 반기 모형'
+MODEL = 'KTB-RV-1.1 · ECOS 3% 반기 모형'
 GROSS = 100_000_000
 SEOUL = timezone(timedelta(hours=9))
 
@@ -234,10 +234,28 @@ def pairs(p, a, b):
                          a_price=x['price'],b_price=y['price'],a_vol=x['volume'],b_vol=y['volume']))
     if position:
         position.pop('legs')
+    tail=business_gap(common[-1],p.end,'KR') if common else None
+    gaps=[business_gap(x,y,'KR')-1 for x,y in zip(common,common[1:])]
     return dict(rows=rows,trades=trades,realized=realized,open=position,order=order,expired=expired,
+                stale=tail,longest_gap=max(gaps,default=0),
                 net_pct=nav-100 if trades or position else None,mdd=draw if trades or position else None,
                 common=len(common),priced=len(hist),gross=GROSS,
                 missing=business_gap(p.start-timedelta(days=1),p.end,'KR')-len(common))
+
+
+def stress(p,a,b):
+    # Rerun the entire fixed-face path so every order is rounded separately,
+    # including entries still open at the last common observation.
+    main=pairs(p,a,b)
+    sensitivity=[]
+    if main['net_pct'] is not None:
+        for fee in sorted({0.,1.,2.,5.,p.fee}):
+            trial=main if fee==p.fee else pairs(p.model_copy(update={'fee':fee}),a,b)
+            net=trial['realized']+(trial['open']['mark_pnl'] if trial['open'] else 0)
+            sensitivity.append(dict(fee=fee,net=net,mdd=trial['mdd'],net_pct=trial['net_pct'],
+                                    cost=sensitivity[0]['net']-net if sensitivity else 0.))
+    main['sensitivity']=sensitivity
+    return main
 
 
 def run(p,groups,history):
@@ -285,7 +303,7 @@ def run(p,groups,history):
                     a,b=item['points'][d],other['points'][d]
                     if a['kind']=='경과' and b['kind']=='지표' and a['tenor']==b['tenor']:
                         matched.append(dict(day=d,off=item['name'],on=other['name'],tenor=a['tenor'],bp=100*(a['ytm']-b['ytm'])))
-    pair=pairs(p,universe[p.a],universe[p.b]) if p.a in universe and p.b in universe else None
+    pair=stress(p,universe[p.a],universe[p.b]) if p.a in universe and p.b in universe else None
     fingerprint=sha256(json.dumps([MODEL,p.model_dump(mode='json'),sorted(
         (k,repr(v['terms']),v['isin'],sorted(v['points'].items())) for k,v in universe.items())],sort_keys=True,default=str).encode()).hexdigest()
     return dict(asof=asof,model=MODEL,screen=screen,pair=pair,matched=sorted(matched,key=lambda v:v['day'],reverse=True),
