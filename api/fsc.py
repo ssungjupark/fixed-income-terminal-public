@@ -159,6 +159,13 @@ class handler(BaseHTTPRequestHandler):
             body=json.loads(raw)
             if body=={'action':'disconnect'}:
                 return self.send(200,dict(connected=False),cookie(True))
+            if body.get('action')=='credit':
+                from scripts.credit_data import tape
+                try:
+                    result=tape(body,retrieve)
+                except Exception:
+                    return self.send(502,dict(error='source'))
+                return self.send(200,result)
             params=query(body)
         except Exception:
             return self.send(400,dict(error='request'))

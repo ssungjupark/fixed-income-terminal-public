@@ -1,0 +1,562 @@
+[
+ {
+  "name": "한진122-1",
+  "issuer": "한진",
+  "series": "122-1",
+  "amount": 42000000000,
+  "coupon": 4.077,
+  "paid": "2025-01-21",
+  "maturity": "2027-01-21",
+  "url": "https://kind.krx.co.kr/external/2025/01/21/000049/20250121000068/10601.htm"
+ },
+ {
+  "name": "한진122-2",
+  "issuer": "한진",
+  "series": "122-2",
+  "amount": 51000000000,
+  "coupon": 4.141,
+  "paid": "2025-01-21",
+  "maturity": "2028-01-21",
+  "url": "https://kind.krx.co.kr/external/2025/01/21/000049/20250121000068/10601.htm"
+ },
+ {
+  "name": "한진123-1",
+  "issuer": "한진",
+  "series": "123-1",
+  "amount": 40000000000,
+  "coupon": 3.585,
+  "paid": "2025-05-28",
+  "maturity": "2027-05-28",
+  "url": "https://kind.krx.co.kr/external/2025/05/28/000047/20250528000077/10601.htm"
+ },
+ {
+  "name": "한진123-2",
+  "issuer": "한진",
+  "series": "123-2",
+  "amount": 110000000000,
+  "coupon": 4.043,
+  "paid": "2025-05-28",
+  "maturity": "2028-05-26",
+  "url": "https://kind.krx.co.kr/external/2025/05/28/000047/20250528000077/10601.htm"
+ },
+ {
+  "name": "한진124-1",
+  "issuer": "한진",
+  "series": "124-1",
+  "amount": 44000000000,
+  "coupon": 3.413,
+  "paid": "2025-09-10",
+  "maturity": "2027-09-10",
+  "url": "https://kind.krx.co.kr/external/2025/09/10/000025/20250910000043/10601.htm"
+ },
+ {
+  "name": "한진124-2",
+  "issuer": "한진",
+  "series": "124-2",
+  "amount": 56000000000,
+  "coupon": 3.734,
+  "paid": "2025-09-10",
+  "maturity": "2028-09-08",
+  "url": "https://kind.krx.co.kr/external/2025/09/10/000025/20250910000043/10601.htm"
+ },
+ {
+  "name": "대한항공115-1",
+  "issuer": "대한항공",
+  "series": "115-1",
+  "amount": 232000000000,
+  "coupon": 4.39,
+  "paid": "2026-03-10",
+  "maturity": "2029-03-09",
+  "url": "https://kind.krx.co.kr/external/2026/03/10/000151/20260310000182/10601.htm"
+ },
+ {
+  "name": "대한항공115-2",
+  "issuer": "대한항공",
+  "series": "115-2",
+  "amount": 72000000000,
+  "coupon": 4.564,
+  "paid": "2026-03-10",
+  "maturity": "2031-03-10",
+  "url": "https://kind.krx.co.kr/external/2026/03/10/000151/20260310000182/10601.htm"
+ },
+ {
+  "name": "대한항공112-1",
+  "issuer": "대한항공",
+  "series": "112-1",
+  "amount": 185000000000,
+  "coupon": 3.051,
+  "paid": "2025-09-30",
+  "maturity": "2028-09-29",
+  "url": "https://kind.krx.co.kr/external/2025/09/30/000037/20250930000051/10601.htm"
+ },
+ {
+  "name": "대한항공112-2",
+  "issuer": "대한항공",
+  "series": "112-2",
+  "amount": 85000000000,
+  "coupon": 3.324,
+  "paid": "2025-09-30",
+  "maturity": "2030-09-30",
+  "url": "https://kind.krx.co.kr/external/2025/09/30/000037/20250930000051/10601.htm"
+ },
+ {
+  "name": "대한항공112-3",
+  "issuer": "대한항공",
+  "series": "112-3",
+  "amount": 30000000000,
+  "coupon": 3.73,
+  "paid": "2025-09-30",
+  "maturity": "2032-09-30",
+  "url": "https://kind.krx.co.kr/external/2025/09/30/000037/20250930000051/10601.htm"
+ },
+ {
+  "name": "대한항공108-1",
+  "issuer": "대한항공",
+  "series": "108-1",
+  "amount": 100000000000,
+  "coupon": 3.703,
+  "paid": "2024-10-23",
+  "maturity": "2027-10-22",
+  "url": "https://kind.krx.co.kr/external/2024/10/23/000012/20241023000024/10601.htm"
+ },
+ {
+  "name": "대한항공108-2",
+  "issuer": "대한항공",
+  "series": "108-2",
+  "amount": 50000000000,
+  "coupon": 4.135,
+  "paid": "2024-10-23",
+  "maturity": "2029-10-23",
+  "url": "https://kind.krx.co.kr/external/2024/10/23/000012/20241023000024/10601.htm"
+ },
+ {
+  "name": "두산310-1",
+  "issuer": "두산",
+  "series": "310-1",
+  "amount": 40000000000,
+  "coupon": 4.668,
+  "paid": "2024-03-12",
+  "maturity": "2026-03-12",
+  "url": "https://kind.krx.co.kr/external/2024/03/12/000019/20240312000027/10601.htm"
+ },
+ {
+  "name": "두산310-2",
+  "issuer": "두산",
+  "series": "310-2",
+  "amount": 14000000000,
+  "coupon": 4.801,
+  "paid": "2024-03-12",
+  "maturity": "2027-03-12",
+  "url": "https://kind.krx.co.kr/external/2024/03/12/000019/20240312000027/10601.htm"
+ },
+ {
+  "name": "두산에너빌리티78-1",
+  "issuer": "두산에너빌리티",
+  "series": "78-1",
+  "amount": 43000000000,
+  "coupon": 3.948,
+  "paid": "2024-02-28",
+  "maturity": "2026-02-27",
+  "url": "https://kind.krx.co.kr/external/2024/02/28/000022/20240228000038/10601.htm"
+ },
+ {
+  "name": "두산에너빌리티78-2",
+  "issuer": "두산에너빌리티",
+  "series": "78-2",
+  "amount": 57000000000,
+  "coupon": 5.235,
+  "paid": "2024-02-28",
+  "maturity": "2027-02-26",
+  "url": "https://kind.krx.co.kr/external/2024/02/28/000022/20240228000038/10601.htm"
+ },
+ {
+  "name": "LG전자107-1",
+  "issuer": "LG전자",
+  "series": "107-1",
+  "amount": 350000000000,
+  "coupon": 3.975,
+  "paid": "2026-05-28",
+  "maturity": "2028-05-28",
+  "url": "https://kind.krx.co.kr/external/2026/05/28/000121/20260528000171/10601.htm"
+ },
+ {
+  "name": "LG전자107-2",
+  "issuer": "LG전자",
+  "series": "107-2",
+  "amount": 100000000000,
+  "coupon": 4.206,
+  "paid": "2026-05-28",
+  "maturity": "2031-05-28",
+  "url": "https://kind.krx.co.kr/external/2026/05/28/000121/20260528000171/10601.htm"
+ },
+ {
+  "name": "LG전자107-3",
+  "issuer": "LG전자",
+  "series": "107-3",
+  "amount": 50000000000,
+  "coupon": 4.479,
+  "paid": "2026-05-28",
+  "maturity": "2036-05-28",
+  "url": "https://kind.krx.co.kr/external/2026/05/28/000121/20260528000171/10601.htm"
+ },
+ {
+  "name": "한화250-1",
+  "issuer": "한화",
+  "series": "250-1",
+  "amount": 80000000000,
+  "coupon": 4.114,
+  "paid": "2024-02-26",
+  "maturity": "2026-02-26",
+  "url": "https://kind.krx.co.kr/external/2024/02/26/000042/20240226000071/10601.htm"
+ },
+ {
+  "name": "한화250-2",
+  "issuer": "한화",
+  "series": "250-2",
+  "amount": 170000000000,
+  "coupon": 4.224,
+  "paid": "2024-02-26",
+  "maturity": "2027-02-26",
+  "url": "https://kind.krx.co.kr/external/2024/02/26/000042/20240226000071/10601.htm"
+ },
+ {
+  "name": "대상149-1",
+  "issuer": "대상",
+  "series": "149-1",
+  "amount": 210000000000,
+  "coupon": 3.41,
+  "paid": "2026-01-29",
+  "maturity": "2029-01-29",
+  "url": "https://kind.krx.co.kr/external/2026/01/29/000076/20260129000136/10601.htm"
+ },
+ {
+  "name": "대상149-2",
+  "issuer": "대상",
+  "series": "149-2",
+  "amount": 85000000000,
+  "coupon": 3.739,
+  "paid": "2026-01-29",
+  "maturity": "2031-01-29",
+  "url": "https://kind.krx.co.kr/external/2026/01/29/000076/20260129000136/10601.htm"
+ },
+ {
+  "name": "KT202-1",
+  "issuer": "KT",
+  "series": "202-1",
+  "amount": 80000000000,
+  "coupon": 3.052,
+  "paid": "2025-11-27",
+  "maturity": "2028-11-27",
+  "url": "https://kind.krx.co.kr/external/2025/11/27/000234/20251127000265/10601.htm"
+ },
+ {
+  "name": "KT202-2",
+  "issuer": "KT",
+  "series": "202-2",
+  "amount": 40000000000,
+  "coupon": 3.221,
+  "paid": "2025-11-27",
+  "maturity": "2030-11-27",
+  "url": "https://kind.krx.co.kr/external/2025/11/27/000234/20251127000265/10601.htm"
+ },
+ {
+  "name": "KT202-3",
+  "issuer": "KT",
+  "series": "202-3",
+  "amount": 40000000000,
+  "coupon": 3.46,
+  "paid": "2025-11-27",
+  "maturity": "2035-11-27",
+  "url": "https://kind.krx.co.kr/external/2025/11/27/000234/20251127000265/10601.htm"
+ },
+ {
+  "name": "KT202-4",
+  "issuer": "KT",
+  "series": "202-4",
+  "amount": 40000000000,
+  "coupon": 3.682,
+  "paid": "2025-11-27",
+  "maturity": "2045-11-27",
+  "url": "https://kind.krx.co.kr/external/2025/11/27/000234/20251127000265/10601.htm"
+ },
+ {
+  "name": "SK네트웍스187-1",
+  "issuer": "SK네트웍스",
+  "series": "187-1",
+  "amount": 40000000000,
+  "coupon": 3.895,
+  "paid": "2026-04-16",
+  "maturity": "2028-04-14",
+  "url": "https://kind.krx.co.kr/external/2026/04/16/000073/20260416000122/10601.htm"
+ },
+ {
+  "name": "SK네트웍스187-2",
+  "issuer": "SK네트웍스",
+  "series": "187-2",
+  "amount": 190000000000,
+  "coupon": 4.049,
+  "paid": "2026-04-16",
+  "maturity": "2029-04-16",
+  "url": "https://kind.krx.co.kr/external/2026/04/16/000073/20260416000122/10601.htm"
+ },
+ {
+  "name": "HL디앤아이한라156-1",
+  "issuer": "HL디앤아이한라",
+  "series": "156-1",
+  "amount": 44000000000,
+  "coupon": 6.0,
+  "paid": "2025-06-17",
+  "maturity": "2026-06-17",
+  "url": "https://kind.krx.co.kr/external/2025/06/17/000027/20250617000040/10601.htm"
+ },
+ {
+  "name": "HL디앤아이한라156-2",
+  "issuer": "HL디앤아이한라",
+  "series": "156-2",
+  "amount": 46000000000,
+  "coupon": 6.09,
+  "paid": "2025-06-17",
+  "maturity": "2026-12-17",
+  "url": "https://kind.krx.co.kr/external/2025/06/17/000027/20250617000040/10601.htm"
+ },
+ {
+  "name": "두산퓨얼셀10-1",
+  "issuer": "두산퓨얼셀",
+  "series": "10-1",
+  "amount": 20000000000,
+  "coupon": 4.675,
+  "paid": "2025-03-07",
+  "maturity": "2027-03-05",
+  "url": "https://kind.krx.co.kr/external/2025/03/07/000051/20250307000106/10601.htm"
+ },
+ {
+  "name": "두산퓨얼셀10-2",
+  "issuer": "두산퓨얼셀",
+  "series": "10-2",
+  "amount": 36000000000,
+  "coupon": 5.068,
+  "paid": "2025-03-07",
+  "maturity": "2028-03-07",
+  "url": "https://kind.krx.co.kr/external/2025/03/07/000051/20250307000106/10601.htm"
+ },
+ {
+  "name": "두산퓨얼셀8-1",
+  "issuer": "두산퓨얼셀",
+  "series": "8-1",
+  "amount": 10000000000,
+  "coupon": 4.837,
+  "paid": "2024-02-07",
+  "maturity": "2025-08-07",
+  "url": "https://kind.krx.co.kr/external/2024/02/07/000041/20240207000076/10601.htm"
+ },
+ {
+  "name": "두산퓨얼셀8-2",
+  "issuer": "두산퓨얼셀",
+  "series": "8-2",
+  "amount": 68000000000,
+  "coupon": 5.102,
+  "paid": "2024-02-07",
+  "maturity": "2026-02-06",
+  "url": "https://kind.krx.co.kr/external/2024/02/07/000041/20240207000076/10601.htm"
+ },
+ {
+  "name": "두산퓨얼셀11-1",
+  "issuer": "두산퓨얼셀",
+  "series": "11-1",
+  "amount": 20000000000,
+  "coupon": 4.266,
+  "paid": "2025-08-27",
+  "maturity": "2027-08-27",
+  "url": "https://kind.krx.co.kr/external/2025/08/27/000022/20250827000040/10601.htm"
+ },
+ {
+  "name": "두산퓨얼셀11-2",
+  "issuer": "두산퓨얼셀",
+  "series": "11-2",
+  "amount": 42000000000,
+  "coupon": 5.005,
+  "paid": "2025-08-27",
+  "maturity": "2028-08-25",
+  "url": "https://kind.krx.co.kr/external/2025/08/27/000022/20250827000040/10601.htm"
+ },
+ {
+  "name": "LIG넥스원10-1",
+  "issuer": "LIG넥스원",
+  "series": "10-1",
+  "amount": 220000000000,
+  "coupon": 3.685,
+  "paid": "2026-02-11",
+  "maturity": "2029-02-09",
+  "url": "https://kind.krx.co.kr/external/2026/02/11/000065/20260211000131/10601.htm"
+ },
+ {
+  "name": "LIG넥스원10-2",
+  "issuer": "LIG넥스원",
+  "series": "10-2",
+  "amount": 120000000000,
+  "coupon": 3.948,
+  "paid": "2026-02-11",
+  "maturity": "2031-02-11",
+  "url": "https://kind.krx.co.kr/external/2026/02/11/000065/20260211000131/10601.htm"
+ },
+ {
+  "name": "한화오션11-1",
+  "issuer": "한화오션",
+  "series": "11-1",
+  "amount": 39000000000,
+  "coupon": 3.533,
+  "paid": "2025-07-24",
+  "maturity": "2027-07-23",
+  "url": "https://kind.krx.co.kr/external/2025/07/24/000032/20250724000042/10601.htm"
+ },
+ {
+  "name": "한화오션11-2",
+  "issuer": "한화오션",
+  "series": "11-2",
+  "amount": 81000000000,
+  "coupon": 4.02,
+  "paid": "2025-07-24",
+  "maturity": "2028-07-24",
+  "url": "https://kind.krx.co.kr/external/2025/07/24/000032/20250724000042/10601.htm"
+ },
+ {
+  "name": "한화오션12-1",
+  "issuer": "한화오션",
+  "series": "12-1",
+  "amount": 110000000000,
+  "coupon": 3.889,
+  "paid": "2026-02-11",
+  "maturity": "2028-02-11",
+  "url": "https://kind.krx.co.kr/external/2026/02/11/000101/20260211000201/10601.htm"
+ },
+ {
+  "name": "한화오션12-2",
+  "issuer": "한화오션",
+  "series": "12-2",
+  "amount": 150000000000,
+  "coupon": 4.187,
+  "paid": "2026-02-11",
+  "maturity": "2029-02-09",
+  "url": "https://kind.krx.co.kr/external/2026/02/11/000101/20260211000201/10601.htm"
+ },
+ {
+  "name": "동화기업23",
+  "issuer": "동화기업",
+  "series": "23",
+  "amount": 60000000000,
+  "coupon": 5.1,
+  "paid": "2025-03-10",
+  "maturity": "2027-03-10",
+  "url": "https://kind.krx.co.kr/external/2025/03/10/000043/20250310000080/10601.htm"
+ },
+ {
+  "name": "동화기업25",
+  "issuer": "동화기업",
+  "series": "25",
+  "amount": 40000000000,
+  "coupon": 6.5,
+  "paid": "2026-06-01",
+  "maturity": "2027-12-01",
+  "url": "https://kind.krx.co.kr/external/2026/06/01/000111/20260601000121/10601.htm"
+ },
+ {
+  "name": "씨제이씨지브이41-1",
+  "issuer": "씨제이씨지브이",
+  "series": "41-1",
+  "amount": 50000000000,
+  "coupon": 5.45,
+  "paid": "2025-07-21",
+  "maturity": "2027-01-21",
+  "url": "https://kind.krx.co.kr/external/2025/07/21/000073/20250721000103/10601.htm"
+ },
+ {
+  "name": "씨제이씨지브이41-2",
+  "issuer": "씨제이씨지브이",
+  "series": "41-2",
+  "amount": 50000000000,
+  "coupon": 5.6,
+  "paid": "2025-07-21",
+  "maturity": "2027-07-21",
+  "url": "https://kind.krx.co.kr/external/2025/07/21/000073/20250721000103/10601.htm"
+ },
+ {
+  "name": "한솔제지263-1",
+  "issuer": "한솔제지",
+  "series": "263-1",
+  "amount": 40000000000,
+  "coupon": 3.263,
+  "paid": "2025-04-29",
+  "maturity": "2027-04-29",
+  "url": "https://kind.krx.co.kr/external/2025/04/29/000113/20250429000218/10601.htm"
+ },
+ {
+  "name": "한솔제지263-2",
+  "issuer": "한솔제지",
+  "series": "263-2",
+  "amount": 80000000000,
+  "coupon": 3.413,
+  "paid": "2025-04-29",
+  "maturity": "2028-04-28",
+  "url": "https://kind.krx.co.kr/external/2025/04/29/000113/20250429000218/10601.htm"
+ },
+ {
+  "name": "SK텔레콤90-1",
+  "issuer": "SK텔레콤",
+  "series": "90-1",
+  "amount": 190000000000,
+  "coupon": 2.975,
+  "paid": "2025-02-21",
+  "maturity": "2028-02-21",
+  "url": "https://kind.krx.co.kr/external/2025/02/21/000041/20250221000073/10601.htm"
+ },
+ {
+  "name": "SK텔레콤90-2",
+  "issuer": "SK텔레콤",
+  "series": "90-2",
+  "amount": 70000000000,
+  "coupon": 3.051,
+  "paid": "2025-02-21",
+  "maturity": "2030-02-21",
+  "url": "https://kind.krx.co.kr/external/2025/02/21/000041/20250221000073/10601.htm"
+ },
+ {
+  "name": "SK텔레콤90-3",
+  "issuer": "SK텔레콤",
+  "series": "90-3",
+  "amount": 140000000000,
+  "coupon": 3.171,
+  "paid": "2025-02-21",
+  "maturity": "2035-02-21",
+  "url": "https://kind.krx.co.kr/external/2025/02/21/000041/20250221000073/10601.htm"
+ },
+ {
+  "name": "한국토지신탁44-1",
+  "issuer": "한국토지신탁",
+  "series": "44-1",
+  "amount": 70000000000,
+  "coupon": 7.057,
+  "paid": "2024-02-22",
+  "maturity": "2026-02-20",
+  "url": "https://kind.krx.co.kr/external/2024/02/22/000037/20240222000077/10601.htm"
+ },
+ {
+  "name": "한국토지신탁44-2",
+  "issuer": "한국토지신탁",
+  "series": "44-2",
+  "amount": 30000000000,
+  "coupon": 7.402,
+  "paid": "2024-02-22",
+  "maturity": "2027-02-22",
+  "url": "https://kind.krx.co.kr/external/2024/02/22/000037/20240222000077/10601.htm"
+ },
+ {
+  "name": "무림페이퍼106",
+  "issuer": "무림페이퍼",
+  "series": "106",
+  "amount": 30000000000,
+  "coupon": 4.395,
+  "paid": "2025-02-14",
+  "maturity": "2028-02-14",
+  "url": "https://kind.krx.co.kr/external/2025/02/14/000095/20250214000205/10601.htm"
+ }
+]

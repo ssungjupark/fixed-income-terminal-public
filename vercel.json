@@ -6,7 +6,7 @@
   "functions": {
     "api/fsc.py": {
       "maxDuration": 40,
-      "includeFiles": "desk/ktb_terms.json",
+      "includeFiles": "{desk/ktb_terms.json,scripts/credit_data.py}",
       "excludeFiles": "{node_modules/**,dist/**,site/runtime/**}"
     },
     "api/latest.py": {
@@ -41,6 +41,10 @@
     },
     {
       "source": "/curves",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/credit",
       "destination": "/index.html"
     },
     {
