@@ -4,6 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
+    "api/issues.py": {
+      "maxDuration": 60,
+      "includeFiles": "{scripts/issue_feed.py,scripts/issue_snapshot.json}"
+    },
     "api/fsc.py": {
       "maxDuration": 40,
       "includeFiles": "{desk/ktb_terms.json,scripts/credit_data.py}",
