@@ -7,6 +7,7 @@ from threading import Lock
 from urllib.request import build_opener, HTTPRedirectHandler
 from urllib.parse import unquote,urlencode
 import json,os,time,re
+from hashlib import sha256
 
 SOURCE='https://www.data.go.kr/data/15043421/openapi.do'
 ENDPOINT='https://apis.data.go.kr/1160100/GetBondTradInfoService_V2/getIssuIssuItemStat_V2'
@@ -64,7 +65,9 @@ def term(r,stamp):
     issuer=r['bondIsurNm'].strip()
     if not name or not issuer:
         raise ValueError('identity')
-    return dict(isin=code,name=name,issuer=issuer,paid=issue.isoformat(),maturity=maturity.isoformat(),
+    reg=re.sub('[^0-9]','',str(r.get('crno','')))
+    issuer_id=sha256(reg.encode()).hexdigest() if len(reg)==13 and len(set(reg))>1 else None
+    return dict(isin=code,name=name,issuer=issuer,issuer_id=issuer_id,paid=issue.isoformat(),maturity=maturity.isoformat(),
                 amount=str(amount),coupon=float(coupon),rate=r['irtChngDcdNm'].strip(),
                 interest=r['bondIntTcdNm'].strip())
 

@@ -10,7 +10,7 @@ class Issues(unittest.TestCase):
         self.assertGreater(len(issues),1000)
         self.assertEqual(len({t['isin'] for t in issues}),len(issues))
         for t in issues:
-            self.assertEqual(set(t),set('isin name issuer paid maturity amount coupon rate interest'.split()))
+            self.assertEqual(set(t),set('isin name issuer issuer_id paid maturity amount coupon rate interest'.split()))
             self.assertTrue(t['paid']<=catalog['day']<t['maturity'])
             self.assertTrue(int(t['amount'])>0)
         self.assertIn('공공누리',catalog['notice'])

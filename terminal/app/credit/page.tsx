@@ -4,6 +4,7 @@ import {Workspace,fmt,today} from '../bonds/workspace';
 import terms from './terms.json';
 import {allowed,query,pairUrl} from './source';
 import './credit.css';
+import {Issuer} from './issuer';
 import {Spreads} from './spreads';
 
 type Term={name:string;issuer:string;coupon:number;amount:string|number;paid:string;maturity:string;url?:string;series?:string;isin?:string;rate?:string;interest?:string};
@@ -125,6 +126,7 @@ export default function Credit(){
  <div className="panel-heading"><h2>{current.name}</h2><span className="unit">{t?'회사채':'조건 미확인'}</span></div>
  <dl>{[['거래일',r?.day],['종가 수익률',rate(r?.ytm)],['저가 / 고가',r?r.low+' / '+r.high:'—'],['발행사',t?.issuer],['ISIN',t?.isin||r?.isin],['거래명',r?.name],['금리 구분',t?.rate],['이자 유형',t?.interest],['표면금리',t?fmt(t.coupon,3)+'%':'—'],[t?.isin?'발행일':'납입기일',t?.paid],['상환기일',t?.maturity],[t?.isin?'발행액':'권면총액',t?amount(t.amount)+'원':'—']].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v||'—'}</dd></div>)}</dl>
  {t?.url&&<p><a href={t.url} target="_blank" rel="noreferrer">KIND 투자설명서 원문 ↗</a>{t.maturity<=active?' · 만기 도래':''}</p>}
+ {t?.isin&&<Issuer key={t.isin} isin={t.isin}/>}
  {access&&tape&&tab!==3&&(!t?.isin||t.isin.startsWith('KR6'))&&<><div className="cr-head"><button onClick={()=>open(history===id(current)?'':id(current))}>{history===id(current)?'이력 닫기':'180일 거래 이력 보기'}</button></div>
  {history===id(current)&&<History key={history+active} item={current} day={active}/>}</>}
  </>}</aside></div></>}
