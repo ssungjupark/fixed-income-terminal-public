@@ -4,6 +4,7 @@ import {Workspace,fmt,today} from '../bonds/workspace';
 import terms from './terms.json';
 import {allowed,query,pairUrl} from './source';
 import './credit.css';
+import {Spreads} from './spreads';
 
 type Term={name:string;issuer:string;coupon:number;amount:string|number;paid:string;maturity:string;url?:string;series?:string;isin?:string;rate?:string;interest?:string};
 type Catalog={day:string;checked:string;rows:Term[];fallback:boolean;excluded:number;notice:string;source:string};
@@ -56,6 +57,7 @@ function History({item,day}:{item:Item;day:string}){
 }
 
 export default function Credit(){
+ const [spreads,view]=useState(false);
  const [day,date]=useState(''),[active,asof]=useState(''),[tape,set]=useState<Tape>(),[busy,load]=useState(true),[error,fail]=useState(''),[access,allow]=useState(false);
  const [tab,mode]=useState(0),[q,search]=useState(''),[sort,order]=useState('volume'),[selected,pick]=useState(''),[min,floor]=useState(''),[mat,term]=useState(''),[history,open]=useState('');
  const [master,update]=useState<Catalog>(),[warning,warn]=useState(''),[page,move]=useState(0),[kind,filter]=useState('');
@@ -79,7 +81,7 @@ export default function Credit(){
   }catch(e){if(!c.signal.aborted){fail((e as Error).message);mode(1)}}
   finally{if(!c.signal.aborted)load(false)}
  }
- useEffect(()=>{void run('');return ()=>req.current?.abort()},[]);
+ useEffect(()=>{view(new URLSearchParams(location.search).get('view')==='spread');void run('');return ()=>req.current?.abort()},[]);
  const items=connect(active,master?.rows||[],tape);
  const prospects:Item[]=terms.filter(t=>t.paid<=active).map(t=>({name:t.name,t}));
  const tabs=[items.filter(x=>x.t&&x.q),items.filter(x=>x.t),items.filter(x=>x.q&&!x.t),prospects];
@@ -92,6 +94,7 @@ export default function Credit(){
  return <Workspace title="회사채 유통시장" sub="Credit Desk" screen="CRD" params={new URLSearchParams()}>
  <div className="credit">
  <section className="panel">
+ <div className="cr-head">{[false,true].map(v=><button key={String(v)} aria-pressed={v===spreads} onClick={()=>{view(v);window.history.replaceState(null,'',v?'/credit?view=spread':'/credit')}}>{v?'크레딧 스프레드':'유통시장 · 발행조건'}</button>)}</div>
  <div className="cr-head"><b>KRX 일반채권 · 일별</b><label>거래일 <input aria-label="거래일" type="date" value={day} max={today()} onChange={e=>date(e.target.value)}/></label>
  <button disabled={busy||!day} onClick={()=>run(day)}>일자 조회</button><button className="primary" disabled={busy} onClick={()=>{date('');void run('')}}>↻ 최신 조회</button>
  <span>{busy?'원천 확인 중…':tape?.day?'거래일 '+tape.day:'공시 기준 '+active}</span></div>
@@ -101,6 +104,7 @@ export default function Credit(){
  </section>
  {warning&&<p role="alert">{warning}</p>}
  {master&&<section className="panel"><p><b>발행 기준 {master.day} · {amount(master.rows.length)}종목</b>　{master.fallback?'원천 갱신 실패 · 저장본':'금융위 API · 최대 1시간 캐시'} · {new Date(master.checked).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} KST 수집 · 제외 {master.excluded}건<br/><a href={master.source} target="_blank" rel="noreferrer">{master.notice} ↗</a></p></section>}
+ {spreads?<Spreads key={tape?.checked||'none'} tape={tape} master={master}/>:<>
  <div className="cr-grid"><section className="panel">
  <div className="cr-head">{['회사채 거래','발행조건','기타 KR6 거래','KIND 원문'].map((s,k)=><button key={k} aria-pressed={tab===k} onClick={()=>{mode(k);move(0);filter('');pick('');open('');floor('');term('')}}>{s} {tabs[k].length}</button>)}</div>
  <div className="cr-head" onChange={()=>move(0)}><input type="search"  aria-label="종목 검색" placeholder="발행사 · 종목명 · 회차 · ISIN" value={q} onChange={e=>search(e.target.value)}/>
@@ -123,7 +127,7 @@ export default function Credit(){
  {t?.url&&<p><a href={t.url} target="_blank" rel="noreferrer">KIND 투자설명서 원문 ↗</a>{t.maturity<=active?' · 만기 도래':''}</p>}
  {access&&tape&&tab!==3&&(!t?.isin||t.isin.startsWith('KR6'))&&<><div className="cr-head"><button onClick={()=>open(history===id(current)?'':id(current))}>{history===id(current)?'이력 닫기':'180일 거래 이력 보기'}</button></div>
  {history===id(current)&&<History key={history+active} item={current} day={active}/>}</>}
- </>}</aside></div>
+ </>}</aside></div></>}
  <p>금융위 발행조건과 KIND 투자설명서 표본은 구분합니다. 변동금리의 표면이율은 원천 보고값입니다. 신용등급·개별 민평·장외 실시간 거래는 포함하지 않습니다. 영업일 다음 날 13시 이후 공시되는 일별 자료로, 최신 조회는 최근 8일 중 마지막 관측일을 사용합니다.</p>
  </div></Workspace>
 }
