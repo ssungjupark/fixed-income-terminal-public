@@ -13,7 +13,7 @@ class CreditTest(unittest.TestCase):
                 <tr><td>부채총계</td><td>200</td></tr>
                 <tr><td>자본총계</td><td>100</td></tr></table>
                 <table>손익계산서 2026.09.30 (단위:백만원)</table>
-                <table>3개월 누적<tr><td>매출액</td><td>70</td><td>250</td><td>8</td><td>20</td></tr>
+                <table>3개월 누적<tr><td>매출액(주21,26,29)</td><td>70</td><td>250</td><td>8</td><td>20</td></tr>
                 <tr><td>영업이익</td><td>7</td><td>(25)</td><td>2</td><td>4</td></tr>
                 주당순이익(단위:원)</table>""",'html.parser'),'2026-09-30')
         result = parse(300)

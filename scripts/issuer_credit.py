@@ -1,4 +1,5 @@
 """Verified issuer filings and face-value maturity buckets. Monetary output in KRW 100m."""
+import os
 import hashlib
 import json
 import re
@@ -17,7 +18,7 @@ UNITS = {'원':1,'천원':1000,'백만원':1000000,'억원':100000000}
 FIELDS = {
     'bs': {'자산총계':'assets','부채총계':'debt','자본총계':'equity','유동자산':'current',
            '유동부채':'short','현금및현금성자산':'cash'},
-    'is': {'매출액':'sales','수익(매출액)':'sales','영업수익':'sales','매출':'sales',
+    'is': {'수익':'sales','매출액':'sales','수익(매출액)':'sales','영업수익':'sales','매출':'sales',
            '영업이익':'profit','영업이익(손실)':'profit','영업손익':'profit'},
     'cf': {'영업활동현금흐름':'cfo','영업활동으로인한현금흐름':'cfo','영업활동순현금흐름':'cfo'}
 }
@@ -50,6 +51,7 @@ def parse_tables(doc, end):
             cells = [compact(c.get_text()) for c in tr.find_all('td')]
             if len(cells)<2:
                 continue
+            cells[0] = re.sub(r'\((?:주석?|참조)\d[\d,~.·및-]*\)$','',cells[0])
             key = FIELDS[section].get(re.sub(r'^[IVXⅠ-Ⅹ0-9]+[.、]', '', cells[0]))
             if not key or key in values:
                 continue
@@ -113,15 +115,15 @@ def lookup(client, name, identity, today):
 def financials(name, identity, today):
     file = Path(__file__).with_name('dart_verified.json')
     saved = json.loads(file.read_text('utf8')).get(identity) if file.exists() else None
-    if saved and saved['checked']==today.isoformat():
+    if saved and (saved['checked']==today.isoformat() or (today-date.fromisoformat(saved['checked'])).days in (1,2) and os.getenv('VERCEL')):
         return saved
     try:
         with httpx.Client(timeout=4) as client:
             live = lookup(client,name,identity,today)
             if live and (not saved or live['end']>=saved['end']):
                 return live
-    except (httpx.HTTPError,ValueError):
-        pass
+    except (httpx.HTTPError,ValueError) as exc:
+        print('OpenDART lookup',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',None))
     return saved
 
 

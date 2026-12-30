@@ -38,6 +38,10 @@ jobs:
         run: |
           if ($env:ECOS_API_KEY) { python scripts/refresh_ecos.py; exit $LASTEXITCODE }
           Write-Output "Using the last published ECOS observations"
+      - name: Verify issuer statements and retain previous filings on failure
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/refresh_dart.py
       - run: python scripts/terminal_data.py
       - run: npm ci
       - run: npm test
@@ -46,7 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- scripts/ecos_rates.json scripts/treasury_reference.json site/data/markets.json site/data/terminal.json
+          git add -- scripts/dart_verified.json scripts/ecos_rates.json scripts/treasury_reference.json site/data/markets.json site/data/terminal.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh official public rate snapshot'
             git push origin HEAD:main
