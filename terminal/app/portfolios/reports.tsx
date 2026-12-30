@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react';
+import {Consolidated} from './consolidated';
 import {Workspace,api} from '../bonds/workspace';
 import {Panel} from '../curves/lab';
 import {Rows,n,labels,type Close} from './desk';
@@ -57,20 +58,21 @@ export default function Reports({closeId}:{closeId:string}){
  const [list,setList]=useState<Entry[]>([]),[report,setReport]=useState<Report|null>(null);
  const [busy,setBusy]=useState(true),[error,setError]=useState('');
  useEffect(()=>{
-  let active=true;
+  let active=true;setBusy(true);setReport(null);setError("");
   api(closeId?'/reports/'+encodeURIComponent(closeId):'/reports').then(value=>{
    if(active){if(closeId)setReport(value);else setList(value);}
   }).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setBusy(false);});
   return ()=>{active=false;};
  },[closeId]);
- return <Workspace title="운용 보고서" sub="Daily Close Report" screen="RPT" params={new URLSearchParams(location.search)}>
+ return <Workspace title="운용 보고서" sub="Daily Close Report" screen="RPT" params={new URLSearchParams(typeof location==="undefined"?"":location.search)}>
   {busy&&<p role="status">이 브라우저에 저장된 마감을 조회하고 있습니다…</p>}
   {error&&<p role="alert" className="alert error">{error} <a href="/reports">보고서 목록으로</a></p>}
-  {report&&<Detail report={report}/>}
+  {report&&<><Consolidated key={report.facts.id} entry={{...report,...report.facts}}/><Detail report={report}/></>}
   {!busy&&!error&&!closeId&&<Panel title="저장된 일마감" unit={list.length+'건'}>
    {list.length?<div className="pt-links">{list.map(v=><a key={v.id} href={'/reports#'+v.id}>
     <b>{v.day} · {v.name}</b><small>{space(v.namespace)} · 장부 v{v.revision} · {status(v.status)} · {v.id.slice(0,10)} →</small></a>)}</div>:
     <p className="pt-note">이 브라우저에 저장된 일마감이 없습니다. <a href="/portfolios">모의 장부</a>의 ‘일마감·위험’에서 평가를 저장하면 보고서를 열 수 있습니다.</p>}
   </Panel>}
+  {!busy&&!error&&!closeId&&<Consolidated/>}
  </Workspace>;
 }

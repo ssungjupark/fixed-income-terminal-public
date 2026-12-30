@@ -16,3 +16,6 @@
  .print-report :is(th,td){white-space:normal;overflow-wrap:anywhere;padding:5px;font-size:9pt;position:static}
  .print-report .pt-results,.print-report .pt-note,.print-report .panel-heading{padding:6px}
 }
+
+.g6{margin:12px 0}.g6 .pt-toolbar{padding:10px 14px;flex-wrap:wrap}.g6 .pt-results div{flex:1 1 180px}.g6 .pt-results strong{overflow-wrap:anywhere}.g6 .panel{min-width:0}.g6 label{display:flex;align-items:center;gap:6px}.g6 label input{width:auto}
+@media print{.g6>.panel,.g6:has(.daily-facts)~.print-report{display:none!important}.daily-facts .pt-toolbar{display:none!important}}

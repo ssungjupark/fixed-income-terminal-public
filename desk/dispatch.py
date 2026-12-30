@@ -61,6 +61,9 @@ def route(path, body, key, feed):
     if parts==['backtests']:return curves.run_backtest(curves.Backtest(**body))
     from services import portfolios as books, repo_api
     if parts==['repo','example']:return repo_api.example(rm.Example(**body))
+    if parts==['reports','daily']:
+        from engine.daily_report import daily
+        return daily(books,body)
     if parts==['reports']:return books.reports()
     if len(parts)==2 and parts[0]=='reports':return books.reports(parts[1])
     if parts[0]=='valuations':return books.read_close(parts[1])

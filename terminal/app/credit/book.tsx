@@ -68,7 +68,7 @@ export function CreditBook({terms,quotes,day,initial,busy}:{terms:Term[];quotes?
  const field=(label:string,v:string,set:(v:string)=>void)=><label>{label} <input aria-label={label} type="number" step="any" value={v} disabled={working} onChange={e=>set(e.target.value)}/></label>;
  const r=result;
  return <section className="panel credit-book" style={{minWidth:0}}>
- <div className="cr-head"><button disabled={working} aria-expanded={open} onClick={()=>{toggle(!open);pick(initial||'');search('');manual(false)}}>{open?'− 장부 접기':'+ 회사채 모의 운용'}</button><strong>매매 · FIFO 손익 · 신용 스트레스</strong><span>{day} · 원화</span></div>
+ <div className="cr-head"><button disabled={working} aria-expanded={open} onClick={()=>{toggle(!open);pick(initial||'');search('');manual(false)}}>{open?'− 장부 접기':'+ 회사채 모의 운용'}</button><strong>매매 · FIFO 손익 · 신용 스트레스</strong><a href="/reports">운용 보고서 →</a><span>{day} · 원화</span></div>
  {open&&<>
  <p>모의 전용 · 초기 현금 10억원 · 상단 거래일로 평가 및 당일 결제 · 전표는 이 브라우저에만 저장됩니다. 개인 연결 시 당일 관측 YTM을 사용하며 미관측 종목은 가정 금리로 거래합니다.</p>
  <div className="cr-head">
