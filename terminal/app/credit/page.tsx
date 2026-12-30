@@ -4,6 +4,7 @@ import {Workspace,fmt,today} from '../bonds/workspace';
 import terms from './terms.json';
 import {allowed,query,pairUrl} from './source';
 import './credit.css';
+import {CreditBook} from './book';
 import {Watch} from './watch';
 import {Issuer} from './issuer';
 import {Spreads} from './spreads';
@@ -107,6 +108,7 @@ export default function Credit(){
  {warning&&<p role="alert">{warning}</p>}
  {master&&<section className="panel"><p><b>발행 기준 {master.day} · {amount(master.rows.length)}종목</b>　{master.fallback?'원천 갱신 실패 · 저장본':'금융위 API · 최대 1시간 캐시'} · {new Date(master.checked).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} KST 수집 · 제외 {master.excluded}건<br/><a href={master.source} target="_blank" rel="noreferrer">{master.notice} ↗</a></p></section>}
  {spreads?<Spreads key={tape?.checked||'none'} tape={tape} master={master}/>:<>
+ <CreditBook terms={master?.rows||[]} quotes={tape?.rows} day={active} initial={t?.isin} busy={busy}/>
  <Watch identity={t?.issuer_id} select={s=>{mode(1);move(0);filter('');pick('');open('');floor('');term('');search(s)}}/>
  <div className="cr-grid"><section className="panel">
  <div className="cr-head">{['회사채 거래','발행조건','기타 KR6 거래','KIND 원문'].map((s,k)=><button key={k} aria-pressed={tab===k} onClick={()=>{mode(k);move(0);filter('');pick('');open('');floor('');term('')}}>{s} {tabs[k].length}</button>)}</div>

@@ -29,6 +29,9 @@ def route(path, body, key, feed):
         return ktb_trades.run(ktb_trades.TradeRequest(**body))
     if parts == ['analytics','price']:
         return bonds.analyze(bonds.PriceInput(**body))
+    if parts==['credit','book']:
+        from engine.credit_book import run
+        return run(body)
     if parts==['credit','spreads']:
         from engine.credit_spread import analyze
         stamp=body['day']
