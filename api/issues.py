@@ -10,7 +10,10 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         data=get_feed()
         query=parse_qs(urlsplit(self.path).query)
-        if 'isin' in query:
+        if query.get('watch')==['1']:
+            from scripts.credit_risk import monitor
+            data=monitor(data)
+        elif 'isin' in query:
             data=analyze(data,query['isin'][0])
         payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
         self.send_response(200)

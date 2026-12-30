@@ -6,7 +6,7 @@
   "functions": {
     "api/issues.py": {
       "maxDuration": 60,
-      "includeFiles": "{scripts/issue_feed.py,scripts/issue_snapshot.json,scripts/issuer_credit.py,scripts/dart_verified.json}"
+      "includeFiles": "{scripts/issue_feed.py,scripts/issue_snapshot.json,scripts/issuer_credit.py,scripts/dart_verified.json,scripts/credit_risk.py,scripts/credit_history.json}"
     },
     "api/fsc.py": {
       "maxDuration": 40,

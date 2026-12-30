@@ -1,0 +1,5153 @@
+{
+ "45e6cd546c2d338764ac683dc402bb6e41047b69207400d052d0792debfbcea2": {
+  "prior": {
+   "amounts": {
+    "current": 135981.59,
+    "cash": 43059.97,
+    "assets": 323591.81,
+    "short": 131640.21,
+    "debt": 201079.54,
+    "equity": 122512.27,
+    "sales": 140974.8,
+    "profit": 7875.07,
+    "cfo": -4477.94
+   },
+   "leverage": 164.13,
+   "liquidity": 103.3,
+   "margin": 5.59,
+   "receipt": "20251114001452",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-02-27",
+      "grade": "BBB",
+      "delta": null
+     },
+     {
+      "day": "2024-06-19",
+      "grade": "BBB",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-09",
+      "grade": "BBB",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-17",
+      "grade": "BBB+",
+      "delta": 1
+     },
+     {
+      "day": "2026-06-29",
+      "grade": "BBB+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-21",
+      "grade": "BBB",
+      "delta": null
+     },
+     {
+      "day": "2024-06-19",
+      "grade": "BBB+",
+      "delta": 1
+     },
+     {
+      "day": "2025-01-08",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-24",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-29",
+      "grade": "BBB+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814004047"
+ },
+ "46ebebf40af4d17bf0ea14f87f49da3148d239246f198a09fba653ef11bc5bfd": {
+  "prior": {
+   "amounts": {
+    "current": 99979.66538693,
+    "cash": 26114.64160112,
+    "assets": 487519.66168524,
+    "short": 145136.23917086,
+    "debt": 374824.30299602,
+    "equity": 112695.35868922,
+    "sales": 187294.57259137,
+    "profit": 9586.73971312,
+    "cfo": 36330.06591878
+   },
+   "leverage": 332.6,
+   "liquidity": 68.89,
+   "margin": 5.12,
+   "receipt": "20251114002585",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2023-10-27",
+      "grade": "A-",
+      "delta": null
+     },
+     {
+      "day": "2024-02-15",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-12",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-10",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-14",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-16",
+      "grade": "A",
+      "delta": 1
+     },
+     {
+      "day": "2025-09-17",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-25",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-26",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2023-10-27",
+      "grade": "A-",
+      "delta": null
+     },
+     {
+      "day": "2024-02-15",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-11",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-08",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-14",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-15",
+      "grade": "A",
+      "delta": 1
+     },
+     {
+      "day": "2025-09-17",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-24",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-18",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2023-10-26",
+      "grade": "A-",
+      "delta": null
+     },
+     {
+      "day": "2024-02-15",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-12",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-10",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-14",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-14",
+      "grade": "A",
+      "delta": 1
+     },
+     {
+      "day": "2025-09-17",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-24",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-27",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002803"
+ },
+ "ea5a8311ffd55c4606559fd63bb1e96603ef88c22061eab66d588363b1e7afa7": {
+  "prior": {
+   "amounts": {
+    "current": 7825.46480254,
+    "cash": 2982.53375972,
+    "assets": 43334.82552662,
+    "short": 9488.52009053,
+    "debt": 28105.59828643,
+    "equity": 15229.22724019,
+    "sales": 22692.1805438,
+    "profit": 951.37344508,
+    "cfo": 1735.73804267
+   },
+   "leverage": 184.55,
+   "liquidity": 82.47,
+   "margin": 4.19,
+   "receipt": "20251114000771",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-24",
+      "grade": "BBB+",
+      "delta": null
+     },
+     {
+      "day": "2024-03-05",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-04-12",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-19",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-20",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-07-08",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-23",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-14",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-12-16",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-16",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-28",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-21",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-09",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-26",
+      "grade": "BBB+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-24",
+      "grade": "BBB+",
+      "delta": null
+     },
+     {
+      "day": "2024-02-29",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-04-12",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-20",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-07-09",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-22",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-09-23",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-14",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2024-12-16",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-08",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-15",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-27",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-21",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-09",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-15",
+      "grade": "BBB+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-05-03",
+      "grade": "BBB+",
+      "delta": null
+     },
+     {
+      "day": "2024-09-23",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-08",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-15",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2025-12-29",
+      "grade": "BBB+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-24",
+      "grade": "BBB+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260825000423"
+ },
+ "7346f7642a6a74f609f55fe73b483c212ec71baa8860b6cda68358456b114083": {
+  "prior": null,
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2023-06-14",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2023-08-23",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-05",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-29",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-07",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-11",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-05",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-28",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2023-08-25",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-01",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-05",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-29",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-07",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-11",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-05",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-24",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813001139"
+ },
+ "24abc5977f83fc0c2823da28d44260796c23a82f7850d45844b29db369500f56": {
+  "prior": {
+   "amounts": {
+    "current": 1167448.19,
+    "cash": 178611.21,
+    "assets": 3544321.57,
+    "short": 845776.35,
+    "debt": 2290853.33,
+    "equity": 1253468.24,
+    "sales": 1394158.86,
+    "profit": 97724.72,
+    "cfo": -39008.6
+   },
+   "leverage": 182.76,
+   "liquidity": 138.03,
+   "margin": 7.01,
+   "receipt": "20251114002658",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-03-18",
+      "grade": "AA+",
+      "delta": null
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003521"
+ },
+ "ee26f8f1785e5b57b148f63c401559d26009799a35dd33820fe904b5c9ef52dc": {
+  "prior": {
+   "amounts": {
+    "current": 347646.72,
+    "cash": 79580.78,
+    "assets": 671701.35,
+    "short": 275972.79,
+    "debt": 402505.44,
+    "equity": 269195.91,
+    "sales": 653487.28,
+    "profit": 25873.81,
+    "cfo": 36703.5
+   },
+   "leverage": 149.52,
+   "liquidity": 125.97,
+   "margin": 3.96,
+   "receipt": "20251114001332",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "afb535ecf2b768cdef30b4a7e3722141866d1fa058d1b15882b3bab66b291750": {
+  "prior": {
+   "amounts": {
+    "current": 89581.48948815,
+    "cash": 27212.94115652,
+    "assets": 336713.42624086,
+    "short": 81278.1160265,
+    "debt": 145087.44631797,
+    "equity": 191625.97992289,
+    "sales": 137730.62125492,
+    "cfo": 4980.67911036
+   },
+   "leverage": 75.71,
+   "liquidity": 110.22,
+   "margin": null,
+   "receipt": "20251114003070",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2025-01-23",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2025-06-27",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-15",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814004167"
+ },
+ "c7bc68836ec32be22aba3587ad04f7dcea463a21973f3cb19de464172ccbaa34": {
+  "prior": {
+   "amounts": {
+    "current": 204529.24266782,
+    "assets": 493816.90896967,
+    "short": 86232.70966707,
+    "debt": 155075.37652766,
+    "equity": 338741.53244201,
+    "sales": 332279.92773846,
+    "profit": 18089.41263404,
+    "cfo": 30572.89915249
+   },
+   "leverage": 45.78,
+   "liquidity": 237.18,
+   "margin": 5.44,
+   "receipt": "20251111000298",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "c7b52909616fbf393cf3efd8ad345077d7f8c56dbfd50271e819a04f5c3e5476": {
+  "prior": {
+   "amounts": {
+    "current": 1025731.82,
+    "cash": 102906.14,
+    "assets": 2839120.92,
+    "short": 755882.72,
+    "debt": 2378456.42,
+    "equity": 460664.5,
+    "sales": 536714.44,
+    "profit": 37516.1,
+    "cfo": 52803.48
+   },
+   "leverage": 516.31,
+   "liquidity": 135.7,
+   "margin": 6.99,
+   "receipt": "20251128001868",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2023-03-31",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2023-09-01",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-02-08",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-04-30",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-27",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-03",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-18",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-27",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-19",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-17",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2023-03-30",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2023-09-06",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-02-08",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-04-30",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-28",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-03",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-05",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-27",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-11",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-17",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2023-03-31",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2023-09-05",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-02-08",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-04-30",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-28",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-03",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-24",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-27",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-19",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-29",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260831001249"
+ },
+ "547f90695ac04a32b76a35c010f044faeae9516683c95b948e62e8f018902dfc": {
+  "prior": {
+   "amounts": {
+    "current": 118323.68,
+    "cash": 17153.19,
+    "assets": 322633.17,
+    "short": 121652.37,
+    "debt": 211095.64,
+    "equity": 111537.53,
+    "sales": 95760.57,
+    "profit": 1249.63,
+    "cfo": -2834.9
+   },
+   "leverage": 189.26,
+   "liquidity": 97.26,
+   "margin": 1.3,
+   "receipt": "20251113000622",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-02",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-27",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-07",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-13",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-23",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-02",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-14",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-12-17",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-20",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-25",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003076"
+ },
+ "1c52044da92cd471bbc0e50baab24c549e350f1c49abccdf988fef9ef058e939": {
+  "prior": {
+   "amounts": {
+    "current": 212955.8,
+    "cash": 32250.81,
+    "assets": 268608.26,
+    "short": 139778.22,
+    "debt": 169466.46,
+    "equity": 99141.8,
+    "sales": 230027.68,
+    "profit": 5342.36,
+    "cfo": -23957.21
+   },
+   "leverage": 170.93,
+   "liquidity": 152.35,
+   "margin": 2.32,
+   "receipt": "20251114001296",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "457a4ccace96be6cb61aee2ccb999cb3b85d9ae3e2bc7dba9906d3fbfcd15a15": {
+  "prior": {
+   "amounts": {
+    "current": 55770.20376931,
+    "cash": 14227.85291879,
+    "assets": 382493.12124528,
+    "short": 100533.76673651,
+    "debt": 214644.66463016,
+    "equity": 167848.45661512,
+    "sales": 102165.29708092,
+    "profit": 3193.85336968,
+    "cfo": 9826.13504398
+   },
+   "leverage": 127.88,
+   "liquidity": 55.47,
+   "margin": 3.13,
+   "receipt": "20251114002971",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "c3852817eb963ff6f4c2899263b7d294c6bfceaeeb51ea56efa79f56131d4db9": {
+  "prior": {
+   "amounts": {
+    "current": 445345.72,
+    "cash": 135835.86,
+    "assets": 979835.87,
+    "short": 297618.37,
+    "debt": 392243.32,
+    "equity": 587592.55,
+    "sales": 860531.82,
+    "profit": 72356.05,
+    "cfo": 86296.48
+   },
+   "leverage": 66.75,
+   "liquidity": 149.64,
+   "margin": 8.41,
+   "receipt": "20251114002676",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "54bc064cdf41a0230b00569b6fcf0d53a5a07d14ab2e25420a2ad7bdfeaa4036": {
+  "prior": {
+   "amounts": {
+    "current": 107266.12809067,
+    "cash": 10582.00965517,
+    "assets": 334053.74718317,
+    "short": 67246.67789673,
+    "debt": 138827.39863843,
+    "equity": 195226.34854474,
+    "sales": 172434.09035858,
+    "profit": 1759.7992685,
+    "cfo": 15139.38116743
+   },
+   "leverage": 71.11,
+   "liquidity": 159.51,
+   "margin": 1.02,
+   "receipt": "20251114002160",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "7045675ef326bb3966f6c2ac4ecc190085f741b964e1792ca19610947f2a9971": {
+  "prior": {
+   "amounts": {
+    "current": 14143.24228631,
+    "cash": 2777.71660002,
+    "assets": 35911.91556877,
+    "short": 13035.78587065,
+    "debt": 24663.62721142,
+    "equity": 11248.28835735,
+    "sales": 30229.27413523,
+    "profit": 176.30254667,
+    "cfo": 1241.33548009
+   },
+   "leverage": 219.27,
+   "liquidity": 108.5,
+   "margin": 0.58,
+   "receipt": "20251114002871",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "f41ec443477349cbd761a6cd36480191740b935da3244a58a1425966e10a571e": {
+  "prior": {
+   "amounts": {
+    "current": 302170.82,
+    "cash": 54417.29,
+    "assets": 698318.18,
+    "short": 137290.31,
+    "debt": 219350.21,
+    "equity": 478967.97,
+    "sales": 457202.07,
+    "profit": 24269.82,
+    "cfo": 37345.98
+   },
+   "leverage": 45.8,
+   "liquidity": 220.1,
+   "margin": 5.31,
+   "receipt": "20251114002729",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "63b2ae86cff1479c8afa3b020f8e796d77cd60bf681207784597af349934ff93": {
+  "prior": {
+   "amounts": {
+    "current": 287653.37131,
+    "cash": 42444.76069,
+    "assets": 499728.48385,
+    "short": 278290.40497,
+    "debt": 344429.42579,
+    "equity": 155299.05806,
+    "sales": 182816.66062,
+    "profit": 22816.93091,
+    "cfo": -831.04967
+   },
+   "leverage": 221.78,
+   "liquidity": 103.36,
+   "margin": 12.48,
+   "receipt": "20251113000661",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-11",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-12-27",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-20",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-19",
+      "grade": "AA",
+      "delta": 1
+     },
+     {
+      "day": "2025-12-31",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-09",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-12",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-01-03",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-20",
+      "grade": "AA",
+      "delta": 1
+     },
+     {
+      "day": "2026-01-02",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-14",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2026-04-08",
+      "grade": "AA",
+      "delta": null
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003198"
+ },
+ "ab838827304bcbab4dcbe23f6f609ec5db379acfa1fe6e8fb3ccfa338c34ce21": {
+  "prior": {
+   "amounts": {
+    "current": 30510.56299,
+    "cash": 3008.29513,
+    "assets": 114879.23403,
+    "short": 37287.28282,
+    "debt": 51478.18791,
+    "equity": 63401.04612,
+    "sales": 31886.34507,
+    "profit": 2720.31071,
+    "cfo": 6719.19053
+   },
+   "leverage": 81.19,
+   "liquidity": 81.83,
+   "margin": 8.53,
+   "receipt": "20251114002108",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-02-15",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-26",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-17",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-02-15",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-26",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-17",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-15",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-26",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-17",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003395"
+ },
+ "95d2dc3a3f862352392b128550f1901ae827b5458bbb0f33c041f8c379a2e440": {
+  "prior": {
+   "amounts": {
+    "current": 8484.13675232,
+    "cash": 3942.74776775,
+    "assets": 73922.59815651,
+    "short": 31502.8644384,
+    "debt": 58741.74887828,
+    "equity": 15180.84927823,
+    "sales": 21923.64628584,
+    "profit": 2331.9897868,
+    "cfo": -3388.73030701
+   },
+   "leverage": 386.95,
+   "liquidity": 26.93,
+   "margin": 10.64,
+   "receipt": "20251114001835",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-28",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-06-27",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-25",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-23",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-28",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-10",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-22",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-26",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-22",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-26",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-12-09",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-07",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-20",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "A+",
+      "delta": -1
+     },
+     {
+      "day": "2026-06-30",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814001915"
+ },
+ "244bce0f60e2999dd36ec068ec59a7fe93103c5378ba5106d5a5f2f5c27122b7": {
+  "prior": {
+   "amounts": {
+    "current": 109871.66311048,
+    "cash": 16484.67747729,
+    "assets": 349113.1126028,
+    "short": 109934.26415182,
+    "debt": 210106.86206539,
+    "equity": 139006.25053741,
+    "sales": 216586.82214785,
+    "profit": 3323.98439299,
+    "cfo": 12709.39573043
+   },
+   "leverage": 151.15,
+   "liquidity": 99.94,
+   "margin": 1.53,
+   "receipt": "20251114001387",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "ed6c4cb49fb984d017a4b29ce4ea5a1ba5073a54d9c78c18b14390e37090b18f": {
+  "prior": {
+   "amounts": {
+    "current": 6012.05987,
+    "cash": 3402.7769,
+    "assets": 43446.19831,
+    "short": 5669.65938,
+    "debt": 9533.10999,
+    "equity": 33913.08832,
+    "sales": 2187.34108,
+    "profit": -199.11244,
+    "cfo": 1227.50368
+   },
+   "leverage": 28.11,
+   "liquidity": 106.04,
+   "margin": -9.1,
+   "receipt": "20251114002846",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "a75fb0a832add0ceb3760c42106d3389df136f47cad9b8a24864b6f48b677b16": {
+  "prior": {
+   "amounts": {
+    "current": 8671.09081598,
+    "cash": 439.46891114,
+    "assets": 20299.85411311,
+    "short": 9133.68905654,
+    "debt": 13300.09464575,
+    "equity": 6999.75946736,
+    "sales": 16954.6551392,
+    "profit": 422.23424691,
+    "cfo": 331.58668281
+   },
+   "leverage": 190.01,
+   "liquidity": 94.94,
+   "margin": 2.49,
+   "receipt": "20251113000440",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-04-12",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2025-04-16",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-22",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-09-29",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-16",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-04-19",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2025-04-15",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-17",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813001710"
+ },
+ "ac13312f6db87f92f5b38a0b5f17b8085fa3b18065cae0a5ecce445b8a1711c3": {
+  "prior": {
+   "amounts": {
+    "current": 10368.56013911,
+    "cash": 2774.75409004,
+    "assets": 34413.20301964,
+    "short": 15601.99159697,
+    "debt": 22393.08206465,
+    "equity": 12020.12095499,
+    "sales": 19288.63738284,
+    "profit": 1815.78705829,
+    "cfo": 2498.1114498
+   },
+   "leverage": 186.3,
+   "liquidity": 66.46,
+   "margin": 9.41,
+   "receipt": "20251114001326",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-02-19",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-12",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-17",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-12",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-02-19",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-17",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-19",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-17",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-12",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-06-17",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-02-19",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-18",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-17",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813000855"
+ },
+ "8b572618df233f1bce7e8fd5d33ec8b8646d92bb11b577bc3a9497cf251c843b": {
+  "prior": {
+   "amounts": {
+    "current": 43337.90935809,
+    "cash": 7746.0270867,
+    "assets": 105623.94021075,
+    "short": 48020.54417034,
+    "debt": 75067.70655985,
+    "equity": 30556.2336509,
+    "sales": 81812.19176542,
+    "profit": 1806.76766302,
+    "cfo": -218.77526902
+   },
+   "leverage": 245.67,
+   "liquidity": 90.25,
+   "margin": 2.21,
+   "receipt": "20251113000526",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2023-03-30",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-01-15",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-26",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-03-24",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813001074"
+ },
+ "0e33e31785b3b9b75f1123d0bd51af1e003c21a060c8097b08c9e8ea6a85dfbd": {
+  "prior": {
+   "amounts": {
+    "current": 69293.68,
+    "cash": 13847.23,
+    "assets": 288953.47,
+    "short": 64922.44,
+    "debt": 170864.03,
+    "equity": 118089.44,
+    "sales": 127705.41,
+    "profit": 9540.82,
+    "cfo": 28227.86
+   },
+   "leverage": 144.69,
+   "liquidity": 106.73,
+   "margin": 7.47,
+   "receipt": "20251113000488",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-02-07",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-17",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-27",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-29",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-16",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-02-07",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-07",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-27",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-09-01",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-02",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-07",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-11",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-26",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-28",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-19",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813001728"
+ },
+ "76a687c05ea8c7744f3003832c1ce44dcb8c485dc78c10b6158cba0ecd93287c": {
+  "prior": {
+   "amounts": {
+    "current": 73271.19027453,
+    "cash": 1346.35938584,
+    "assets": 100733.42411065,
+    "short": 61187.51006675,
+    "debt": 82287.43263794,
+    "equity": 18445.99147271,
+    "sales": 22297.09239311,
+    "profit": 1922.20543409,
+    "cfo": -7418.7832964
+   },
+   "leverage": 446.1,
+   "liquidity": 119.75,
+   "margin": 8.62,
+   "receipt": "20251114002303",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-03-25",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-12-27",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-14",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-12-30",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-29",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-03-22",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-12-26",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-14",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-12-30",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-29",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003309"
+ },
+ "ee348d8c172b2c0eec5654e0f9f1d8bc153fe27f518b2603399bad37617b3e80": {
+  "prior": {
+   "amounts": {
+    "current": 108353.96484983,
+    "cash": 18693.6429418,
+    "assets": 138582.78881615,
+    "short": 47887.57341849,
+    "debt": 96418.50442204,
+    "equity": 42164.28439411,
+    "sales": 63406.00605023,
+    "profit": 2900.86754843,
+    "cfo": -1064.8129499
+   },
+   "leverage": 228.67,
+   "liquidity": 226.27,
+   "margin": 4.58,
+   "receipt": "20251114001603",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-05-23",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-20",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-11",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-25",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002161"
+ },
+ "c6a8a97094cb61338f8e9f1536d77c282e47bfb1cd271fe93ad8972a31e66417": {
+  "prior": {
+   "amounts": {
+    "current": 56225.60868255,
+    "cash": 5414.64656683,
+    "assets": 89410.48918162,
+    "short": 41668.9180191,
+    "debt": 60965.13989337,
+    "equity": 28445.34928825,
+    "sales": 58372.44761214,
+    "profit": 919.69321304,
+    "cfo": -7101.84825778
+   },
+   "leverage": 214.32,
+   "liquidity": 134.93,
+   "margin": 1.58,
+   "receipt": "20251114002267",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "fcff833a649f40e8047cf64dcf495d11137dbd502f50568f1c9b89a5c243772a": {
+  "prior": {
+   "amounts": {
+    "current": 28001.47369987,
+    "cash": 7462.68658694,
+    "assets": 84284.96420807,
+    "equity": 62343.44876922,
+    "short": 13624.58263141,
+    "debt": 21941.51543885,
+    "sales": 53254.09546751,
+    "profit": 2702.71783191,
+    "cfo": 5439.85780829
+   },
+   "leverage": 35.19,
+   "liquidity": 205.52,
+   "margin": 5.08,
+   "receipt": "20251114001859",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-03-21",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-05-23",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-23",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-03-18",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-05-22",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-19",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-03-21",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-05-22",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-17",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002302"
+ },
+ "09c7f5cafa8e77a6c86d5ad9b8bdc66d2ceaec1eaf8465c3442818240d82f43e": {
+  "prior": {
+   "amounts": {
+    "current": 63616.3775892,
+    "cash": 9221.27567594,
+    "assets": 183373.04126364,
+    "short": 37713.1061579,
+    "debt": 61578.86177423,
+    "equity": 121794.17948941,
+    "sales": 42483.99194571,
+    "profit": 16911.36537002,
+    "cfo": 18256.56399313
+   },
+   "leverage": 50.56,
+   "liquidity": 168.69,
+   "margin": 39.81,
+   "receipt": "20251114001632",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "47749910fe511511e694e70f951c561127c31e935b3ae6995b84bbcee0d78cbb": {
+  "prior": {
+   "amounts": {
+    "current": 661986.22,
+    "cash": 229410.28,
+    "assets": 2153167.24,
+    "short": 635381.88,
+    "debt": 1294056.19,
+    "equity": 859111.05,
+    "sales": 924132.62,
+    "profit": 14267.35,
+    "cfo": 51841.33
+   },
+   "leverage": 150.63,
+   "liquidity": 104.19,
+   "margin": 1.54,
+   "receipt": "20251114001549",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-11-15",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2025-08-14",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-08-19",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2025-02-24",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-16",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2025-11-18",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002185"
+ },
+ "e360c467c89cec840f597c7c68d6f871c2e514899b23f5e2c2d2311fb2ac0851": {
+  "prior": {
+   "amounts": {
+    "current": 346593.0678,
+    "cash": 155111.3311,
+    "assets": 1078985.06311,
+    "short": 346641.8085,
+    "debt": 690952.07331,
+    "equity": 388032.9898,
+    "sales": 609863.9813,
+    "profit": 1112.67258,
+    "cfo": 27055.1243
+   },
+   "leverage": 178.07,
+   "liquidity": 99.99,
+   "margin": 0.18,
+   "receipt": "20251114002766",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-05-13",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-04-16",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-22",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-04",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-05-10",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-04-15",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-22",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-02",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-05-13",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-04-17",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-22",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-12",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002500"
+ },
+ "53c910dee42d8543bc123821d454f318432c68a0d60c7fcdfc57bfe8f2bcec1c": {
+  "prior": {
+   "amounts": {
+    "current": 171494.84,
+    "cash": 53237.92,
+    "assets": 670103.78,
+    "short": 162161.7,
+    "debt": 372731.54,
+    "equity": 297372.24,
+    "sales": 175302.76,
+    "profit": 14681.41,
+    "cfo": 26793.06
+   },
+   "leverage": 125.34,
+   "liquidity": 105.76,
+   "margin": 8.37,
+   "receipt": "20251114000625",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2023-06-09",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-02-01",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-25",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-18",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-10",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2025-01-24",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-06-17",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-19",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2023-06-08",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-02-01",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-24",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-24",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-20",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-10",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813000255"
+ },
+ "8cdc307f1f4b40b839071dd65b25baaf5eb7cc42c0159f8e3d13427e43ad32a6": {
+  "prior": {
+   "amounts": {
+    "current": 56933.59,
+    "cash": 5296.96,
+    "assets": 195892.0,
+    "short": 50811.84,
+    "debt": 106427.93,
+    "equity": 89464.07,
+    "sales": 116033.13,
+    "profit": 7216.03,
+    "cfo": 20617.23
+   },
+   "leverage": 118.96,
+   "liquidity": 112.05,
+   "margin": 6.22,
+   "receipt": "20251114002117",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "413474878b52934b47c5ed6388ef2b55723b6c8753ee998567b39fd28adbe591": {
+  "prior": {
+   "amounts": {
+    "current": 81632.74,
+    "cash": 13089.99,
+    "assets": 249889.2,
+    "short": 114307.63,
+    "debt": 163429.05,
+    "equity": 86460.15,
+    "sales": 254544.04,
+    "profit": -1362.96,
+    "cfo": 20847.15
+   },
+   "leverage": 189.02,
+   "liquidity": 71.41,
+   "margin": -0.54,
+   "receipt": "20251114000744",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-12",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-28",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-20",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-18",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-18",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-10",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-15",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-09",
+      "grade": "AA+",
+      "delta": 1
+     },
+     {
+      "day": "2026-06-25",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-12",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-27",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-21",
+      "grade": "AA+",
+      "delta": 1
+     },
+     {
+      "day": "2024-10-17",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-18",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-10",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-14",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-14",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-12",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-28",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-08-21",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-21",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-18",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-11",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-15",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-03-25",
+      "grade": "AA+",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814000827"
+ },
+ "85d74284098929e499043d44be539154aea7fac80639b0e88e5c1e31391c66d3": {
+  "prior": {
+   "amounts": {
+    "current": 280505.66,
+    "cash": 85899.68,
+    "assets": 984751.16,
+    "short": 247375.43,
+    "debt": 522466.28,
+    "equity": 462284.88,
+    "sales": 347350.33,
+    "profit": 15941.64,
+    "cfo": 56906.25
+   },
+   "leverage": 113.02,
+   "liquidity": 113.39,
+   "margin": 4.59,
+   "receipt": "20251114001374",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-25",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2025-01-10",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-23",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-02-19",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-27",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-09",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA",
+      "delta": -1
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-19",
+      "grade": "AA+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-24",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-20",
+      "grade": "AA+",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-23",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002655"
+ },
+ "16b6476549a65c01c917341613aa08ec63e8d5e9335d3cdcda285dfde0b8a32f": {
+  "prior": {
+   "amounts": {
+    "current": 571395.56,
+    "cash": 108145.15,
+    "assets": 1484350.3,
+    "short": 297694.31,
+    "debt": 484287.51,
+    "equity": 1000062.79,
+    "sales": 643200.22,
+    "profit": 280367.45,
+    "cfo": 325113.9
+   },
+   "leverage": 48.43,
+   "liquidity": 191.94,
+   "margin": 43.59,
+   "receipt": "20251114001805",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-03-26",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-01-07",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-01",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-29",
+      "grade": "AA+",
+      "delta": 1
+     },
+     {
+      "day": "2026-06-16",
+      "grade": "AA+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-03-26",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-01-07",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-25",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-29",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-03-11",
+      "grade": "AA+",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003509"
+ },
+ "ce1cbf0b978e6f644e433dc6298ba5438c55e28fe3287b4e7921111ebc1adf4c": {
+  "prior": {
+   "amounts": {
+    "current": 62779.23879,
+    "cash": 4690.66156,
+    "assets": 204612.01188,
+    "short": 72092.0924,
+    "debt": 142008.46381,
+    "equity": 62603.54807,
+    "sales": 209948.52418,
+    "profit": -190.10815,
+    "cfo": 9031.94283
+   },
+   "leverage": 226.84,
+   "liquidity": 87.08,
+   "margin": -0.09,
+   "receipt": "20251113000528",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-11",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-09-13",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-24",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-11",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-05-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-09-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-07",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-14",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-11",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-20",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-09-13",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-27",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-16",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814001979"
+ },
+ "0491f6dbbd76b651339c4af64a83731fedea56742687dc34004ebf96a2ee2167": {
+  "prior": {
+   "amounts": {
+    "current": 150281.91,
+    "cash": 9123.8,
+    "assets": 319816.32,
+    "short": 25021.7,
+    "debt": 64955.99,
+    "equity": 254860.33,
+    "sales": 81838.21,
+    "profit": 11439.09,
+    "cfo": 26936.05
+   },
+   "leverage": 25.49,
+   "liquidity": 600.61,
+   "margin": 13.98,
+   "receipt": "20251113000451",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "00faa1f61ba1a665d0873e4cdfdc025c6cd5ad9d22d8afd922206cb6d7ef34ae": {
+  "prior": {
+   "amounts": {
+    "current": 151235.59,
+    "cash": 38902.95,
+    "assets": 430127.53,
+    "short": 122236.48,
+    "debt": 237528.17,
+    "equity": 192599.36,
+    "sales": 213991.88,
+    "profit": 22417.7,
+    "cfo": 39501.72
+   },
+   "leverage": 123.33,
+   "liquidity": 123.72,
+   "margin": 10.48,
+   "receipt": "20251114002201",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-02-14",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-18",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-20",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-20",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-14",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-19",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-05",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-02-14",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-25",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-19",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-14",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-19",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-08",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-14",
+      "grade": "AAA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-21",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-19",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-23",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-14",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-13",
+      "grade": "AAA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-19",
+      "grade": "AAA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003463"
+ },
+ "513a9867ed17b629fbabed45fa440cc491f42ba6a4ab0c5918730e13ec8b75aa": {
+  "prior": null,
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-10",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-05-02",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-10",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-02",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-09",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-09",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-04-22",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-15",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-12",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-01",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-10",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-05",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-05-10",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-01-15",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-13",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-02",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-09",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002967"
+ },
+ "ffc41ac4754ce40054c44c59bef6884744df9d5accdd027e11028dc6788e85f0": {
+  "prior": {
+   "amounts": {
+    "current": 23364.98964767,
+    "cash": 4908.46220193,
+    "assets": 227491.71014578,
+    "short": 54032.1800978,
+    "debt": 121904.20050748,
+    "equity": 105587.5096383,
+    "sales": 33876.70143945,
+    "profit": 1613.48509632,
+    "cfo": 5140.87028316
+   },
+   "leverage": 115.45,
+   "liquidity": 43.24,
+   "margin": 4.76,
+   "receipt": "20251223000012",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-04-22",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-06-26",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-15",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-12",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-04-22",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-07",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-25",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-15",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-19",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-17",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-05-08",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-10",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-25",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-15",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002783"
+ },
+ "0e2d2bc145fe2fcc19190b95e18f10fd958e2b3247ca9c751cdbd4ed837e5d97": {
+  "prior": {
+   "amounts": {
+    "current": 40188.693024,
+    "cash": 9152.07590363,
+    "assets": 162118.75142387,
+    "short": 40851.88052756,
+    "debt": 87611.28742872,
+    "equity": 74507.46399515,
+    "sales": 49274.01754396,
+    "profit": 3610.88088215,
+    "cfo": 4116.01339981
+   },
+   "leverage": 117.59,
+   "liquidity": 98.38,
+   "margin": 7.33,
+   "receipt": "20251114001131",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "8d2cb279c77f5b8c66545f63116c9e6ece09559ad359b95ceb6cdf1e7a5b9558": {
+  "prior": {
+   "amounts": {
+    "current": 25911.35218556,
+    "cash": 4218.75685627,
+    "assets": 91238.20396931,
+    "short": 18639.80589353,
+    "debt": 46502.94587076,
+    "equity": 44735.25809855,
+    "sales": 23811.29104817,
+    "profit": 845.93421295,
+    "cfo": -1886.85614581
+   },
+   "leverage": 103.95,
+   "liquidity": 139.01,
+   "margin": 3.55,
+   "receipt": "20251114001366",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "55aea796a398acb14a915e106cc1598ad5d3c44b19615d105b60f5b6a28031d4": {
+  "prior": {
+   "amounts": {
+    "current": 10175.93365493,
+    "cash": 4056.33766066,
+    "assets": 40372.45483356,
+    "short": 19537.39555911,
+    "debt": 35331.65576388,
+    "equity": 5040.79906968,
+    "sales": 16082.86791139,
+    "profit": 282.61763692,
+    "cfo": 1080.85951532
+   },
+   "leverage": 700.91,
+   "liquidity": 52.08,
+   "margin": 1.76,
+   "receipt": "20251114002119",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-28",
+      "grade": "A-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-21",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-07-08",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-30",
+      "grade": "A-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-25",
+      "grade": "A-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-21",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-07-08",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-01",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-29",
+      "grade": "A-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-06-26",
+      "grade": "A-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-17",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2025-07-08",
+      "grade": "A-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-30",
+      "grade": "A-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003075"
+ },
+ "a3757dd0d61f68676d702773d8a76ef57bf0677502ae9c229c7730b93c56320d": {
+  "prior": {
+   "amounts": {
+    "current": 29025.4134731,
+    "cash": 4971.36939332,
+    "assets": 103455.00584818,
+    "short": 31949.48607563,
+    "debt": 59793.40962544,
+    "equity": 43661.59622274,
+    "sales": 91076.01658347,
+    "profit": 3485.17429425,
+    "cfo": 6817.28483055
+   },
+   "leverage": 136.95,
+   "liquidity": 90.85,
+   "margin": 3.83,
+   "receipt": "20251114001761",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-18",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-09",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-14",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-18",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-07",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-20",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-15",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-06-14",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-02",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-01-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-14",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003838"
+ },
+ "bfe9552e738bdf27c5c05d168dc2b797409c5caf53597de23e75a8de5035083d": {
+  "prior": {
+   "amounts": {
+    "current": 59246.01729068,
+    "cash": 15041.64011001,
+    "assets": 232342.86467003,
+    "short": 70202.40180764,
+    "debt": 141609.31154672,
+    "equity": 90733.55312331,
+    "sales": 117827.46213002,
+    "profit": 3452.21691908,
+    "cfo": 9166.71147419
+   },
+   "leverage": 156.07,
+   "liquidity": 84.39,
+   "margin": 2.93,
+   "receipt": "20251114003092",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2023-06-20",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-11-06",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "A+",
+      "delta": -1
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-26",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2023-06-21",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-01-15",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "A+",
+      "delta": -1
+     },
+     {
+      "day": "2026-02-11",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-26",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2023-06-20",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-01-11",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-06-26",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "A+",
+      "delta": -1
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-26",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814004197"
+ },
+ "6444981e60d49ee493da847088dd5028c4a2910632bd7645619c4f0d135e6ef0": {
+  "prior": {
+   "amounts": {
+    "current": 390155.57323,
+    "cash": 72855.85487,
+    "assets": 770422.46671,
+    "short": 335727.39874,
+    "debt": 481154.67917,
+    "equity": 289267.78754,
+    "sales": 525223.10642,
+    "profit": 41276.71001,
+    "cfo": 71529.37662
+   },
+   "leverage": 166.34,
+   "liquidity": 116.21,
+   "margin": 7.86,
+   "receipt": "20251114002262",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-02-16",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2024-06-27",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-15",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-17",
+      "grade": "A+",
+      "delta": 1
+     },
+     {
+      "day": "2025-07-04",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-18",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-03-23",
+      "grade": "AA-",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-02-15",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2024-06-25",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-15",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-14",
+      "grade": "A+",
+      "delta": 1
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-13",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-03-25",
+      "grade": "AA-",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-02-15",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2024-06-21",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-15",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-02-14",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-27",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-21",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-03-23",
+      "grade": "AA-",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003420"
+ },
+ "4e6e52ab2be80384167c2937c695f2b48e888a65e986796a74c774db1c9c355d": {
+  "prior": {
+   "amounts": {
+    "current": 21734.10952151,
+    "cash": 2114.48919341,
+    "assets": 66926.88879136,
+    "short": 21791.82928022,
+    "debt": 32660.92059342,
+    "equity": 34265.96819794,
+    "sales": 36881.94573412,
+    "profit": 6970.23295709,
+    "cfo": -42.04834166
+   },
+   "leverage": 95.32,
+   "liquidity": 99.74,
+   "margin": 18.9,
+   "receipt": "20251114001322",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-05-31",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-12-09",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-02",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-25",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-11",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-05",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-05-31",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-12-06",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-05-30",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-25",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-11",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-05",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002001"
+ },
+ "9f05956beb754528b54b2a3abe6772209be53e6c777774ae077294825cb31422": {
+  "prior": {
+   "amounts": {
+    "current": 79623.44548351,
+    "cash": 6530.03366122,
+    "assets": 155922.48838824,
+    "short": 54081.98090058,
+    "debt": 77379.30845514,
+    "equity": 78543.1799331,
+    "sales": 118179.62465077,
+    "profit": 8033.97600987,
+    "cfo": -5182.6449424
+   },
+   "leverage": 98.52,
+   "liquidity": 147.23,
+   "margin": 6.8,
+   "receipt": "20260813001721",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "9ca523cc9e14524fe262c5b3a1b5b3c98b27602f78b8732c4eef7b9ff66118cc": {
+  "prior": {
+   "amounts": {
+    "current": 15993.30926756,
+    "cash": 5276.90633364,
+    "assets": 69269.12577028,
+    "short": 13938.29342007,
+    "debt": 41113.08776743,
+    "equity": 28156.03800285,
+    "sales": 33758.33869545,
+    "profit": 2770.37357888,
+    "cfo": 11165.88870278
+   },
+   "leverage": 146.02,
+   "liquidity": 114.74,
+   "margin": 8.21,
+   "receipt": "20251113001013",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-17",
+      "grade": "AA",
+      "delta": null
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-07",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-11-22",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-05-22",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-09",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-06-11",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-05",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813001762"
+ },
+ "3147877ca80d1707f8dac95edd77d4b777a6fc37a6206f11fc863aa3dc1e74c2": {
+  "prior": {
+   "amounts": {
+    "current": 55003.12,
+    "cash": 12964.85,
+    "assets": 100453.76,
+    "short": 43754.45,
+    "debt": 65676.96,
+    "equity": 34776.8,
+    "sales": 111207.09,
+    "profit": 2671.16,
+    "cfo": 2779.86
+   },
+   "leverage": 188.85,
+   "liquidity": 125.71,
+   "margin": 2.4,
+   "receipt": "20251114002689",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "37711a93dd93fa73395114cbcd2cc3cfc1bbbfcc5cd62fad543d9ae1423fb4c2": {
+  "prior": {
+   "amounts": {
+    "current": 31953.23224,
+    "cash": 10860.88902,
+    "assets": 80540.21627,
+    "short": 33192.97158,
+    "debt": 47251.96079,
+    "equity": 33288.25548,
+    "sales": 90407.44288,
+    "profit": -1848.73757,
+    "cfo": 2255.3736
+   },
+   "leverage": 141.95,
+   "liquidity": 96.27,
+   "margin": -2.04,
+   "receipt": "20251114002737",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-15",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-20",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-07-18",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-23",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-17",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-23",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-15",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-13",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-23",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-12",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-24",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-15",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-06-13",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-07-18",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-23",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-12",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-12-29",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-02-12",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-12",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814003396"
+ },
+ "dc0b0aa656d8fd649276f180913aa2b07017711738db541dd252b67a7d828657": {
+  "prior": {
+   "amounts": {
+    "current": 18415.63586975,
+    "cash": 7945.63440512,
+    "assets": 120865.90629762,
+    "short": 38997.546701,
+    "debt": 111473.46126394,
+    "equity": 9392.44503368,
+    "sales": 56426.49833683,
+    "profit": -1491.74808173,
+    "cfo": 1597.95326544
+   },
+   "leverage": 1186.84,
+   "liquidity": 47.22,
+   "margin": -2.64,
+   "receipt": "20251113000916",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "c130147f301acf64fb2f6a2818bbe2ae71285ec740910a65350143c10353ba69": {
+  "prior": null,
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-01-24",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2024-06-27",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-13",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-25",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-01-24",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2024-06-26",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-13",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-27",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-12",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-26",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-24",
+      "grade": "A",
+      "delta": null
+     },
+     {
+      "day": "2024-06-24",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2024-07-12",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2024-10-02",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-01-13",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-25",
+      "grade": "A",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-19",
+      "grade": "A",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814000949"
+ },
+ "79203b4b438d4354a3e8232f36d671116cb091f6f8c5a0a6afcfcf106cb4176b": {
+  "prior": {
+   "amounts": {
+    "current": 109160.07087,
+    "cash": 32622.56342,
+    "assets": 476393.69767,
+    "short": 135608.42249,
+    "debt": 318096.18671,
+    "equity": 158297.51096,
+    "sales": 430558.92825,
+    "profit": -846.87087,
+    "cfo": 11285.80244
+   },
+   "leverage": 200.95,
+   "liquidity": 80.5,
+   "margin": -0.2,
+   "receipt": "20251114002867",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "200689c996cb9f0b428dd0959c397af3b6b85fd310dd93fb694ad2f3815d8604": {
+  "prior": {
+   "amounts": {
+    "current": 35634.63974684,
+    "cash": 5908.09235716,
+    "assets": 68614.82485625,
+    "short": 30583.86293744,
+    "debt": 42845.08996291,
+    "equity": 25769.73489334,
+    "sales": 69931.97080709,
+    "profit": 2774.36735959,
+    "cfo": 4031.31868101
+   },
+   "leverage": 166.26,
+   "liquidity": 116.51,
+   "margin": 3.97,
+   "receipt": "20251114002543",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "28d120c2e912cd153336d940f4206fff9b8a8eb1166a9dad339c54c58b786f0f": {
+  "prior": {
+   "amounts": {
+    "current": 26480.80099237,
+    "cash": 6118.03006097,
+    "assets": 76268.98958309,
+    "short": 18019.5714215,
+    "debt": 46937.50151094,
+    "equity": 29331.48807215,
+    "sales": 56576.05455142,
+    "profit": 4070.36156805,
+    "cfo": 4663.41782039
+   },
+   "leverage": 160.02,
+   "liquidity": 146.96,
+   "margin": 7.19,
+   "receipt": "20251113000486",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "f8648a885a3578ffdf9172711f77a4101a71d7ab4eb8f953ff26a97c6800cfb2": {
+  "prior": {
+   "amounts": {
+    "current": 105972.39158,
+    "cash": 30120.73823,
+    "assets": 166348.19361,
+    "short": 100857.04225,
+    "debt": 120774.35626,
+    "equity": 45573.83735,
+    "sales": 299060.35501,
+    "profit": -4544.38116,
+    "cfo": -2195.65742
+   },
+   "leverage": 265.01,
+   "liquidity": 105.07,
+   "margin": -1.52,
+   "receipt": "20251114002892",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-05-13",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-06-02",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-05-09",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2025-05-30",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-01-04",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2024-05-13",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-04",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-18",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814002797"
+ },
+ "62309936f0010270012fb2400de029db21233fc069d74b3523e4988b7a08c443": {
+  "prior": {
+   "amounts": {
+    "current": 28555.1893052,
+    "cash": 2438.48196026,
+    "assets": 95720.70983309,
+    "short": 31928.07522947,
+    "debt": 47123.04324334,
+    "equity": 48597.66658974,
+    "sales": 22660.27838821,
+    "profit": 1141.36818616,
+    "cfo": -1871.47473251
+   },
+   "leverage": 96.97,
+   "liquidity": 89.44,
+   "margin": 5.04,
+   "receipt": "20251113000344",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2026-01-28",
+      "grade": "AA",
+      "delta": null
+     },
+     {
+      "day": "2026-06-24",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-05-17",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-04-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-19",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-20",
+      "grade": "AA",
+      "delta": 1
+     },
+     {
+      "day": "2026-01-28",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-09",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2023-06-19",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2023-09-18",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2024-05-21",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-04-15",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-10-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-11-27",
+      "grade": "AA",
+      "delta": 1
+     },
+     {
+      "day": "2026-01-22",
+      "grade": "AA",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-22",
+      "grade": "AA",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260820000123"
+ },
+ "3ff6fc015cff9c454bd9d0c9faf0de8b0f9bd6abdc59f2e0f808c429d9da3457": {
+  "prior": {
+   "amounts": {
+    "current": 12170.00205538,
+    "cash": 2824.52436242,
+    "assets": 44405.58158409,
+    "short": 13597.79485204,
+    "debt": 28074.08998089,
+    "equity": 16331.4916032,
+    "sales": 30768.06877537,
+    "profit": 1791.95623196,
+    "cfo": 3010.88763537
+   },
+   "leverage": 171.9,
+   "liquidity": 89.5,
+   "margin": 5.82,
+   "receipt": "20251113000799",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "273c7cfdb2eee5baecc62b914a0f0f803d5120f78d8102fa3aafe637dc0e0bfd": {
+  "prior": {
+   "amounts": {
+    "current": 92735.35929419,
+    "cash": 17846.69855653,
+    "assets": 132347.37885886,
+    "short": 23544.97076023,
+    "debt": 32487.49795522,
+    "equity": 99859.88090364,
+    "sales": 103930.65779281,
+    "profit": 7310.01959439,
+    "cfo": 9012.54586071
+   },
+   "leverage": 32.53,
+   "liquidity": 393.86,
+   "margin": 7.03,
+   "receipt": "20251114002909",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "11ad0a80825d564b137d9fc5311fd8cf692b1475bcd04dae2d68e63d30c33a75": {
+  "prior": {
+   "amounts": {
+    "current": 77473.67419,
+    "cash": 10827.26378,
+    "assets": 173875.34364,
+    "short": 65524.00149,
+    "debt": 99747.61649,
+    "equity": 74127.72715,
+    "sales": 245460.75197,
+    "profit": 8997.23903,
+    "cfo": 14612.61447
+   },
+   "leverage": 134.56,
+   "liquidity": 118.24,
+   "margin": 3.67,
+   "receipt": "20251114000723",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-28",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-08-29",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-30",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-12-30",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-10",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-28",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2024-08-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-27",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-07",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-06-27",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-06-27",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-08-28",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-08",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814001968"
+ },
+ "4273d2824d977fef152554cd433cd2a004f0355858bc3adf49db871d0d808e4c": {
+  "prior": {
+   "amounts": {
+    "current": 6785.25590689,
+    "cash": 4395.3037757,
+    "assets": 32609.17689092,
+    "short": 6297.6776679,
+    "debt": 22785.56498521,
+    "equity": 9823.61190571,
+    "sales": 10604.81042071,
+    "profit": 1623.4540726,
+    "cfo": 2577.61874711
+   },
+   "leverage": 231.95,
+   "liquidity": 107.74,
+   "margin": 15.31,
+   "receipt": "20251114000410",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "672dc31d368281dcfdd4e7bae4d1158ff98b9fc2d66977ebdef86ba833e446aa": {
+  "prior": {
+   "amounts": {
+    "current": 25105.77741484,
+    "cash": 2247.65420709,
+    "assets": 76991.69358397,
+    "short": 21625.54488873,
+    "debt": 37099.84706166,
+    "equity": 39891.84652231,
+    "sales": 36707.0291585,
+    "profit": 991.34907317,
+    "cfo": 2514.49438669
+   },
+   "leverage": 93.0,
+   "liquidity": 116.09,
+   "margin": 2.7,
+   "receipt": "20251114001997",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "334251ecfa51bd25dd1c038bbcae5fbf80997c1e517c0d0207749076ca15937b": {
+  "prior": {
+   "amounts": {
+    "current": 25663.73955853,
+    "cash": 3675.65201556,
+    "assets": 70467.02437608,
+    "short": 24497.62182152,
+    "debt": 40248.51878558,
+    "equity": 30218.5055905,
+    "sales": 79006.9658749,
+    "profit": -4584.90907573,
+    "cfo": 3627.1465955
+   },
+   "leverage": 133.19,
+   "liquidity": 104.76,
+   "margin": -5.8,
+   "receipt": "20251114001133",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-06-26",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-01-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-22",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-06-20",
+      "grade": "AA-",
+      "delta": null
+     },
+     {
+      "day": "2025-01-17",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2025-06-16",
+      "grade": "AA-",
+      "delta": 0
+     },
+     {
+      "day": "2026-06-24",
+      "grade": "AA-",
+      "delta": 0
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814001602"
+ },
+ "397e1a9559fbdfd9eac9ad564724ea24e0bd183a8f1aed4f8c4d48a27d0fa3b9": {
+  "prior": {
+   "amounts": {
+    "current": 18797.2554415,
+    "cash": 1742.01065707,
+    "assets": 37255.50773568,
+    "short": 8302.09796223,
+    "debt": 9557.04177987,
+    "equity": 27698.46595581,
+    "sales": 26319.17830085,
+    "profit": 1505.7954622,
+    "cfo": 1989.20227414
+   },
+   "leverage": 34.5,
+   "liquidity": 226.42,
+   "margin": 5.72,
+   "receipt": "20251114001491",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "f293a2c24f9aed152dc3e0c3611435d10988f8a7ab83687b45721cd36a7b7c39": {
+  "prior": {
+   "amounts": {
+    "current": 38878.92,
+    "cash": 10569.81,
+    "assets": 69002.29,
+    "short": 18956.7,
+    "debt": 28751.92,
+    "equity": 40250.37,
+    "sales": 63922.24,
+    "profit": 1567.27,
+    "cfo": 1905.35
+   },
+   "leverage": 71.43,
+   "liquidity": 205.09,
+   "margin": 2.45,
+   "receipt": "20251113000577",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "86c662b44be8ed3db32c94d96e111c51260f5ad5217cd6baf506122ffd9e2a70": {
+  "prior": {
+   "amounts": {
+    "current": 4181.90973491,
+    "cash": 1482.34494073,
+    "assets": 8203.74769307,
+    "short": 3351.05681223,
+    "debt": 5029.32090466,
+    "equity": 3174.42678841,
+    "sales": 9194.52727937,
+    "profit": 110.11822425,
+    "cfo": 726.90451974
+   },
+   "leverage": 158.43,
+   "liquidity": 124.79,
+   "margin": 1.2,
+   "receipt": "20251114002564",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "fa192c9c2b5830384d4986791e1706ebbbfecf0428eed53d3b6757899763fddc": {
+  "prior": {
+   "amounts": {
+    "current": 105101.1,
+    "cash": 24042.01,
+    "assets": 270279.03,
+    "short": 95699.32,
+    "debt": 151617.13,
+    "equity": 118661.9,
+    "sales": 121979.45,
+    "profit": 5506.4,
+    "cfo": -6449.27
+   },
+   "leverage": 127.77,
+   "liquidity": 109.82,
+   "margin": 4.51,
+   "receipt": "20251113001034",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [],
+  "receipt": null
+ },
+ "867a25a427f9e5fdb7938b0720113e2c2bf3eea52b1450eb688d7bf03e29c526": {
+  "prior": {
+   "amounts": {
+    "current": 121411.54109404,
+    "cash": 63783.50154034,
+    "assets": 268913.576857,
+    "short": 86200.25402274,
+    "debt": 122380.05908395,
+    "equity": 146533.51777305,
+    "sales": 59786.23796716,
+    "profit": 4993.74557926,
+    "cfo": 9370.22792184
+   },
+   "leverage": 83.52,
+   "liquidity": 140.85,
+   "margin": 8.35,
+   "receipt": "20251114002572",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2022-06-16",
+      "grade": "AA",
+      "delta": null
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2022-06-20",
+      "grade": "AA",
+      "delta": null
+     }
+    ]
+   }
+  ],
+  "receipt": "20260318001423"
+ },
+ "c344e28c7a72f07ab8edfdc65dc4bf3df87719b27a466fe6d1a9b765aefd98fd": {
+  "prior": {
+   "amounts": {
+    "current": 26996.11929064,
+    "cash": 2978.56364244,
+    "assets": 42429.85419142,
+    "short": 13473.93722862,
+    "debt": 19861.27318762,
+    "equity": 22568.5810038,
+    "sales": 36240.69239481,
+    "profit": 2058.90441056,
+    "cfo": -872.79751602
+   },
+   "leverage": 88.0,
+   "liquidity": 200.36,
+   "margin": 5.68,
+   "receipt": "20251114002955",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "NICE",
+    "points": [
+     {
+      "day": "2024-05-14",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-04-10",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-09",
+      "grade": "AA-",
+      "delta": 1
+     }
+    ]
+   },
+   {
+    "agency": "한기평",
+    "points": [
+     {
+      "day": "2024-04-11",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-05-13",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-08",
+      "grade": "A+",
+      "delta": 0
+     }
+    ]
+   },
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2024-04-12",
+      "grade": "A+",
+      "delta": null
+     },
+     {
+      "day": "2025-04-08",
+      "grade": "A+",
+      "delta": 0
+     },
+     {
+      "day": "2026-04-21",
+      "grade": "AA-",
+      "delta": 1
+     }
+    ]
+   }
+  ],
+  "receipt": "20260814004203"
+ },
+ "e7b7dd80eabcf9225d37f97d0e8104a255754f8de7ec6341837e6e51ba65c12d": {
+  "prior": {
+   "amounts": {
+    "current": 36687.41385431,
+    "cash": 1526.66531274,
+    "assets": 69540.96364089,
+    "short": 34744.37801817,
+    "debt": 46249.26678098,
+    "equity": 23291.69685991,
+    "sales": 42255.56253193,
+    "profit": 4864.57611805,
+    "cfo": 527.13317531
+   },
+   "leverage": 198.57,
+   "liquidity": 105.59,
+   "margin": 11.51,
+   "receipt": "20251113000749",
+   "scope": "연결",
+   "end": "2025-09-30"
+  },
+  "series": [
+   {
+    "agency": "한신평",
+    "points": [
+     {
+      "day": "2026-03-30",
+      "grade": "A+",
+      "delta": null
+     }
+    ]
+   }
+  ],
+  "receipt": "20260813001554"
+ }
+}

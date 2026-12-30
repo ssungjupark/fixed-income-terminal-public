@@ -4,10 +4,11 @@ import {Workspace,fmt,today} from '../bonds/workspace';
 import terms from './terms.json';
 import {allowed,query,pairUrl} from './source';
 import './credit.css';
+import {Watch} from './watch';
 import {Issuer} from './issuer';
 import {Spreads} from './spreads';
 
-type Term={name:string;issuer:string;coupon:number;amount:string|number;paid:string;maturity:string;url?:string;series?:string;isin?:string;rate?:string;interest?:string};
+type Term={issuer_id?:string;name:string;issuer:string;coupon:number;amount:string|number;paid:string;maturity:string;url?:string;series?:string;isin?:string;rate?:string;interest?:string};
 type Catalog={day:string;checked:string;rows:Term[];fallback:boolean;excluded:number;notice:string;source:string};
 type Quote={day:string;name:string;isin:string;ytm:string|null;price:string;low:string;high:string;amount:string;volume:string};
 type Item={t?:Term;q?:Quote;name:string};
@@ -106,6 +107,7 @@ export default function Credit(){
  {warning&&<p role="alert">{warning}</p>}
  {master&&<section className="panel"><p><b>발행 기준 {master.day} · {amount(master.rows.length)}종목</b>　{master.fallback?'원천 갱신 실패 · 저장본':'금융위 API · 최대 1시간 캐시'} · {new Date(master.checked).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} KST 수집 · 제외 {master.excluded}건<br/><a href={master.source} target="_blank" rel="noreferrer">{master.notice} ↗</a></p></section>}
  {spreads?<Spreads key={tape?.checked||'none'} tape={tape} master={master}/>:<>
+ <Watch identity={t?.issuer_id} select={s=>{mode(1);move(0);filter('');pick('');open('');floor('');term('');search(s)}}/>
  <div className="cr-grid"><section className="panel">
  <div className="cr-head">{['회사채 거래','발행조건','기타 KR6 거래','KIND 원문'].map((s,k)=><button key={k} aria-pressed={tab===k} onClick={()=>{mode(k);move(0);filter('');pick('');open('');floor('');term('')}}>{s} {tabs[k].length}</button>)}</div>
  <div className="cr-head" onChange={()=>move(0)}><input type="search"  aria-label="종목 검색" placeholder="발행사 · 종목명 · 회차 · ISIN" value={q} onChange={e=>search(e.target.value)}/>
@@ -130,6 +132,6 @@ export default function Credit(){
  {access&&tape&&tab!==3&&(!t?.isin||t.isin.startsWith('KR6'))&&<><div className="cr-head"><button onClick={()=>open(history===id(current)?'':id(current))}>{history===id(current)?'이력 닫기':'180일 거래 이력 보기'}</button></div>
  {history===id(current)&&<History key={history+active} item={current} day={active}/>}</>}
  </>}</aside></div></>}
- <p>금융위 발행조건과 KIND 투자설명서 표본은 구분합니다. 변동금리의 표면이율은 원천 보고값입니다. 신용등급·개별 민평·장외 실시간 거래는 포함하지 않습니다. 영업일 다음 날 13시 이후 공시되는 일별 자료로, 최신 조회는 최근 8일 중 마지막 관측일을 사용합니다.</p>
+ <p>금융위 발행조건과 KIND 투자설명서 표본은 구분합니다. 변동금리의 표면이율은 원천 보고값입니다. 실시간 신용등급·개별 민평·장외 실시간 거래는 포함하지 않습니다. 영업일 다음 날 13시 이후 공시되는 일별 자료로, 최신 조회는 최근 8일 중 마지막 관측일을 사용합니다.</p>
  </div></Workspace>
 }
